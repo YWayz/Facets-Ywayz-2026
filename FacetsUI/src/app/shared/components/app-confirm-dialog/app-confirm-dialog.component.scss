@@ -1,0 +1,60 @@
+// The dialog surface itself (dark card, gold left accent bar, border, no
+// shadow) is styled globally in src/styles/_app-confirm-dialog-panel.scss,
+// scoped to the panelClass — because MatDialog renders the surface in a
+// document-root CDK overlay that this component's scoped styles can't reach.
+// What lives here is the inner content layout, which IS inside this template.
+.app-confirm-dialog__title {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 500;
+  color: var(--color-text-primary);
+  margin: 0 0 10px;
+  line-height: 1.2;
+}
+
+.app-confirm-dialog__message {
+  font-size: 13px;
+  color: var(--color-text-secondary);
+  line-height: 1.6;
+  margin: 0 0 22px;
+}
+
+.app-confirm-dialog__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.app-confirm-dialog__btn {
+  min-height: 44px;
+  padding: 0 20px;
+  font-family: var(--font-body);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background-color var(--transition-base), border-color var(--transition-base), color var(--transition-base);
+}
+
+.app-confirm-dialog__btn--confirm {
+  background-color: var(--color-gold);
+  color: var(--color-bg-primary);
+  border: 0.5px solid var(--color-gold);
+
+  &:hover {
+    background-color: var(--color-gold-hover);
+    border-color: var(--color-gold-hover);
+  }
+}
+
+.app-confirm-dialog__btn--cancel {
+  background-color: transparent;
+  color: var(--color-text-secondary);
+  border: 0.5px solid var(--color-border-mid);
+
+  &:hover {
+    color: var(--color-text-primary);
+    border-color: var(--color-text-secondary);
+  }
+}

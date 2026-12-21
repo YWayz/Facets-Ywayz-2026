@@ -1,0 +1,103 @@
+// Capture-photo dialog: same type, colours and buttons as the redesigned admin.
+.cam {
+  padding: 22px 24px 20px;
+  font-family: var(--font-body);
+  color: var(--color-text-primary);
+  max-width: 420px;
+}
+
+.cam__title {
+  margin: 0 0 4px;
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 600;
+}
+
+.cam__hint {
+  margin: 0 0 14px;
+  color: var(--color-text-secondary);
+  font-size: 14px;
+}
+
+.cam__frame {
+  position: relative;
+  min-height: 260px;
+  border: 1px solid var(--color-border-mid);
+  border-radius: 12px;
+  overflow: hidden;
+  background: #0b1220;
+  display: flex;
+  justify-content: center;
+}
+
+.cam__frame--off {
+  background: var(--color-bg-surface);
+}
+
+.cam__error {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 24px;
+  text-align: center;
+  background: var(--color-bg-surface);
+  color: var(--color-warning);
+
+  .material-icons-outlined {
+    font-size: 40px;
+  }
+
+  p {
+    margin: 0;
+    max-width: 300px;
+    line-height: 1.4;
+    color: var(--color-text-primary);
+  }
+}
+
+.cam__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.cam__btn {
+  height: 42px;
+  padding: 0 20px;
+  border-radius: 8px;
+  border: 1px solid var(--color-gold);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.cam__btn--primary {
+  background: var(--color-gold);
+  color: #fff;
+
+  &:hover:not(:disabled) {
+    background: var(--color-gold-hover);
+  }
+
+  &:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+}
+
+.cam__btn--ghost {
+  background: #fff;
+  color: var(--color-gold);
+
+  &:hover {
+    background: var(--color-gold-pale);
+  }
+}

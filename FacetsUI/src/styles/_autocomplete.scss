@@ -1,0 +1,35 @@
+// =============================================================================
+// Dark treatment for Material autocomplete panels — panelClass="facets-autocomplete"
+// =============================================================================
+// The country filter on visitor-manage (and other search boxes) keeps the live
+// filteredOptions + mat-autocomplete pattern; the dropdown panel renders at the
+// document root, so its dark styling must be global and scoped to the panelClass.
+// =============================================================================
+
+.facets-autocomplete.mat-mdc-autocomplete-panel {
+  background-color: var(--color-bg-card);
+  border: 0.5px solid var(--color-border-mid);
+  border-radius: var(--radius-md);
+  padding: 4px;
+
+  .mat-mdc-option {
+    min-height: 40px;
+    border-radius: var(--radius-sm);
+    color: var(--color-text-primary);
+    font-family: var(--font-body);
+    font-size: 13px;
+
+    .mdc-list-item__primary-text {
+      color: var(--color-text-primary);
+    }
+
+    &:hover:not(.mdc-list-item--disabled),
+    &.mat-mdc-option-active {
+      background-color: var(--color-gold-pale);
+
+      .mdc-list-item__primary-text {
+        color: var(--color-gold);
+      }
+    }
+  }
+}

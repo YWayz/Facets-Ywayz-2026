@@ -1,0 +1,18 @@
+:host {
+  display: block;
+}
+
+.vm-filters {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.vm-country {
+  min-width: 170px;
+}
+
+.vm-status {
+  min-width: 150px;
+}

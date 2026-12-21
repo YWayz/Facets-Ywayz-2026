@@ -1,0 +1,28 @@
+:host {
+  display: block;
+}
+
+.tmc-search {
+  display: grid;
+  grid-template-columns: 150px 1fr auto;
+  gap: 14px;
+  align-items: end;
+  margin-bottom: 12px;
+}
+
+.tmc-search__btn {
+  min-height: 42px;
+}
+
+.tmc-title-row {
+  display: grid;
+  grid-template-columns: 110px 1fr 1fr;
+  gap: 18px;
+}
+
+@media (max-width: 600px) {
+  .tmc-search,
+  .tmc-title-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

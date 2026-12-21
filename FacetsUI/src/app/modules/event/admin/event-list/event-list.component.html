@@ -1,0 +1,50 @@
+<div class="admin-page">
+  <app-page-header eyebrow="Events" title="Manage Events"></app-page-header>
+
+  <app-alert-banner *ngIf="deleteError" variant="error">{{ deleteError }}</app-alert-banner>
+
+  <app-filter-bar>
+    <div filter-bar-right>
+      <button type="button" class="reg-btn reg-btn--primary" (click)="newEvent()">
+        <mat-icon>add</mat-icon>
+        New Event
+      </button>
+    </div>
+  </app-filter-bar>
+
+  <app-data-table
+    *ngIf="events.length; else empty"
+    [columns]="columns"
+    [rows]="events"
+    (rowClick)="viewEvent($any($event))"
+  ></app-data-table>
+
+  <ng-template #empty>
+    <app-empty-state message="No events created yet"></app-empty-state>
+  </ng-template>
+</div>
+
+<ng-template #descCell let-row>
+  <span class="event-desc">{{ truncate(row.description) }}</span>
+</ng-template>
+
+<ng-template #statusCell let-row>
+  <app-badge [variant]="row.active ? 'success' : 'muted'">{{ row.active ? 'Active' : 'Inactive' }}</app-badge>
+</ng-template>
+
+<ng-template #activateCell let-row>
+  <span class="event-activate" (click)="$event.stopPropagation()">
+    <app-toggle [ngModel]="row.active" (toggleChange)="onActivateToggle(row, $event)"></app-toggle>
+  </span>
+</ng-template>
+
+<ng-template #actionsCell let-row>
+  <div class="admin-page__row-actions">
+    <button type="button" class="icon-btn" aria-label="Event settings" (click)="openSettings(row); $event.stopPropagation()">
+      <mat-icon>settings</mat-icon>
+    </button>
+    <button type="button" class="icon-btn icon-btn--danger" aria-label="Delete event" (click)="deleteEvent(row); $event.stopPropagation()">
+      <mat-icon>delete</mat-icon>
+    </button>
+  </div>
+</ng-template>

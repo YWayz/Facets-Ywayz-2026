@@ -1,0 +1,66 @@
+:host {
+  display: block;
+}
+
+.validation-list {
+  margin: 0;
+  padding-left: 18px;
+
+  li {
+    margin: 2px 0;
+  }
+}
+
+// Inline multi-select calendar (Angular Material MatCalendar). It renders in the
+// component's own DOM, so ::ng-deep reaches its internals to apply the dark
+// treatment and the gold "selected event date" highlight (.special-date).
+.event-calendar {
+  max-width: 320px;
+  border: 0.5px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-surface);
+  padding: 8px;
+
+  ::ng-deep {
+    .mat-calendar {
+      color: var(--color-text-primary);
+    }
+
+    .mat-calendar-body-label,
+    .mat-calendar-period-button,
+    .mat-calendar-table-header th {
+      color: var(--color-text-secondary);
+    }
+
+    .mat-calendar-arrow {
+      fill: var(--color-text-secondary);
+    }
+
+    .mat-calendar-previous-button,
+    .mat-calendar-next-button {
+      color: var(--color-text-secondary);
+    }
+
+    .mat-calendar-body-cell-content {
+      color: var(--color-text-primary);
+      border-radius: var(--radius-sm);
+    }
+
+    .special-date > .mat-calendar-body-cell-content {
+      background-color: var(--color-gold-pale);
+      border: 1px solid var(--color-gold-border-mid);
+      color: var(--color-gold);
+    }
+
+    .mat-calendar-body-cell:hover > .mat-calendar-body-cell-content:not(.special-date) {
+      background-color: var(--color-hover-overlay);
+    }
+  }
+}
+
+.event-dates-chosen {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}

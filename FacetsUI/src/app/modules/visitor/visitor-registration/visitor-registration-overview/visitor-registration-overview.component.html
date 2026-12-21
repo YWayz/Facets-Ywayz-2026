@@ -1,0 +1,57 @@
+<div class="sw">
+    <header class="sw__header">
+        <h1 class="sw__title">New Registration</h1>
+    </header>
+
+    <nav class="sw__steps" aria-label="Registration steps">
+        <ol>
+            <li *ngFor="let step of steps; let i = index" class="sw__step"
+                [class.sw__step--done]="step.state === 'done'" [class.sw__step--now]="step.state === 'now'"
+                [attr.aria-current]="step.state === 'now' ? 'step' : null">
+                <span class="sw__hex"><span>{{ step.state === 'done' ? '✓' : i + 1 }}</span></span>
+                {{ step.label }}
+            </li>
+        </ol>
+    </nav>
+
+    <div class="sw__stage" [class.sw__stage--single]="!showSummary">
+        <div class="sw__main">
+            <facets-visitor-registration-counter [isRegistrationCounter]="isCounterSelection" (isProfile)="goToProfile()"
+                *ngIf="isCounterSelection"></facets-visitor-registration-counter>
+            <facets-visitor-registration-profile [visitorId]="visitorId" [isOtp]="isOtp"
+                (sendDataForPassCategory)="setPassCategoryData($event)" (isRegistrationCounter)="goToRegistrationCounter()"
+                (isAttachment)="goToAttachment($event)" *ngIf="isProfile"></facets-visitor-registration-profile>
+            <facets-visitor-registration-attachments [visitorId]="visitorId" (isProfile)="goToProfile($event)"
+                (isPass)="goToPass($event)" *ngIf="isAttachment"></facets-visitor-registration-attachments>
+            <facets-visitor-registration-pass [isPavilionSessionExist]="isPavilionSessionExist" [selectedPassCategories]="selectedPassCategories" [visitorId]="visitorId" (isAttachment)="goToAttachment($event)" (isPayment)="isPavilionSessionExist ? goToPavilion() : goToPayment()" (sendFinalAmount)="setPayment($event)" *ngIf="isPass"></facets-visitor-registration-pass>
+            <facets-visitor-registration-pavilion (isPass)="goToPaymentBack()" (isPayment)="goToPayment()" [isPavilion]="isPavilion" [visitorId]="visitorId" *ngIf="isPavilion"></facets-visitor-registration-pavilion>
+            <facets-visitor-registration-payment [isPavilionSessionExist]="isPavilionSessionExist" [finalAmount]="finalAmount" [visitorId]="visitorId" (isPass)="isPavilionSessionExist ? goToPavilion() : goToPaymentBack()" (isRegisterSuccess)="goToRegisterSuccess()"
+                *ngIf="isPayment"></facets-visitor-registration-payment>
+            <facets-visitor-registration-success *ngIf="isRegistrationSuccess"></facets-visitor-registration-success>
+        </div>
+
+        <aside class="sw__summary" *ngIf="showSummary" aria-label="Registration summary">
+            <div class="sw__card">
+                <p class="sw__kicker">Registration summary</p>
+                <dl>
+                    <dt>Visitor</dt>
+                    <dd [class.sw__empty]="!summary.visitor">{{ summary.visitor || 'Not entered yet' }}</dd>
+                    <dt>ID</dt>
+                    <dd [class.sw__empty]="!summary.identity">{{ summary.identity || '—' }}</dd>
+                    <dt>Pass</dt>
+                    <dd [class.sw__empty]="!summary.pass">{{ summary.pass || '—' }}</dd>
+                    <dt>Days</dt>
+                    <dd [class.sw__empty]="!summary.days">{{ summary.days || '—' }}</dd>
+                    <ng-container *ngIf="summary.method">
+                        <dt>Method</dt>
+                        <dd>{{ summary.method }}</dd>
+                    </ng-container>
+                </dl>
+                <div class="sw__total">
+                    <span>Total due</span>
+                    <b [class.sw__empty]="summary.total === null">{{ summary.total === null ? '—' : 'LKR ' + (summary.total | number:'1.0-2') }}</b>
+                </div>
+            </div>
+        </aside>
+    </div>
+</div>

@@ -1,0 +1,55 @@
+// app-select — the closed trigger. The open dropdown panel is a CDK overlay
+// rendered at the document root, so it can't be styled from here; those styles
+// live in the global partial src/styles/_app-select-panel.scss, scoped to the
+// `.app-select__panel` panelClass set in the template.
+:host {
+  display: block;
+}
+
+.app-select {
+  position: relative;
+}
+
+.app-select__field {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  background-color: var(--color-bg-surface);
+  border: 1px solid var(--color-control-border);
+  border-radius: var(--radius-sm);
+  color: var(--color-text-primary);
+  padding: 10px 34px 10px 13px;
+  font-family: var(--font-body);
+  font-size: 13px;
+  line-height: 1.2;
+  transition: border-color var(--transition-base);
+
+  // Strip Material's own trigger chrome (underline/outline/arrow) so only our
+  // dark treatment shows. ::ng-deep reaches mat-select's internal elements.
+  ::ng-deep .mat-mdc-select-trigger {
+    padding: 0;
+  }
+  ::ng-deep .mat-mdc-select-arrow-wrapper {
+    display: none;
+  }
+  ::ng-deep .mat-mdc-select-value {
+    color: var(--color-text-primary);
+  }
+  ::ng-deep .mat-mdc-select-placeholder {
+    color: var(--color-text-secondary);
+  }
+
+  &.mat-mdc-select-focused,
+  &:focus-within {
+    border-color: var(--color-gold);
+  }
+}
+
+.app-select__chevron {
+  position: absolute;
+  top: 50%;
+  right: 13px;
+  transform: translateY(-50%);
+  color: var(--color-text-secondary);
+  pointer-events: none;
+}

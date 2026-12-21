@@ -1,0 +1,93 @@
+:host {
+  display: block;
+}
+
+.app-file-upload__zone {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 2rem;
+  text-align: center;
+  cursor: pointer;
+  background-color: var(--color-bg-card);
+  border: 0.5px dashed var(--color-gold-border);
+  border-radius: var(--radius-md);
+  transition: border-color var(--transition-base), background-color var(--transition-base);
+
+  &:hover,
+  &.app-file-upload__zone--dragover {
+    border-color: var(--color-gold);
+  }
+}
+
+// The native input covers the whole zone so the entire area is clickable.
+.app-file-upload__input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.app-file-upload__icon {
+  color: var(--color-text-secondary);
+  margin-bottom: 8px;
+}
+
+.app-file-upload__title {
+  font-size: 13px;
+  color: var(--color-text-primary);
+}
+
+.app-file-upload__hint {
+  font-size: 11px;
+  color: var(--color-text-secondary);
+}
+
+// Selected-file preview sits BELOW the zone, not inside it.
+.app-file-upload__files {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.app-file-upload__file {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.app-file-upload__thumb {
+  width: 72px;
+  height: 72px;
+  flex-shrink: 0;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 2px solid var(--color-gold);
+}
+
+.app-file-upload__meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.app-file-upload__name {
+  font-size: 12px;
+  color: var(--color-text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.app-file-upload__size {
+  font-size: 11px;
+  color: var(--color-text-secondary);
+  font-variant-numeric: tabular-nums;
+}

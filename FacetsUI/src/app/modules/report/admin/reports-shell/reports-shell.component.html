@@ -1,0 +1,5 @@
+<div class="admin-page">
+  <app-page-header eyebrow="Reports" title="Reports"></app-page-header>
+  <app-tab-bar [tabs]="tabs" [activeTab]="activeTab" (tabChange)="onTabChange($event)"></app-tab-bar>
+  <router-outlet></router-outlet>
+</div>

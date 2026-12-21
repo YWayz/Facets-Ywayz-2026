@@ -1,0 +1,29 @@
+<div class="kiosk-prov">
+  <div class="kiosk-prov__card">
+    <svg class="kiosk-prov__logo" width="48" height="48" viewBox="0 0 30 30" fill="none" aria-hidden="true">
+      <polygon points="15,2 26,8.5 26,21.5 15,28 4,21.5 4,8.5" stroke="var(--color-gold)" stroke-width="1.2" />
+    </svg>
+
+    <p class="kiosk-prov__eyebrow">Device Setup</p>
+    <h1 class="kiosk-prov__title">Activate this kiosk</h1>
+    <p class="kiosk-prov__subtitle">
+      Enter the one-time provisioning code for this counter. This is done once per device.
+    </p>
+
+    <app-field label="Provisioning code" [invalid]="invalid" [error]="invalid ? 'Enter the provisioning code.' : ''">
+      <input
+        class="kiosk-prov__input"
+        type="text"
+        autocomplete="off"
+        autocapitalize="characters"
+        [(ngModel)]="code"
+        (keydown.enter)="submit()"
+        placeholder="e.g. 7F3K-92QA"
+      />
+    </app-field>
+
+    <button type="button" class="kiosk-prov__btn" [disabled]="busy" (click)="submit()">
+      {{ busy ? 'Activating…' : 'Activate kiosk' }}
+    </button>
+  </div>
+</div>

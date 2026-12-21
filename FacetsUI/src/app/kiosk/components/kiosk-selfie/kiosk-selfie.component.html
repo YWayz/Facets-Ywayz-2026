@@ -1,0 +1,55 @@
+<div class="kiosk-step kiosk-selfie">
+  <header class="kiosk-step-head">
+    <h2 class="kiosk-step-head__title">{{ title }}</h2>
+    <p class="kiosk-step-head__subtitle">{{ subtitle }}</p>
+  </header>
+
+  <div class="kiosk-selfie__stage" [class.kiosk-selfie__stage--hidden]="phase === 'review' || cameraFailed">
+    <canvas #preview class="kiosk-selfie__picture" width="480" height="640" aria-label="Camera"></canvas>
+    <div class="kiosk-selfie__oval" [ngClass]="'kiosk-selfie__oval--' + ovalTone" aria-hidden="true"></div>
+    <div class="kiosk-selfie__count" *ngIf="phase === 'countdown'" aria-live="assertive">{{ countdown }}</div>
+    <div class="kiosk-selfie__live" *ngIf="phase !== 'starting'"><b></b>Camera on</div>
+    <div class="kiosk-selfie__starting" *ngIf="phase === 'starting' && !cameraFailed">Starting the camera&hellip;</div>
+  </div>
+
+  <div class="kiosk-selfie__preview" *ngIf="phase === 'review' && previewUrl">
+    <img [src]="previewUrl" alt="Captured photo preview" />
+  </div>
+
+  <!-- what to change -->
+  <div class="kiosk-selfie__feedback" *ngIf="phase === 'positioning' && !manual && assessment && !cameraFailed"
+       [ngClass]="'kiosk-selfie__feedback--' + (assessment.ok ? 'ok' : 'warn')" role="status" aria-live="polite">
+    {{ assessment.message }}
+  </div>
+  <div class="kiosk-selfie__feedback kiosk-selfie__feedback--ok" *ngIf="phase === 'countdown'" role="status">
+    Perfect. Hold still&hellip;
+  </div>
+  <ul class="kiosk-selfie__chips" *ngIf="(phase === 'positioning' || phase === 'countdown') && !manual && !cameraFailed" aria-hidden="true">
+    <li *ngFor="let chip of chips" [class.kiosk-selfie__chip--ok]="chip.ok">{{ chip.label }}</li>
+  </ul>
+
+  <app-alert-banner *ngIf="captureFailed && phase !== 'review'" variant="error">
+    The camera was not ready yet and the photo did not come out. Please wait a moment and try again.
+  </app-alert-banner>
+
+  <!-- the face finder is not running: the visitor takes the photo -->
+  <div class="kiosk-step__actions kiosk-selfie__actions" *ngIf="manual && phase === 'positioning' && !cameraFailed">
+    <button type="button" class="kiosk-btn kiosk-btn--primary kiosk-selfie__wide" (click)="capture()">Take photo</button>
+  </div>
+  <p class="kiosk-selfie__help" *ngIf="manual && phase === 'positioning' && !cameraFailed">Need help? Please ask a member of staff.</p>
+
+  <app-alert-banner *ngIf="cameraFailed" variant="error">
+    The camera could not be started. Please check that it is connected and not in use by another program.
+  </app-alert-banner>
+  <div class="kiosk-step__actions kiosk-selfie__actions" *ngIf="cameraFailed">
+    <button type="button" class="kiosk-btn kiosk-btn--primary" (click)="retryCamera()">Try the camera again</button>
+  </div>
+  <p class="kiosk-selfie__help" *ngIf="cameraFailed">
+    If it still does not work, please ask a member of staff for help. The screen returns to the start after a minute without a touch.
+  </p>
+
+  <div class="kiosk-step__actions kiosk-selfie__actions" *ngIf="phase === 'review'">
+    <button type="button" class="kiosk-btn kiosk-btn--ghost" (click)="retake()">Retake</button>
+    <button type="button" class="kiosk-btn kiosk-btn--primary" (click)="confirm()">Use this photo &#8594;</button>
+  </div>
+</div>

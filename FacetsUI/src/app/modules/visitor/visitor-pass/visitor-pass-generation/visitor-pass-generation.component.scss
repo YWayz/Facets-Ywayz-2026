@@ -1,0 +1,40 @@
+// Pass Generation > Generate pass: the page around the badge (the badge itself is styled in pass-card.styles.ts).
+.ppg__body {
+  padding: 24px 28px 40px;
+}
+
+.ppg__stage {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 36px;
+  align-items: flex-start;
+}
+
+// The preview is shown a little larger than life; the print window prints it at true size.
+.ppg__preview {
+  width: calc(92mm * 1.2);
+  height: calc(140mm * 1.2);
+  flex: 0 0 auto;
+
+  .pc-badge {
+    transform: scale(1.2);
+    transform-origin: top left;
+    box-shadow: 0 6px 18px rgba(11, 34, 64, 0.14);
+  }
+}
+
+.ppg__side {
+  max-width: 420px;
+  padding-top: 8px;
+}
+
+.ppg__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 18px;
+
+  a.sw__btn {
+    text-decoration: none;
+  }
+}

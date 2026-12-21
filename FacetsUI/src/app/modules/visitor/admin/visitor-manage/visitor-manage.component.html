@@ -1,0 +1,46 @@
+<div class="admin-page">
+  <app-page-header eyebrow="Visitors" title="Visitor Management"></app-page-header>
+
+  <app-filter-bar>
+    <div filter-bar-left class="admin-page__search">
+      <input
+        class="reg-input"
+        type="text"
+        placeholder="Search by name, NIC, passport or mobile…"
+        (input)="onSearch($any($event.target).value)"
+      />
+    </div>
+    <div filter-bar-right class="vm-filters">
+      <div class="vm-country">
+        <input
+          class="reg-input"
+          type="text"
+          placeholder="Country"
+          [formControl]="countryCtrl"
+          [matAutocomplete]="countryAuto"
+        />
+        <mat-autocomplete #countryAuto="matAutocomplete" class="facets-autocomplete-host" panelClass="facets-autocomplete">
+          <mat-option *ngFor="let c of filteredCountries | async" [value]="c">{{ c }}</mat-option>
+        </mat-autocomplete>
+      </div>
+      <app-select class="vm-status" [options]="statusOptions" [(ngModel)]="statusFilter" placeholder="All statuses"></app-select>
+    </div>
+  </app-filter-bar>
+
+  <app-data-table
+    *ngIf="filteredVisitors.length; else empty"
+    [columns]="columns"
+    [rows]="filteredVisitors"
+    (rowClick)="openVisitor($any($event))"
+  ></app-data-table>
+
+  <ng-template #empty>
+    <app-empty-state message="No visitors found for this event"></app-empty-state>
+  </ng-template>
+</div>
+
+<ng-template #statusCell let-row>
+  <app-badge [variant]="row.status === 'Active' ? 'success' : row.status === 'BlackListed' ? 'error' : 'muted'">
+    {{ row.status === 'BlackListed' ? 'Blacklisted' : row.status }}
+  </app-badge>
+</ng-template>

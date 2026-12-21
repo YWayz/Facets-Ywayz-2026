@@ -1,0 +1,32 @@
+<div class="admin-page">
+  <div>
+    <button type="button" class="admin-back" (click)="back()">
+      <mat-icon>arrow_back</mat-icon>
+      Back to visitors
+    </button>
+    <app-page-header eyebrow="Visitor Management" [title]="fullName || 'Visitor'"></app-page-header>
+  </div>
+
+  <mat-tab-group class="facets-tabs" mat-stretch-tabs="false" animationDuration="0ms">
+    <mat-tab label="Profile">
+      <ng-template matTabContent>
+        <facets-admin-visitor-view-profile (fullNameChange)="fullName = $event"></facets-admin-visitor-view-profile>
+      </ng-template>
+    </mat-tab>
+    <mat-tab label="Pass">
+      <ng-template matTabContent>
+        <facets-admin-visitor-view-pass></facets-admin-visitor-view-pass>
+      </ng-template>
+    </mat-tab>
+    <mat-tab label="Attachments">
+      <ng-template matTabContent>
+        <facets-admin-visitor-view-attachment></facets-admin-visitor-view-attachment>
+      </ng-template>
+    </mat-tab>
+    <mat-tab label="Activity">
+      <ng-template matTabContent>
+        <facets-admin-visitor-view-activity></facets-admin-visitor-view-activity>
+      </ng-template>
+    </mat-tab>
+  </mat-tab-group>
+</div>

@@ -1,0 +1,69 @@
+<facets-block-ui [isBlocked]="isBlocked"></facets-block-ui>
+<ng-container *ngIf="newDesign">
+    <div class="sw__card">
+        <p class="sw__kicker">Visitor</p>
+        <h2 class="sw__heading">Find the visitor</h2>
+        <p class="sw__sub">Search by NIC or passport number to reuse an existing visitor.</p>
+        <form #verificationFormNew="ngForm" (ngSubmit)="verificationProcess(verificationFormNew)">
+            <div class="sw__row">
+                <div>
+                    <span class="sw__label" id="sw-idtype">ID type</span>
+                    <div class="sw__seg" role="radiogroup" aria-labelledby="sw-idtype">
+                        <label><input type="radio" name="optradio" (change)="changeSearchValue()" [(ngModel)]="selectedDocumentType" [value]="'nic'" [disabled]="isDisableNicPassport"><span>NIC</span></label>
+                        <label><input type="radio" name="optradio" (change)="changeSearchValue()" [(ngModel)]="selectedDocumentType" [value]="'passport'" [disabled]="isDisableNicPassport"><span>Passport</span></label>
+                    </div>
+                </div>
+                <div class="sw__grow">
+                    <label class="sw__label" for="sw-search">NIC / Passport no. <span class="sw__req">*</span></label>
+                    <input id="sw-search" class="sw__input" aria-label="NIC or passport number" placeholder="Ex. 0000000000" (keyup)="changeSearchValue()" name="search" [(ngModel)]="searchValue" #searchNew="ngModel" [disabled]="isDisableNicPassport" required>
+                </div>
+                <button id="verify" type="submit" class="sw__btn" *ngIf="!isDisableNicPassport">Verify</button>
+            </div>
+            <div class="sw__error" *ngIf="(searchNew.touched || isFormSubmitted) && searchNew.errors?.required">
+                NIC/Passport number is required
+            </div>
+        </form>
+    </div>
+</ng-container>
+
+<ng-container *ngIf="!newDesign">
+    <div class="info-card">
+        <div class="card-h container-fluid">
+            <div class="sub-head">NIC/Passport No. for verification</div>
+        </div>
+        <hr>
+        <div class="card-b">
+            <form #verificationForm="ngForm">
+                <div class="container-fluid">
+                    <div class="row">
+                        <div class="col-lg-10 col-md-8 col-sm-12">
+                            <div class="form-group w-100">
+                                <label>Enter NIC/Passport</label><span class="danger-color">*</span>
+                                <input class="form-control" aria-label="NIC or passport number" placeholder="Ex. 0000000000" (keyup)="changeSearchValue()" name="search" [(ngModel)]="searchValue" #search="ngModel" [disabled]="isDisableNicPassport" required>
+                            </div>
+                            <div class="danger"
+                                *ngIf="(search.touched || isFormSubmitted) && search.errors?.required">
+                                NIC/Passport number is required
+                            </div>
+                        </div>
+                        <div class="col-lg-2 col-md-4 col-sm-12 margin-top" *ngIf="!isDisableNicPassport">
+                            <button id="verify" type="button" class="btn btn-primary w-100" (click)="verificationProcess(verificationForm);">Verify</button>
+                        </div>
+                    </div>
+                    <div class="row mt-3">
+                        <div class="col">
+                            <label class="mr-2">
+                                <input class="mr-1" type="radio" name="optradio" (change)="changeSearchValue()" [(ngModel)]="selectedDocumentType"
+                                    [value]="'nic'" checked [disabled]="isDisableNicPassport">NIC
+                            </label>
+                            <label>
+                                <input class="mr-1" type="radio" name="optradio" (change)="changeSearchValue()" [(ngModel)]="selectedDocumentType"
+                                    [value]="'passport'" [disabled]="isDisableNicPassport">Passport
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</ng-container>

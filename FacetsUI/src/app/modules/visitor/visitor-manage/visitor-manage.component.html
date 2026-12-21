@@ -1,0 +1,81 @@
+<div class="adm">
+    <div class="adm__header">
+        <h1 class="adm__title">Visitor</h1>
+    </div>
+    <facets-block-ui [isBlocked]="isBlocked"></facets-block-ui>
+    <section class="adm__body">
+        <div class="adm__toolbar">
+            <div class="adm__search">
+                <span class="material-icons-round adm__search-icon">search</span>
+                <input class="adm__search-input" type="text" aria-label="Search visitors"
+                    placeholder="Search name, NIC/passport, reference or mobile" [(ngModel)]="searchModel.searchTerm">
+                <button type="button" class="adm__clear" aria-label="Clear search" (click)="clearSearchTerm()"
+                    *ngIf="searchModel.searchTerm.length > 0">
+                    <span class="material-icons-round">close</span>
+                </button>
+            </div>
+            <button type="button" class="adm__btn adm__btn--primary" (click)="search()">Search</button>
+            <button type="button" class="adm__btn adm__btn--ghost" (click)="reset()">Reset</button>
+            <button type="button" class="adm__btn adm__btn--primary" (click)="showFilterSection()">Filter</button>
+        </div>
+
+        <form [formGroup]="visitorForm">
+            <div class="adm__filters" *ngIf="isFilterShow">
+                <div class="adm__filter">
+                    <label for="vm-country">Select Country</label>
+                    <input id="vm-country" type="text" placeholder="Select country" aria-label="Select country"
+                        class="adm__control" formControlName="countryId" [matAutocomplete]="auto">
+                    <mat-autocomplete autoActiveFirstOption #auto="matAutocomplete">
+                        <mat-option *ngFor="let option of filteredOptions | async" [value]="option.value">
+                            {{option.value}}
+                        </mat-option>
+                    </mat-autocomplete>
+                </div>
+                <div class="adm__filter">
+                    <label for="vm-status">Status</label>
+                    <mat-select id="vm-status" class="adm__control" placeholder="Choose a visitor status"
+                        formControlName="visitorStatus">
+                        <mat-option value="active">Active</mat-option>
+                        <mat-option value="blackListed">BlackListed</mat-option>
+                    </mat-select>
+                </div>
+            </div>
+        </form>
+
+        <div class="adm__table-wrap">
+            <table class="adm__table">
+                <thead>
+                    <tr>
+                        <th>Full Name</th>
+                        <th>NIC/Passport No.</th>
+                        <th>Mobile No.</th>
+                        <th>Country</th>
+                        <th class="adm__status-col">Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let visitor of registeredVisitors">
+                        <td><button type="button" class="adm__link"
+                                (click)="navigateToVisitorProfile(visitor.visitorId, visitor.id)">{{ visitor.firstame + ' ' + visitor.lastame }}</button></td>
+                        <td>{{ (visitor.nicNumber == null || visitor.nicNumber == undefined) ? visitor.passportNumber :
+                            visitor.nicNumber }}</td>
+                        <td>{{ visitor.mobileNumber }}</td>
+                        <td>{{ visitor.countryName }}</td>
+                        <td class="adm__status-col">
+                            <div class="adm__status" [ngClass]="'adm__' + getVisitorStatusClass(visitor.visitorStatus)">
+                                {{ visitor.visitorStatus }}
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+            <facets-no-records [items]="registeredVisitors"></facets-no-records>
+        </div>
+        <div class="adm__footer">
+            <mat-paginator [length]="searchModel.totalRecords" [pageSize]="searchModel.pageSize"
+                (page)="pageChanged($event)" [pageSizeOptions]="pageSizeOptions" aria-label="Select page"
+                [showFirstLastButtons]="true">
+            </mat-paginator>
+        </div>
+    </section>
+</div>

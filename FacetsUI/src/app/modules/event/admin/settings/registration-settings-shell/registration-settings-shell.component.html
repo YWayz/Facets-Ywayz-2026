@@ -1,0 +1,11 @@
+<div class="admin-page">
+  <div>
+    <button type="button" class="admin-back" (click)="back()">
+      <mat-icon>arrow_back</mat-icon>
+      Back to events
+    </button>
+    <app-page-header eyebrow="Event Settings" [title]="eventName"></app-page-header>
+  </div>
+  <app-tab-bar [tabs]="tabs" [activeTab]="activeTab" (tabChange)="onTabChange($event)"></app-tab-bar>
+  <router-outlet></router-outlet>
+</div>

@@ -1,0 +1,61 @@
+// =============================================================================
+// Angular Material theme — Facets website palette (light)
+// =============================================================================
+//
+// Keeps Angular Material's own components (menu, dialog, tabs, inputs, datepicker, paginator, ...) consistent with the light app:
+// Material's built-in LIGHT theme with the Facets brand blue as primary and accent. The visual design itself lives in
+// tokens.scss and the component CSS.
+// =============================================================================
+@use 'sass:color';
+@use '@angular/material' as mat;
+
+@include mat.core();
+
+// Palette generated from the single brand blue hex. Used for both
+// primary and accent — this theme isn't trying to express two brand colours,
+// just to give Material a coherent, on-brand light palette to work with.
+$gold-base: #3369af; // website button blue; white text on it is 5.9:1
+
+$facets-gold-palette: (
+  50: color.scale($gold-base, $lightness: 55%),
+  100: color.scale($gold-base, $lightness: 40%),
+  200: color.scale($gold-base, $lightness: 25%),
+  300: color.scale($gold-base, $lightness: 10%),
+  400: color.scale($gold-base, $lightness: 5%),
+  500: $gold-base,
+  600: color.scale($gold-base, $lightness: -8%),
+  700: color.scale($gold-base, $lightness: -16%),
+  800: color.scale($gold-base, $lightness: -24%),
+  900: color.scale($gold-base, $lightness: -32%),
+  A100: color.scale($gold-base, $lightness: 45%),
+  A200: color.scale($gold-base, $lightness: 30%),
+  A400: color.scale($gold-base, $lightness: -8%),
+  A700: color.scale($gold-base, $lightness: -20%),
+  contrast: (
+    50: rgba(black, 0.87),
+    100: rgba(black, 0.87),
+    200: rgba(black, 0.87),
+    300: rgba(black, 0.87),
+    400: white,
+    500: white,
+    600: white,
+    700: white,
+    800: white,
+    900: white,
+    A100: rgba(black, 0.87),
+    A200: rgba(black, 0.87),
+    A400: white,
+    A700: white,
+  ),
+);
+
+$facets-primary: mat.define-palette($facets-gold-palette);
+$facets-accent: mat.define-palette($facets-gold-palette);
+$facets-warn: mat.define-palette(mat.$red-palette);
+
+$facets-theme: mat.define-light-theme((color: (primary: $facets-primary,
+        accent: $facets-accent,
+        warn: $facets-warn,
+      )));
+
+@include mat.all-component-themes($facets-theme);

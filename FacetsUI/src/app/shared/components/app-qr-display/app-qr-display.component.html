@@ -1,0 +1,87 @@
+<div class="app-qr-display" *ngIf="passData">
+  <!-- HEADER -->
+  <div class="app-qr-display__header">
+    <div class="app-qr-display__brand">
+      <span class="app-qr-display__brand-name">FACETS</span>
+      <span class="app-qr-display__brand-event">{{ passData.eventName }}</span>
+    </div>
+    <svg class="app-qr-display__gem" width="30" height="30" viewBox="0 0 30 30" fill="none" aria-hidden="true">
+      <polygon points="15,2 26,8.5 26,21.5 15,28 4,21.5 4,8.5" stroke="var(--color-gold)" stroke-width="1.4" />
+      <polygon points="15,8 20.5,11.25 20.5,18.75 15,22 9.5,18.75 9.5,11.25" fill="var(--color-gold)" fill-opacity="0.15" stroke="var(--color-gold)" stroke-width="1" />
+    </svg>
+  </div>
+
+  <!-- BODY -->
+  <div class="app-qr-display__body">
+    <app-badge [variant]="categoryVariant" [dot]="false">{{ passData.passCategory }}</app-badge>
+
+    <div
+      class="app-qr-display__payment app-qr-display__payment--comp"
+      *ngIf="passData.isComplimentary"
+    >&#9670; Complimentary admission</div>
+    <div
+      class="app-qr-display__payment app-qr-display__payment--paid"
+      *ngIf="!passData.isComplimentary && passData.isPaid"
+    >&#10003; Paid&nbsp;·&nbsp;{{ passData.amountPaid }}&nbsp;·&nbsp;{{ passData.paymentMethod }}</div>
+
+    <h2 class="app-qr-display__name">{{ passData.visitorName }}</h2>
+    <div class="app-qr-display__org" *ngIf="passData.organisation">{{ passData.organisation }}</div>
+
+    <div class="app-qr-display__grid">
+      <div class="app-qr-display__cell" *ngIf="passData.country">
+        <span class="app-qr-display__label">Country</span>
+        <span class="app-qr-display__value">{{ passData.country }}</span>
+      </div>
+      <div class="app-qr-display__cell">
+        <span class="app-qr-display__label">Reference</span>
+        <span class="app-qr-display__value app-qr-display__value--mono">{{ passData.ref }}</span>
+      </div>
+      <div class="app-qr-display__cell">
+        <span class="app-qr-display__label">Attendance</span>
+        <span class="app-qr-display__value">{{ passData.eventDates }}</span>
+      </div>
+      <div class="app-qr-display__cell" *ngIf="passData.zoneAccess.length">
+        <span class="app-qr-display__label">Zone access</span>
+        <span class="app-qr-display__value">{{ passData.zoneAccess.join(' · ') }}</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- QR -->
+  <div class="app-qr-display__qr">
+    <div class="app-qr-display__qr-box">
+      <qrcode
+        [qrdata]="passData.qrPayload"
+        [width]="160"
+        [margin]="0"
+        [errorCorrectionLevel]="'M'"
+        [colorDark]="qrColorDark"
+        [colorLight]="qrColorLight"
+        [elementType]="'canvas'"
+        [alt]="'Entry QR pass for ' + passData.visitorName"
+      ></qrcode>
+      <span class="app-qr-display__corner app-qr-display__corner--tl"></span>
+      <span class="app-qr-display__corner app-qr-display__corner--tr"></span>
+      <span class="app-qr-display__corner app-qr-display__corner--bl"></span>
+      <span class="app-qr-display__corner app-qr-display__corner--br"></span>
+    </div>
+    <div class="app-qr-display__qr-ref">{{ passData.ref }}</div>
+    <div class="app-qr-display__qr-note">Scan at entry gate · One-time use per visit session</div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="app-qr-display__footer">
+    <div class="app-qr-display__footer-dates">
+      <span class="app-qr-display__label">Valid dates</span>
+      <span class="app-qr-display__footer-value">{{ passData.eventDates }}</span>
+    </div>
+    <div class="app-qr-display__zones">
+      <span
+        class="app-qr-display__zone-dot"
+        *ngFor="let zone of passData.zoneAccess; let i = index"
+        [style.background]="zoneDotColor(i)"
+        [attr.title]="zone"
+      ></span>
+    </div>
+  </div>
+</div>

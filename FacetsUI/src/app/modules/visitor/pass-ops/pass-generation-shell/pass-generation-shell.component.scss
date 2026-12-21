@@ -1,0 +1,51 @@
+:host {
+  display: block;
+}
+
+.pass-gen {
+  padding: 1.75rem 2rem 3rem;
+}
+
+.pass-gen__dates {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 1.5rem 0;
+}
+
+.pass-gen__date {
+  padding: 8px 16px;
+  border: 0.5px solid var(--color-border-mid);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-text-secondary);
+  font-family: var(--font-body);
+  font-size: 12px;
+  cursor: pointer;
+  transition: background-color var(--transition-base), color var(--transition-base), border-color var(--transition-base);
+
+  &:hover {
+    color: var(--color-text-primary);
+    border-color: var(--color-text-secondary);
+  }
+}
+
+.pass-gen__date--active {
+  background-color: var(--color-gold);
+  border-color: var(--color-gold);
+  color: var(--color-bg-primary);
+
+  &:hover {
+    color: var(--color-bg-primary);
+    background-color: var(--color-gold-hover);
+  }
+}
+
+.pass-gen__search {
+  margin-bottom: 1.25rem;
+  max-width: 420px;
+}
+
+.pass-gen__empty {
+  padding: 3rem 0;
+}

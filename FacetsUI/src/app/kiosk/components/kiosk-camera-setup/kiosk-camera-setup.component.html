@@ -1,0 +1,61 @@
+<div class="cs">
+  <header class="cs__bar">Camera set-up &middot; staff only</header>
+
+  <div class="cs__body">
+    <div class="cs__stage">
+      <canvas #preview class="cs__picture" width="480" height="640" aria-label="Camera"></canvas>
+      <div class="cs__oval" [class.cs__oval--ok]="assessment?.ok"></div>
+      <div class="cs__line"></div>
+      <div class="cs__msg" *ngIf="cameraMessage">{{ cameraMessage }}</div>
+    </div>
+
+    <div class="cs__side">
+      <section class="cs__card">
+        <h2>What the camera sees</h2>
+        <dl>
+          <dt>Camera picture</dt><dd>{{ sourceSize || '-' }}</dd>
+          <dt>Face finder</dt><dd>{{ finderReady === null ? 'loading...' : finderReady ? 'running' : 'not available (visitors take the photo by hand)' }}</dd>
+          <dt>Says</dt><dd>{{ assessment?.message || '-' }}</dd>
+          <dt>Face width</dt><dd>{{ fmt(assessment?.measured?.faceWidth) }} (want {{ settings.limits.minFaceWidth }} to {{ settings.limits.maxFaceWidth }})</dd>
+          <dt>Sideways offset</dt><dd>{{ fmt(assessment?.measured?.offsetX) }} (most {{ settings.limits.maxOffsetX }})</dd>
+          <dt>Up / down offset</dt><dd>{{ fmt(assessment?.measured?.offsetY) }} (most {{ settings.limits.maxOffsetY }})</dd>
+          <dt>Tilt</dt><dd>{{ fmt(assessment?.measured?.tiltDeg, 1) }}&deg; (most {{ settings.limits.maxTiltDeg }})</dd>
+          <dt>Turn</dt><dd>{{ fmt(assessment?.measured?.turn) }} (most {{ settings.limits.maxTurn }})</dd>
+          <dt>Brightness</dt><dd>{{ fmt(assessment?.measured?.brightness, 0) }} (want {{ settings.limits.minBrightness }} to {{ settings.limits.maxBrightness }})</dd>
+        </dl>
+      </section>
+
+      <section class="cs__card">
+        <h2>Camera</h2>
+        <label>Camera
+          <select [(ngModel)]="settings.deviceId" (ngModelChange)="changed(true)">
+            <option value="">First camera found</option>
+            <option *ngFor="let c of cameras" [value]="c.id">{{ c.label }}</option>
+          </select>
+        </label>
+        <label>Turn the picture
+          <select [(ngModel)]="settings.rotate" (ngModelChange)="changed()">
+            <option [ngValue]="0">Not turned</option>
+            <option [ngValue]="90">90&deg; clockwise</option>
+            <option [ngValue]="180">Upside down</option>
+            <option [ngValue]="270">90&deg; anticlockwise</option>
+          </select>
+        </label>
+        <label class="cs__check"><input type="checkbox" [(ngModel)]="settings.mirror" (ngModelChange)="changed()"> Show the preview as a mirror</label>
+      </section>
+
+      <section class="cs__card">
+        <h2>Limits</h2>
+        <label *ngFor="let f of limitFields">{{ f.label }}
+          <input type="number" [step]="f.step" [(ngModel)]="settings.limits[f.key]" (ngModelChange)="changed()">
+        </label>
+      </section>
+
+      <div class="cs__actions">
+        <button type="button" (click)="save()">Save on this kiosk</button>
+        <button type="button" class="cs__ghost" (click)="reset()">Back to the standard settings</button>
+        <span class="cs__saved" *ngIf="saved">Saved.</span>
+      </div>
+    </div>
+  </div>
+</div>

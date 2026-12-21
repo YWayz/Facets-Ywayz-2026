@@ -1,0 +1,75 @@
+:host {
+  display: block;
+}
+
+.pav-sessions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.pav-sessions__label {
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+}
+
+.pav-session {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border: 0.5px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-bg-surface);
+}
+
+.pav-session__info {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  font-size: 12px;
+}
+
+.pav-session__date {
+  color: var(--color-gold);
+  font-weight: 500;
+}
+
+.pav-session__time {
+  font-family: var(--font-mono);
+  color: var(--color-text-primary);
+}
+
+.pav-session__count {
+  color: var(--color-text-secondary);
+}
+
+.pav-lock {
+  font-size: 11px;
+  width: 11px;
+  height: 11px;
+  vertical-align: middle;
+}
+
+.pav-add {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr 0.9fr auto;
+  gap: 8px;
+  align-items: center;
+  padding-top: 4px;
+}
+
+.pav-sessions__error {
+  font-size: 11px;
+  color: var(--color-error);
+}
+
+@media (max-width: 520px) {
+  .pav-add {
+    grid-template-columns: 1fr 1fr;
+  }
+}

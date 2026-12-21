@@ -1,0 +1,56 @@
+<form class="kiosk-step kiosk-details" [formGroup]="form" (ngSubmit)="submit()">
+  <header class="kiosk-step-head">
+    <h2 class="kiosk-step-head__title">Your details</h2>
+    <p class="kiosk-step-head__subtitle">Enter your information as it should appear on your badge.</p>
+  </header>
+
+  <div class="kiosk-details__grid">
+    <app-field label="First name" [invalid]="invalid('firstName')" error="First name is required">
+      <input class="kiosk-input" type="text" formControlName="firstName" />
+    </app-field>
+    <app-field label="Last name" [invalid]="invalid('lastName')" error="Last name is required">
+      <input class="kiosk-input" type="text" formControlName="lastName" />
+    </app-field>
+  </div>
+
+  <div class="kiosk-details__grid">
+    <app-field label="Mobile number" [invalid]="(form.get('mobileNumber')?.touched || isSubmitted) && !!mobileError" [error]="mobileError">
+      <input class="kiosk-input" type="tel" inputmode="tel" formControlName="mobileNumber" placeholder="077 123 4567 or +44 7700 900123" />
+    </app-field>
+    <app-field label="Country" [invalid]="invalid('countryId')" error="Country is required">
+      <app-select formControlName="countryId" [options]="countries" placeholder="Select country"></app-select>
+    </app-field>
+  </div>
+
+  <app-field label="Email address (optional)" [invalid]="invalid('email')" error="Enter a valid email address">
+    <input class="kiosk-input" type="email" inputmode="email" formControlName="email" placeholder="you@example.com" />
+  </app-field>
+
+  <app-field *ngIf="showCompany" label="Company / organisation (optional)">
+    <input class="kiosk-input" type="text" formControlName="companyName" />
+  </app-field>
+
+  <app-field label="Address (optional)">
+    <input class="kiosk-input" type="text" formControlName="address" />
+  </app-field>
+
+  <!-- Days attending: only the days still ahead are offered; the total follows the days chosen. -->
+  <div class="kiosk-days" *ngIf="availableDays.length > 1" role="group" aria-labelledby="kiosk-days-title">
+    <span id="kiosk-days-title" class="kiosk-days__title">Which days will you attend?</span>
+    <div class="kiosk-days__list">
+      <button type="button" class="kiosk-days__day kiosk-days__day--all" [class.kiosk-days__day--on]="allDaysSelected"
+              (click)="selectAllDays()">All days</button>
+      <button type="button" class="kiosk-days__day" *ngFor="let day of availableDays"
+              [class.kiosk-days__day--on]="isDaySelected(day.id)" [attr.aria-pressed]="isDaySelected(day.id)"
+              (click)="toggleDay(day.id)"><span class="kiosk-days__tick" *ngIf="isDaySelected(day.id)" aria-hidden="true">&#10003;</span>{{ dayLabel(day) }}</button>
+    </div>
+    <p class="kiosk-days__total" aria-live="polite">
+      <ng-container *ngIf="quoteLoading">Updating the total...</ng-container>
+      <ng-container *ngIf="!quoteLoading">{{ quoteText }}</ng-container>
+    </p>
+  </div>
+
+  <div class="kiosk-step__actions">
+    <button type="submit" class="kiosk-btn kiosk-btn--primary">Continue &#8594;</button>
+  </div>
+</form>

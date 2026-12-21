@@ -1,0 +1,37 @@
+<div class="pass-card">
+  <h1 class="pass-card__title">Your Entry Pass</h1>
+  <p class="pass-card__subtitle">Payment confirmed. Your QR pass and receipt have been sent to your email.</p>
+
+  <div class="pass-card__qr">
+    <app-qr-display [passData]="passData"></app-qr-display>
+  </div>
+
+  <facets-receipt-box
+    [visitorType]="passData.passCategory"
+    [amount]="passData.amountPaid || ''"
+    [method]="paymentMethod"
+    [transactionRef]="transactionRef"
+    [registrationRef]="passData.ref"
+    [email]="email"
+    [timestamp]="timestamp"
+    [isComplimentary]="isComplimentary"
+  ></facets-receipt-box>
+
+  <facets-wallet-actions
+    [walletEnabled]="walletEnabled"
+    (appleWalletClick)="appleWalletClick.emit()"
+    (googleWalletClick)="googleWalletClick.emit()"
+    (downloadPdfClick)="downloadPdfClick.emit()"
+  ></facets-wallet-actions>
+
+  <div class="pass-card__note">
+    <svg class="pass-card__note-icon" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+      <circle cx="8" cy="8" r="6.5" stroke="currentColor" stroke-width="1.2" />
+      <path d="M5 8.2 L7 10.2 L11 6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+    </svg>
+    <span class="pass-card__note-text">
+      Your registration and payment are confirmed. A receipt and QR pass have been sent to your email.
+      Present the QR code at any entry gate.
+    </span>
+  </div>
+</div>

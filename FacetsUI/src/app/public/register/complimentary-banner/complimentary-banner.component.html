@@ -1,0 +1,18 @@
+<div class="comp-banner">
+  <div class="comp-banner__body">
+    <svg class="comp-banner__icon" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.4" />
+      <path d="M7.5 12.5 L10.5 15.5 L16.5 8.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+    </svg>
+    <div class="comp-banner__text">
+      <p class="comp-banner__title">Complimentary admission</p>
+      <p class="comp-banner__desc">
+        Your invitation has been verified and your identity details are in. No payment is required.
+        Press Continue to receive your QR pass.
+      </p>
+    </div>
+  </div>
+  <button type="button" class="reg-btn reg-btn--primary comp-banner__continue" (click)="continueClicked.emit()">
+    Continue &#8594;
+  </button>
+</div>

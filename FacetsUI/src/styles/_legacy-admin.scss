@@ -1,0 +1,36 @@
+// =============================================================================
+// Legacy admin compatibility layer
+// =============================================================================
+//
+// The ~70 admin screens that have not been migrated to the new design yet were written for a light Angular Material
+// theme + Bootstrap + the Lexend font. The redesign swapped the global theme for a dark one, which left those screens
+// with pale text on white panels and no grid. Everything the old screens need is restored here, scoped to the
+// `.legacy-admin` container (applied by the admin layout), so nothing else in the app is affected:
+//   - Bootstrap rules:      src/styles/legacy-bootstrap.css (generated, scoped; see scripts/build-legacy-bootstrap.js)
+//   - Material colours:     the original light theme, nested under .legacy-admin below
+//   - font + page colour:   the original global values
+//
+// When a screen is migrated it stops depending on this; when the last one is migrated this whole layer is deleted.
+// =============================================================================
+@use '@angular/material' as mat;
+
+$legacy-theme: mat.define-light-theme((color: (primary: mat.define-palette(mat.$indigo-palette),
+        accent: mat.define-palette(mat.$pink-palette, A200, A100, A400),
+        warn: mat.define-palette(mat.$red-palette),
+      )));
+
+.legacy-admin {
+  @include mat.all-component-colors($legacy-theme);
+}
+
+// Original page colour and text colour (the old global `body` rule). Declared after Bootstrap's scoped body rule
+// (legacy-bootstrap.css is loaded first), so it wins at equal specificity.
+.legacy-admin {
+  background-color: #f5f5f7;
+  color: #212529;
+}
+
+// Original `* { font-family: Lexend }`. :where() keeps specificity at zero so icon fonts (.material-icons etc.) still win.
+:where(.legacy-admin) * {
+  font-family: 'Lexend', sans-serif;
+}

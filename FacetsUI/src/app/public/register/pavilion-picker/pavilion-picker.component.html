@@ -1,0 +1,18 @@
+<section class="pav" *ngIf="visibleOptions.length > 0" aria-labelledby="pav-heading">
+  <h3 class="pav__title" id="pav-heading">Pavilion sessions <span class="pav__optional">(optional)</span></h3>
+  <p class="pav__hint">Add a session to visit a pavilion. Each session is charged at the rate shown.</p>
+
+  <div class="pav__group" *ngFor="let option of visibleOptions">
+    <div class="pav__name">{{ option.name }} <span class="pav__rate">LKR {{ option.rate | number: '1.2-2' }} per session</span></div>
+    <label class="pav__session" *ngFor="let s of sessionsOf(option)" [class.pav__session--on]="isSelected(s.id)">
+      <input type="checkbox" [checked]="isSelected(s.id)" [disabled]="disabled" (change)="toggle(s.id)" />
+      <span class="pav__when">
+        {{ s.eventDate | date: 'EEE d MMM yyyy' : 'UTC' }} ·
+        {{ s.startTime | date: 'h:mm a' : tz }} – {{ s.endTime | date: 'h:mm a' : tz }}
+      </span>
+      <span class="pav__seats">{{ s.seatsLeft }} seat{{ s.seatsLeft === 1 ? '' : 's' }} left</span>
+    </label>
+  </div>
+
+  <p class="pav__total" *ngIf="selected.length > 0 && amountText">Pavilion sessions: <strong>{{ amountText }}</strong></p>
+</section>

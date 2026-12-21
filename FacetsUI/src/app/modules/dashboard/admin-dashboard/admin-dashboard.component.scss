@@ -1,0 +1,182 @@
+:host {
+  display: block;
+}
+
+.admin-dashboard {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+// Welcome header — projected title with the name in italic gold
+.admin-dashboard__name {
+  font-style: italic;
+  color: var(--color-gold);
+}
+
+// ---- Stat cards row -------------------------------------------------------
+.admin-dashboard__stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+// ---- Lower region: quick access + event info ------------------------------
+.admin-dashboard__lower {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+// ---- Quick links 2x2 grid -------------------------------------------------
+.admin-dashboard__links {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.ql {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  background: var(--color-bg-surface);
+  border: 1px solid var(--color-border);
+  border-left: 2px solid transparent;
+  border-radius: var(--radius-md);
+  text-decoration: none;
+  cursor: pointer;
+  transition: border-color var(--transition-base), background var(--transition-base), transform var(--transition-base);
+}
+
+.ql:hover {
+  border-left-color: var(--color-gold);
+  background: var(--color-gold-pale);
+  transform: translateX(2px);
+}
+
+.ql:hover .ql__arrow {
+  color: var(--color-gold);
+  transform: translateX(2px);
+}
+
+.ql__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  border-radius: var(--radius-sm);
+  background: var(--color-gold-pale);
+  color: var(--color-gold);
+
+  mat-icon {
+    font-size: 20px;
+    width: 20px;
+    height: 20px;
+  }
+}
+
+.ql__text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.ql__title {
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-text-primary);
+  letter-spacing: 0.01em;
+}
+
+.ql__subtitle {
+  font-family: var(--font-body);
+  font-size: 10px;
+  color: var(--color-text-secondary);
+  letter-spacing: 0.02em;
+}
+
+.ql__arrow {
+  margin-left: auto;
+  flex-shrink: 0;
+  color: var(--color-text-disabled);
+  font-size: 18px;
+  width: 18px;
+  height: 18px;
+  transition: color var(--transition-base), transform var(--transition-base);
+}
+
+// ---- Event info panel body ------------------------------------------------
+.ev {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ev__name {
+  font-family: var(--font-display);
+  font-size: 22px;
+  line-height: 1.2;
+  color: var(--color-text-primary);
+}
+
+.ev__dates {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-body);
+  font-size: 12px;
+  color: var(--color-text-secondary);
+
+  mat-icon {
+    font-size: 16px;
+    width: 16px;
+    height: 16px;
+    color: var(--color-gold);
+  }
+}
+
+.ev__divider {
+  height: 1px;
+  background: var(--color-border);
+  margin: 4px 0;
+}
+
+.ev__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.ev__label {
+  font-family: var(--font-body);
+  font-size: 12px;
+  color: var(--color-text-secondary);
+}
+
+.ev__value {
+  font-family: var(--font-mono);
+  font-size: 16px;
+  color: var(--color-gold);
+}
+
+// ---- Responsive -----------------------------------------------------------
+@media (max-width: 900px) {
+  .admin-dashboard__lower {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .admin-dashboard__stats {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .admin-dashboard__links {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

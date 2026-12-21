@@ -1,0 +1,34 @@
+<div class="app-data-table__scroll">
+  <table class="app-data-table">
+    <thead>
+      <tr>
+        <th
+          *ngFor="let col of columns"
+          class="app-data-table__th"
+          [ngClass]="'app-data-table__cell--' + (col.align || 'left')"
+        >{{ col.label }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr
+        *ngFor="let row of rows"
+        class="app-data-table__row"
+        [class.app-data-table__row--clickable]="clickableRows"
+        (click)="clickableRows && rowClick.emit(row)"
+      >
+        <td
+          *ngFor="let col of columns"
+          class="app-data-table__td"
+          [ngClass]="'app-data-table__cell--' + (col.align || 'left')"
+        >
+          <ng-container *ngIf="col.template; else plain">
+            <ng-container
+              *ngTemplateOutlet="col.template; context: { $implicit: row, value: cellValue(row, col.key) }"
+            ></ng-container>
+          </ng-container>
+          <ng-template #plain>{{ cellValue(row, col.key) }}</ng-template>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

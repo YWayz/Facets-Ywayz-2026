@@ -1,0 +1,12 @@
+<div class="app-page-header__text">
+  <div class="app-page-header__eyebrow" *ngIf="eyebrow">{{ eyebrow }}</div>
+  <div class="app-page-header__rule" *ngIf="eyebrow"></div>
+  <h1 class="app-page-header__title">
+    <ng-container *ngIf="title; else titleSlot">{{ title }}</ng-container>
+    <ng-template #titleSlot><ng-content select="[page-header-title]"></ng-content></ng-template>
+  </h1>
+  <p class="app-page-header__subtitle" *ngIf="subtitle">{{ subtitle }}</p>
+</div>
+<div class="app-page-header__action">
+  <ng-content select="[page-header-action]"></ng-content>
+</div>

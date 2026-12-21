@@ -1,0 +1,35 @@
+<div class="report">
+  <app-alert-banner *ngIf="deleteError" variant="error">{{ deleteError }}</app-alert-banner>
+
+  <app-filter-bar>
+    <div filter-bar-right>
+      <button type="button" class="reg-btn reg-btn--primary" (click)="newPavilion()">
+        <mat-icon>add</mat-icon>
+        New Pavilion
+      </button>
+    </div>
+  </app-filter-bar>
+
+  <app-data-table [columns]="columns" [rows]="pavilions" [clickableRows]="false"></app-data-table>
+</div>
+
+<ng-template #sessionsCell let-row>
+  <span class="pav-count">{{ row.numberOfSession }}</span>
+</ng-template>
+
+<ng-template #statusCell let-row>
+  <span class="pav-status">
+    <app-toggle [ngModel]="row.status === 'Active'" (toggleChange)="onStatusToggle(row, $event)"></app-toggle>
+  </span>
+</ng-template>
+
+<ng-template #rateCell let-row>
+  <button type="button" class="reg-btn reg-btn--link" (click)="setRates(row)">Set rates</button>
+</ng-template>
+
+<ng-template #actionsCell let-row>
+  <div class="admin-page__row-actions">
+    <button type="button" class="icon-btn" aria-label="Edit" (click)="editPavilion(row)"><mat-icon>edit</mat-icon></button>
+    <button type="button" class="icon-btn icon-btn--danger" aria-label="Delete" (click)="deletePavilion(row)"><mat-icon>delete</mat-icon></button>
+  </div>
+</ng-template>

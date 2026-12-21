@@ -1,0 +1,155 @@
+<div class="reg-page">
+  <facets-public-header></facets-public-header>
+
+  <div role="main">
+  <!-- Hero: full-width sapphire band -->
+  <section class="reg-hero">
+    <div class="reg-hero__inner">
+    <p class="reg-hero__eyebrow">Visitor registration</p>
+    <h1 class="reg-hero__title">Register for <span class="reg-hero__title-accent">{{ eventName || 'the event' }}</span></h1>
+    <p class="reg-hero__subtitle">
+      {{ eventDescription || 'Complete your registration below to receive a signed QR pass for entry.' }}
+    </p>
+    <div class="reg-hero__pills" *ngIf="eventDatesLabel">
+      <div class="reg-hero__pill"><span class="reg-hero__pill-label">Dates</span><span class="reg-hero__pill-value">{{ eventDatesLabel }}</span></div>
+    </div>
+    </div>
+  </section>
+
+
+  <div class="reg-page__body">
+    <!-- Stepper -->
+    <div class="reg-page__stepper">
+      <app-stepper [steps]="stepLabels" [currentStep]="currentStep"></app-stepper>
+    </div>
+
+    <!-- Active step -->
+    <div class="reg-page__panel">
+      <!-- First screen not ready: say so (a blank panel looked like a broken page) -->
+      <div class="reg-state" *ngIf="currentStep === Step.VisitorType && loadState !== 'ready'" role="status" aria-live="polite">
+        <ng-container *ngIf="loadState === 'loading'">
+          <div class="reg-state__skeleton" aria-hidden="true">
+            <span class="reg-state__bar reg-state__bar--wide"></span>
+            <span class="reg-state__bar"></span>
+            <span class="reg-state__card"></span>
+            <span class="reg-state__card"></span>
+          </div>
+          <p class="reg-state__text">Loading registration options...</p>
+        </ng-container>
+        <ng-container *ngIf="loadState === 'error'">
+          <p class="reg-state__text">We could not load the registration options. Check your connection and try again.</p>
+          <button type="button" class="reg-btn reg-btn--primary" (click)="retryLoad()">Try again</button>
+        </ng-container>
+        <ng-container *ngIf="loadState === 'empty'">
+          <p class="reg-state__text">Registration is not open right now. Please check back later.</p>
+        </ng-container>
+      </div>
+
+      <facets-visitor-type-selector
+        *ngIf="currentStep === Step.VisitorType && loadState === 'ready'"
+        [types]="visitorTypes"
+        [selectedTypeId]="selectedTypeId"
+        [inviteCode]="inviteCode"
+        (typeSelected)="onTypeSelected($event)"
+        (inviteCodeChange)="onInviteCodeChange($event)"
+        (continue)="goToDetails()"
+      ></facets-visitor-type-selector>
+
+      <facets-registration-details-form
+        *ngIf="currentStep === Step.Details"
+        [showCompany]="showCompany"
+        [countryDetails]="countries"
+        [excludeSriLanka]="selectedType?.foreignOnly === true"
+        [availableDays]="availableDays"
+        [selectedDayIds]="selectedDayIds"
+        [quoteLoading]="quoteLoading"
+        [quoteText]="quoteText"
+        [initial]="details ?? detailsDraft"
+        [restoredIsVerified]="!!details"
+        (daysChange)="onDaysChange($event)"
+        (draftChange)="onDetailsDraft($event)"
+        (back)="backToType($event)"
+        (detailsSubmitted)="onDetailsSubmitted($event)"
+      ></facets-registration-details-form>
+
+      <!-- Step 3 · Identity (collected BEFORE payment per the A2 backend flow) -->
+      <facets-identity-upload-step
+        *ngIf="currentStep === Step.Identity"
+        [initial]="identity ?? identityDraft"
+        [checking]="identityChecking"
+        [checkError]="identityError"
+        (draftChange)="onIdentityDraft($event)"
+        (back)="backToDetails()"
+        (uploadComplete)="onIdentityComplete($event)"
+      ></facets-identity-upload-step>
+
+      <!-- Step 4 · Payment -->
+      <div class="reg-page__pay" *ngIf="currentStep === Step.Payment">
+        <facets-payment-summary-card
+          [visitorType]="summaryVisitorType"
+          [days]="summaryDays"
+          [amount]="summaryAmount"
+        ></facets-payment-summary-card>
+
+        <!-- Pavilion sessions (only when the event has pavilions open to this pass type) -->
+        <facets-pavilion-picker
+          [options]="pavilionOptions"
+          [dayIds]="selectedDayIds"
+          [selected]="selectedPavilionSessionIds"
+          [amountText]="pavilionAmountText"
+          [disabled]="processingVisible || quoteLoading"
+          (selectedChange)="onPavilionChange($event)"
+        ></facets-pavilion-picker>
+
+        <!-- Consent (as on the old online form): required before registering or paying -->
+        <label class="reg-consent">
+          <input type="checkbox" class="reg-consent__box" [(ngModel)]="sponsorConsent" name="sponsorConsent" />
+          <span class="reg-consent__text">{{ consentText }}</span>
+        </label>
+
+        <div class="reg-consent__hint" *ngIf="!sponsorConsent">Please tick the consent box to continue.</div>
+
+        <div [class.reg-page__blocked]="!sponsorConsent" *ngIf="isComplimentary">
+          <facets-complimentary-banner (continueClicked)="onComplimentaryContinue()"></facets-complimentary-banner>
+        </div>
+
+        <ng-container *ngIf="!isComplimentary">
+          <facets-payment-method-selector></facets-payment-method-selector>
+          <div class="reg-page__pay-actions">
+            <button type="button" class="reg-btn reg-btn--ghost" (click)="backToIdentity()">Back</button>
+            <button type="button" class="reg-btn reg-btn--ghost" *ngIf="payLaterEnabled" [disabled]="!canPay || processingVisible || !sponsorConsent" (click)="payAtEvent()">
+              Pay at event
+            </button>
+            <button type="button" class="reg-btn reg-btn--primary" [disabled]="!canPay || processingVisible || !sponsorConsent" (click)="pay()">
+              Pay {{ summaryAmount }} &#8594;
+            </button>
+          </div>
+        </ng-container>
+      </div>
+
+      <!-- Step 5 (Pay at Event) · registered, to be paid at the counter -->
+      <div class="reg-page__pay-later" *ngIf="currentStep === Step.Pass && payAtEventResult">
+        <h2 class="reg-page__pay-later-title">You are registered</h2>
+        <p>
+          Please pay <strong>{{ payAtEventResult.amount }}</strong> at the registration counter when you arrive, and bring the NIC or passport you registered with.
+        </p>
+        <p>Your entry pass is issued when you pay, and we will send it to your email{{ details?.email ? ' (' + details?.email + ')' : '' }} and by SMS.</p>
+      </div>
+
+      <!-- Step 5 · Your Pass -->
+      <facets-pass-card
+        *ngIf="currentStep === Step.Pass && passData"
+        [passData]="passData"
+        [paymentMethod]="passPaymentMethod"
+        [transactionRef]="passTransactionRef"
+        [email]="details?.email || ''"
+        [walletEnabled]="walletEnabled"
+        (downloadPdfClick)="downloadPassPdf()"
+      ></facets-pass-card>
+    </div>
+  </div>
+  </div>
+</div>
+
+<!-- Checkout processing overlay (shown while the registration/payment call runs) -->
+<facets-processing-overlay [visible]="processingVisible"></facets-processing-overlay>

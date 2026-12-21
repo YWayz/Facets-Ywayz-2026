@@ -1,0 +1,27 @@
+<div class="print-preview">
+  <div class="print-preview__head">
+    <span class="print-preview__title">Entry Pass</span>
+    <button type="button" class="print-preview__close" (click)="close()" aria-label="Close">&#10005;</button>
+  </div>
+
+  <div class="print-preview__stage">
+    <!-- The pass itself is the organiser's fabric.js layout, replayed as-is. -->
+    <canvas #passCanvas class="print-preview__canvas"></canvas>
+  </div>
+
+  <!-- Hidden QR: emits a data-URL we swap into the template before rendering. -->
+  <qrcode
+    class="print-preview__qr-hidden"
+    [qrdata]="data.qrPayload"
+    [width]="200"
+    [errorCorrectionLevel]="'M'"
+    [elementType]="'canvas'"
+    (qrCodeURL)="onQrUrl($any($event))"
+  ></qrcode>
+
+  <div class="print-preview__actions">
+    <button type="button" class="reg-btn reg-btn--primary" [disabled]="!rendered" (click)="print()">
+      &#128424; Print Pass
+    </button>
+  </div>
+</div>

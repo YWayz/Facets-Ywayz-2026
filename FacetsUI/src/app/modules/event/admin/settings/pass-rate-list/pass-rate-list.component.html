@@ -1,0 +1,30 @@
+<div class="report">
+  <app-data-table [columns]="columns" [rows]="rates" [clickableRows]="false"></app-data-table>
+</div>
+
+<ng-template #chargeCell let-row>
+  <span class="charge-toggle">
+    <app-toggle [ngModel]="row.isChargeable" (toggleChange)="onChargeableToggle(row, $event)"></app-toggle>
+  </span>
+</ng-template>
+
+<ng-template #typeCell let-row>
+  <span *ngIf="row.isChargeable; else dash">{{ row.rateType === 'FlatRate' ? 'Flat rate' : 'Per day' }}</span>
+  <ng-template #dash><span class="muted-dash">—</span></ng-template>
+</ng-template>
+
+<ng-template #rateCell let-row>
+  <span *ngIf="row.isChargeable; else dash2" class="money">LKR {{ row.rate | number: '1.2-2' }}</span>
+  <ng-template #dash2><span class="muted-dash">—</span></ng-template>
+</ng-template>
+
+<ng-template #discountCell let-row>
+  <span *ngIf="row.isChargeable && hasDiscount(row); else dash3" class="money">LKR {{ row.discountedRate | number: '1.2-2' }}</span>
+  <ng-template #dash3><span class="muted-dash">—</span></ng-template>
+</ng-template>
+
+<ng-template #actionsCell let-row>
+  <div class="admin-page__row-actions">
+    <button type="button" class="icon-btn" aria-label="Edit rates" (click)="editRates(row)"><mat-icon>tune</mat-icon></button>
+  </div>
+</ng-template>

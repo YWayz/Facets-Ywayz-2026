@@ -1,0 +1,80 @@
+<facets-block-ui [isBlocked]="isBlocked"></facets-block-ui>
+<facets-verify-nic-passport [memberType]="'visitor'"
+    [selectedDocumentType]="visitorModel.visitorIdentityType == 'NIC' ? 'nic' : 'passport'"
+    [searchValue]="verificationNumber" (sendSearchValueChange)="isView = false" [isPayLater]="isPayLater" [newDesign]="true"
+    (sendVisitorSearchModel)="patchVisitor($event)"></facets-verify-nic-passport>
+
+<div class="sw__card" *ngIf="isView">
+    <p class="sw__kicker">Personal information</p>
+    <form [formGroup]="visitorRegistrationForm">
+        <div *ngIf="visitorSearchModel.visitorStatus == 'BlackListed'" class="sw__blacklist" role="alert">
+            This visitor is blacklisted and cannot be registered.
+        </div>
+        <div class="sw__personal">
+            <div class="sw__photo">
+                <div class="upload-card">
+                    <facets-image-attachment-capture (getfiles)="getFiles($event)"
+                        [imagePath]="visitorModel.imageUrl"></facets-image-attachment-capture>
+                </div>
+            </div>
+            <div class="sw__grid">
+                <div>
+                    <label class="sw__label" for="sw-first">First name <span class="sw__req">*</span></label>
+                    <input id="sw-first" class="sw__input" placeholder="Ex. James" formControlName="firstName">
+                    <div class="sw__error" *ngIf="validationModel.displayMessage.firstName">
+                        {{validationModel.displayMessage.firstName}}
+                    </div>
+                </div>
+                <div>
+                    <label class="sw__label" for="sw-last">Last name <span class="sw__req">*</span></label>
+                    <input id="sw-last" class="sw__input" placeholder="Ex. Fin" formControlName="lastName">
+                    <div class="sw__error" *ngIf="validationModel.displayMessage.lastName">
+                        {{validationModel.displayMessage.lastName}}
+                    </div>
+                </div>
+                <div>
+                    <label class="sw__label" for="sw-country">Country <span class="sw__req">*</span></label>
+                    <input id="sw-country" type="text" placeholder="Select country" aria-label="Select country"
+                        class="sw__input" formControlName="countryId" [matAutocomplete]="auto">
+                    <mat-autocomplete autoActiveFirstOption #auto="matAutocomplete">
+                        <mat-option *ngFor="let option of filteredOptions | async" [value]="option.value">
+                            {{option.value}}
+                        </mat-option>
+                    </mat-autocomplete>
+                    <div class="sw__error" *ngIf="validationModel.displayMessage.countryId">
+                        {{validationModel.displayMessage.countryId}}
+                    </div>
+                </div>
+                <div>
+                    <label class="sw__label" for="sw-mobile">Mobile no. <span class="sw__req">*</span></label>
+                    <input id="sw-mobile" class="sw__input" placeholder="Ex. +94773060489" formControlName="mobileNumber">
+                    <div class="sw__error" *ngIf="validationModel.displayMessage.mobileNumber">
+                        {{validationModel.displayMessage.mobileNumber}}
+                    </div>
+                </div>
+                <div>
+                    <label class="sw__label" for="sw-email">Email</label>
+                    <input id="sw-email" class="sw__input" placeholder="Ex. email@email.com" formControlName="email">
+                    <div class="sw__error" *ngIf="validationModel.displayMessage.email">
+                        {{validationModel.displayMessage.email}}
+                    </div>
+                </div>
+                <div>
+                    <label class="sw__label" for="sw-company">Company name</label>
+                    <input id="sw-company" class="sw__input" placeholder="Ex. Inexis Consulting" formControlName="companyName">
+                </div>
+                <div class="sw__full" formGroupName="address">
+                    <label class="sw__label" for="sw-address">Address</label>
+                    <input id="sw-address" class="sw__input" placeholder="Ex. 45/55, Conway Road, Colombo" formControlName="address">
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+<div class="sw__foot" *ngIf="isView">
+    <button type="button" class="sw__btn sw__btn--ghost" (click)="back()">Discard</button>
+    <div class="sw__foot-r">
+        <button type="button" class="sw__btn" (click)="save()"
+            *ngIf="visitorSearchModel.visitorStatus != 'BlackListed'">Next</button>
+    </div>
+</div>

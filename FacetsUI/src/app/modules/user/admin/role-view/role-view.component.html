@@ -1,0 +1,23 @@
+<div class="admin-page">
+  <div>
+    <button type="button" class="admin-back" (click)="back()">
+      <mat-icon>arrow_back</mat-icon>
+      Back to roles
+    </button>
+    <app-page-header eyebrow="User Management" [title]="roleName">
+      <ng-container page-header-action>
+        <app-badge *ngIf="isDefault" variant="gold">
+          <mat-icon class="role-view__lock">lock</mat-icon>
+          System role
+        </app-badge>
+        <button *ngIf="!isDefault" type="button" class="reg-btn reg-btn--ghost" (click)="editRole()">
+          Edit Role
+        </button>
+      </ng-container>
+    </app-page-header>
+  </div>
+
+  <app-panel title="Permissions">
+    <app-permission-list [permissions]="permissions" [readonly]="true"></app-permission-list>
+  </app-panel>
+</div>

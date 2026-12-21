@@ -1,0 +1,27 @@
+<div class="reg-page">
+  <facets-public-header></facets-public-header>
+
+  <div class="pay-success">
+    <div class="pay-success__state" *ngIf="state === 'loading'">
+      <div class="pay-success__spinner" aria-hidden="true"></div>
+      <h1 class="pay-success__title">Opening your pass…</h1>
+    </div>
+
+    <facets-pass-card
+      *ngIf="state === 'ready' && passData"
+      [passData]="passData"
+      [transactionRef]="passTransactionRef"
+      [paymentMethod]="isComplimentary ? 'complimentary' : 'online'"
+      [walletEnabled]="walletEnabled"
+      (downloadPdfClick)="downloadPassPdf()"
+    ></facets-pass-card>
+
+    <div class="pay-success__state" *ngIf="state === 'invalid'">
+      <h1 class="pay-success__title">This pass link can't be opened</h1>
+      <p class="pay-success__sub">
+        The link may be incomplete, expired or no longer valid. Your QR code is attached to your confirmation
+        email, or you can ask the help desk at the event.
+      </p>
+    </div>
+  </div>
+</div>

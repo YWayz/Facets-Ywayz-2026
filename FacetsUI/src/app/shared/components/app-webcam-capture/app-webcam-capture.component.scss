@@ -1,0 +1,125 @@
+:host {
+  display: block;
+}
+
+.app-webcam-capture {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.app-webcam-capture__stage {
+  position: relative;
+  max-width: 100%;
+  background-color: var(--color-bg-card);
+  overflow: hidden;
+  border-radius: var(--radius-md);
+
+  // ngx-webcam renders <webcam><div class="webcam-wrapper"><video>: let the wrappers fill the stage too, otherwise the video
+  // keeps its own aspect ratio (a 4:3 camera leaves a blank band under the picture in a square stage).
+  ::ng-deep webcam,
+  ::ng-deep .webcam-wrapper {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  // ngx-webcam renders a <video>; make it fill the stage.
+  ::ng-deep video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.app-webcam-capture__overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+$corner: 22px;
+$corner-weight: 2px;
+
+.app-webcam-capture__corner {
+  position: absolute;
+  width: $corner;
+  height: $corner;
+}
+
+.app-webcam-capture__corner--tl {
+  top: 12px;
+  left: 12px;
+  border-top: $corner-weight solid var(--color-gold);
+  border-left: $corner-weight solid var(--color-gold);
+}
+
+.app-webcam-capture__corner--tr {
+  top: 12px;
+  right: 12px;
+  border-top: $corner-weight solid var(--color-gold);
+  border-right: $corner-weight solid var(--color-gold);
+}
+
+.app-webcam-capture__corner--bl {
+  bottom: 12px;
+  left: 12px;
+  border-bottom: $corner-weight solid var(--color-gold);
+  border-left: $corner-weight solid var(--color-gold);
+}
+
+.app-webcam-capture__corner--br {
+  bottom: 12px;
+  right: 12px;
+  border-bottom: $corner-weight solid var(--color-gold);
+  border-right: $corner-weight solid var(--color-gold);
+}
+
+// Sweeping scan line — animated via `top` (from the top inset to the bottom
+// inset) rather than transform, so it adapts to whatever height the stage is
+// given without needing to know it in advance.
+.app-webcam-capture__scanline {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  top: 12px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--color-gold), transparent);
+  animation: app-webcam-scan 2.4s ease-in-out infinite alternate;
+}
+
+@keyframes app-webcam-scan {
+  from {
+    top: 12px;
+  }
+  to {
+    top: calc(100% - 14px);
+  }
+}
+
+.app-webcam-capture__shutter {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  border: 0;
+  background-color: var(--color-gold);
+  color: var(--color-bg-primary);
+  cursor: pointer;
+  transition: background-color var(--transition-base);
+
+  &:hover {
+    background-color: var(--color-gold-hover);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-webcam-capture__scanline {
+    animation: none;
+    top: 50%;
+  }
+}

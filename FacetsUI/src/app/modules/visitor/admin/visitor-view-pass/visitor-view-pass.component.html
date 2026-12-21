@@ -1,0 +1,23 @@
+<div class="vpass" *ngIf="passes.length; else empty">
+  <app-panel *ngFor="let p of passes">
+    <div class="vpass__card">
+      <div class="vpass__top">
+        <app-badge variant="gold">{{ p.passCategory }}</app-badge>
+        <span class="vpass__amount" *ngIf="p.invoicedAmount !== null">LKR {{ p.invoicedAmount | number: '1.2-2' }}</span>
+      </div>
+      <div class="vpass__rows">
+        <div class="vpass__row"><span class="vpass__label">Registration</span><span class="vpass__value">{{ p.method }}</span></div>
+        <div class="vpass__row"><span class="vpass__label">Registered</span><span class="vpass__value">{{ p.registrationDate | date: 'dd MMM yyyy · HH:mm' }}</span></div>
+        <div class="vpass__row"><span class="vpass__label">Pass dates</span>
+          <span class="vpass__dates">
+            <span class="vpass__date-pill" *ngFor="let d of p.passDates">{{ d | date: 'dd MMM' }}</span>
+          </span>
+        </div>
+      </div>
+    </div>
+  </app-panel>
+</div>
+
+<ng-template #empty>
+  <app-empty-state message="No passes generated"></app-empty-state>
+</ng-template>

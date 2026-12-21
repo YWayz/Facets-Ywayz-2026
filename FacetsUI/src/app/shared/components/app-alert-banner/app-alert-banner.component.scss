@@ -1,0 +1,72 @@
+.app-alert-banner {
+  border-left-width: 4px;
+  border-left-style: solid;
+  border-radius: var(--radius-md);
+}
+
+.app-alert-banner__icon {
+  display: flex;
+  align-items: center;
+  line-height: 1;
+
+  mat-icon {
+    width: 22px;
+    height: 22px;
+    font-size: 22px;
+  }
+}
+
+.app-alert-banner__message {
+  color: var(--color-text-primary);
+  line-height: 1.55;
+}
+
+.app-alert-banner__dismiss {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 48px;
+  min-height: 48px;
+  margin: -12px -12px -12px 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  transition: color var(--transition-base);
+
+  &:hover {
+    color: var(--color-text-primary);
+  }
+
+  mat-icon {
+    width: 20px;
+    height: 20px;
+    font-size: 20px;
+  }
+}
+
+@mixin app-alert-banner-variant($color, $bg) {
+  border-left-color: $color;
+  background-color: $bg;
+
+  .app-alert-banner__icon {
+    color: $color;
+  }
+}
+
+.app-alert-banner--success {
+  @include app-alert-banner-variant(var(--color-success), var(--color-success-bg));
+}
+
+.app-alert-banner--warning {
+  @include app-alert-banner-variant(var(--color-warning), var(--color-warning-bg));
+}
+
+.app-alert-banner--error {
+  @include app-alert-banner-variant(var(--color-error), var(--color-error-bg));
+}
+
+.app-alert-banner--info {
+  @include app-alert-banner-variant(var(--color-info), var(--color-info-bg));
+}

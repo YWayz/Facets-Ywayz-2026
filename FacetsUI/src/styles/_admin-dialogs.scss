@@ -1,0 +1,192 @@
+// =============================================================================
+// Admin form dialogs — shared shell + panel treatment
+// =============================================================================
+// Config-form dialogs (pass category, pass rate, counter, pavilion, counter
+// selector) open via MatDialog with panelClass="facets-admin-dialog". The dialog
+// surface is rendered at the document root, so its dark treatment must be global
+// (scoped to the panelClass). The .dlg__* content primitives are global too so
+// every dialog shares the same header/body/footer structure.
+// =============================================================================
+
+.facets-admin-dialog {
+  .mat-mdc-dialog-surface,
+  .mat-mdc-dialog-container {
+    background-color: var(--color-bg-card);
+    border: 0.5px solid var(--color-border-mid);
+    border-radius: var(--radius-lg);
+    color: var(--color-text-primary);
+    padding: 0;
+    box-shadow: var(--shadow-elevated);
+  }
+}
+
+.dlg {
+  display: flex;
+  flex-direction: column;
+  min-width: 340px;
+  max-width: 560px;
+}
+
+// Gold left accent bar (blacklist / cancel dialogs).
+.dlg--accent {
+  border-left: 3px solid var(--color-gold);
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+}
+
+.dlg__subtitle {
+  margin-top: 3px;
+  font-size: 13px;
+  color: var(--color-text-secondary);
+}
+
+.dlg__subtitle--gold {
+  color: var(--color-gold);
+}
+
+.dlg__field-error {
+  margin-top: -8px;
+  font-size: 11px;
+  color: var(--color-error);
+}
+
+// Destructive confirm button (blacklist / cancel-registration).
+.dlg__btn-danger {
+  background-color: var(--color-error);
+  color: var(--color-text-primary);
+  border: 0.5px solid var(--color-error);
+
+  &:not(:disabled):hover {
+    filter: brightness(1.08);
+  }
+}
+
+.dlg__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 22px 14px;
+  border-bottom: 0.5px solid var(--color-border);
+}
+
+.dlg__title {
+  font-family: var(--font-display);
+  font-size: 20px;
+  color: var(--color-text-primary);
+  line-height: 1.2;
+}
+
+.dlg__close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  transition: color var(--transition-base), background-color var(--transition-base);
+
+  &:hover {
+    color: var(--color-text-primary);
+    background-color: var(--color-hover-overlay);
+  }
+
+  mat-icon {
+    font-size: 18px;
+    width: 18px;
+    height: 18px;
+  }
+}
+
+.dlg__body {
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  max-height: 68vh;
+  overflow-y: auto;
+}
+
+.dlg__footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  padding: 14px 22px 18px;
+  border-top: 0.5px solid var(--color-border);
+}
+
+// Muted helper note (e.g. "rates saved but not applied").
+.dlg__note {
+  font-size: 11px;
+  line-height: 1.55;
+  color: var(--color-text-secondary);
+  padding: 10px 12px;
+  border-left: 2px solid var(--color-gold-border-mid);
+  background: var(--color-gold-pale);
+  border-radius: var(--radius-sm);
+}
+
+// ---- Radio group (rate type, counter type, payment mode) ----
+.radio-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.radio-group--row {
+  flex-direction: row;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.radio-option {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  cursor: pointer;
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: var(--color-text-primary);
+}
+
+.radio-option input {
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  border-radius: 50%;
+  border: 1.5px solid var(--color-border-mid);
+  background: var(--color-bg-surface);
+  cursor: pointer;
+  position: relative;
+  transition: border-color var(--transition-base);
+}
+
+.radio-option input:checked {
+  border-color: var(--color-gold);
+}
+
+.radio-option input:checked::after {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  border-radius: 50%;
+  background: var(--color-gold);
+}
+
+// A labelled app-toggle row (discount criteria).
+.toggle-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.toggle-row__label {
+  font-size: 13px;
+  color: var(--color-text-primary);
+}

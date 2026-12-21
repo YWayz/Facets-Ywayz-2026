@@ -1,0 +1,27 @@
+<div class="kiosk-type">
+  <header class="kiosk-step-head">
+    <h2 class="kiosk-step-head__title">Select your pass</h2>
+    <p class="kiosk-step-head__subtitle">Choose the registration category that applies to you.</p>
+  </header>
+
+  <app-alert-banner *ngIf="!loading && types.length === 0" variant="info">
+    No pass categories are available for this event right now. Please ask a staff member for help.
+  </app-alert-banner>
+
+  <div class="kiosk-type__grid" *ngIf="types.length">
+    <button
+      type="button"
+      class="kiosk-type__card"
+      *ngFor="let t of types"
+      (click)="select.emit(t)"
+    >
+      <div class="kiosk-type__card-top">
+        <app-badge variant="gold" [dot]="false">{{ t.tag }}</app-badge>
+        <span class="kiosk-type__fee" [class.kiosk-type__fee--free]="t.isComplimentary">{{ t.fee }}</span>
+      </div>
+      <h3 class="kiosk-type__name">{{ t.name }}</h3>
+      <p class="kiosk-type__desc" *ngIf="t.description">{{ t.description }}</p>
+      <span class="kiosk-type__go">Select &#8594;</span>
+    </button>
+  </div>
+</div>

@@ -1,0 +1,29 @@
+<div class="container">
+  <div class="row">
+    <div class="col-xs-12 col-md-6 col-lg-4 col-xl-3 my-1">
+      <select #select1 aria-label="Camera" (change)="action.playDevice(select1.value)" class="form-select form-select-sm">
+        <option [value]="null" selected>Select device</option>
+        <option *ngFor="let c of action.devices.value; let i = index" [value]="c.deviceId" [selected]="i == action.deviceIndexActive">{{c.label}}</option>
+      </select>
+    </div>
+
+    <div class="col-xs-12 col-md-6 col-lg-4 col-xl-3 my-1">
+      <select #select2 aria-label="Text encoding" (change)="action.decode = select2.value" class="form-select form-select-sm">
+        <option value="utf-8" [selected]="action.decode == 'utf-8'">UTF-8</option>
+        <option value="iso-8859-15" [selected]="action.decode == 'iso-8859-15'">ISO-8859-15</option>
+        <option value="windows-1252" [selected]="action.decode == 'windows-1252'">Windows-1252</option>
+        <option value="macintosh" [selected]="action.decode == 'macintosh'">Macintosh</option>
+      </select>
+    </div>
+  </div>
+
+  <ngx-scanner-qrcode #action="scanner" [config]="config" (event)="onEvent($event, action)"></ngx-scanner-qrcode>
+
+  <p *ngIf="action.isLoading" role="status">Starting the camera…</p>
+
+  <!-- Local icon and a text label: the old button loaded its icon from a third-party site and had no accessible name. -->
+  <button type="button" class="btn scan-camera-btn" [class.btn-primary]="!action.isStart" [class.btn-light]="action.isStart" [disabled]="action.isLoading" (click)="handle(action, action.isStart ? 'stop' : 'start')">
+    <ng-container *ngIf="!action.isStart; else stopLabel"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg> Start camera</ng-container>
+    <ng-template #stopLabel><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/><path d="M3 3l18 18"/></svg> Stop camera</ng-template>
+  </button>
+</div>

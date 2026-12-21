@@ -1,0 +1,9 @@
+<div class="app-stat-card" [ngClass]="color ? 'app-stat-card--' + color : ''">
+  <div class="app-stat-card__label">{{ label }}</div>
+  <div class="app-stat-card__value">{{ value }}</div>
+  <div
+    class="app-stat-card__delta"
+    *ngIf="delta"
+    [ngClass]="'app-stat-card__delta--' + deltaType"
+  >{{ delta }}</div>
+</div>

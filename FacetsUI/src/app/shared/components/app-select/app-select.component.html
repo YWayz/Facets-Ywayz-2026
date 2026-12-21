@@ -1,0 +1,43 @@
+<div class="app-select">
+  <mat-select
+    class="app-select__field"
+    panelClass="app-select__panel"
+    [value]="value"
+    [disabled]="disabled"
+    [placeholder]="placeholder"
+    [multiple]="multiple"
+    [attr.aria-label]="ariaLabel || null"
+    hideSingleSelectionIndicator
+    disableRipple
+    (selectionChange)="handleSelection($event.value)"
+    (openedChange)="onOpenedChange($event)"
+    (blur)="touch()"
+  >
+    <!-- Type-to-search: shown at the top of the open panel for long lists such as countries. -->
+    <div class="app-select__search" *ngIf="searchable" (click)="$event.stopPropagation()">
+      <input
+        #searchInput
+        class="app-select__search-input"
+        type="text"
+        autocomplete="off"
+        placeholder="Search"
+        aria-label="Search the list"
+        [value]="query"
+        (input)="query = $any($event.target).value"
+        (keydown)="$event.stopPropagation()"
+      />
+    </div>
+    <mat-option *ngFor="let option of filteredOptions" [value]="option.value">{{ option.label }}</mat-option>
+    <div class="app-select__empty" *ngIf="searchable && filteredOptions.length === 0">No match</div>
+  </mat-select>
+  <svg
+    class="app-select__chevron"
+    width="12"
+    height="12"
+    viewBox="0 0 12 12"
+    fill="none"
+    aria-hidden="true"
+  >
+    <path d="M2.5 4.5 L6 8 L9.5 4.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+  </svg>
+</div>

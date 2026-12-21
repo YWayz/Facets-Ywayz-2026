@@ -1,0 +1,14 @@
+:host {
+  display: block;
+}
+
+.report {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.counter-type {
+  font-size: 12px;
+  color: var(--color-text-secondary);
+}

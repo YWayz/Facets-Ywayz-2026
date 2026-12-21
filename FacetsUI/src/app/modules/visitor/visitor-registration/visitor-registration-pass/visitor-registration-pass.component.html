@@ -1,0 +1,67 @@
+<facets-block-ui [isBlocked]="isBlocked"></facets-block-ui>
+<form [formGroup]="passForm">
+    <div class="sw__card">
+        <p class="sw__kicker">Pass</p>
+        <h2 class="sw__heading">Pass category</h2>
+        <label class="sw__label" for="sw-pass-category">Choose a pass category <span class="sw__req">*</span></label>
+        <mat-select id="sw-pass-category" class="sw__input" placeholder="Choose a pass category" formControlName="passCategoryId"
+            required (selectionChange)="onPassCategoryChange($event)">
+            <mat-option *ngFor="let passCategory of passCategories" [value]="passCategory.key">{{
+                passCategory.value }}</mat-option>
+        </mat-select>
+        <div class="sw__error" *ngIf="validationModel.displayMessage.passCategoryId">
+            {{validationModel.displayMessage.passCategoryId}}
+        </div>
+    </div>
+
+    <div class="sw__card" *ngIf="isDatesShow">
+        <p class="sw__kicker">Event dates</p>
+        <p class="sw__sub">Please select the dates for which you require Pass Information.</p>
+        <div class="sw__tiles">
+            <button type="button" class="sw__tile" *ngIf="offeredDates.length > 1"
+                [class.sw__tile--on]="isAllSelected" [class.sw__tile--locked]="isAllSelected && isDisable"
+                (click)="isAllChecked()">
+                <b>All</b><small>&nbsp;</small>
+            </button>
+            <button type="button" class="sw__tile" *ngFor="let eventDate of offeredDates; let index = index"
+                [class.sw__tile--on]="eventDate.isSelected"
+                [class.sw__tile--locked]="eventDate.isSelected && eventDate.isInvoiced"
+                (click)="checkUncheck(eventDate)">
+                <b>{{eventDate.value | date:'dd'}}</b><small>{{eventDate.value | date:'MMM'}}</small>
+            </button>
+        </div>
+        <p class="sw__sub" style="margin:12px 0 0" *ngIf="checkedList.length != 0">Applied discount: {{ appliedDiscount == '' ? 'No discount applied' : appliedDiscount }}</p>
+    </div>
+
+    <div class="sw__card" *ngIf="isDatesShow">
+        <p class="sw__kicker">Pass rates for the selected day/dates</p>
+        <table class="sw__lines">
+            <ng-container *ngIf="!isFlatRate">
+                <tr *ngFor="let selectedList of unInvoicedCheckedList">
+                    <td>{{passCategoryModel.name}} - {{ selectedList.value | date:'dd' }} {{ selectedList.value | date:'MMM' }}</td>
+                    <td>LKR {{ amount | number:'1.2' }}</td>
+                </tr>
+                <tr *ngIf="unInvoicedCheckedList.length > 1 && (amount * unInvoicedCheckedList.length) - selectedDaysTotal > 0">
+                    <td>Multi-day price applied</td>
+                    <td>&minus; LKR {{ (amount * unInvoicedCheckedList.length) - selectedDaysTotal | number:'1.2' }}</td>
+                </tr>
+                <tr class="sw__lines-total" *ngIf="unInvoicedCheckedList.length > 1">
+                    <td>Total for {{ unInvoicedCheckedList.length }} days</td>
+                    <td>LKR {{ selectedDaysTotal | number:'1.2' }}</td>
+                </tr>
+            </ng-container>
+            <ng-container *ngIf="isFlatRate">
+                <tr class="sw__lines-total">
+                    <td>{{passCategoryModel.name}} - {{ isFlatRateEventDate.startDate | date:'dd' }} {{ isFlatRateEventDate.startDate | date:'MMM' }} - {{ isFlatRateEventDate.endDate | date:'dd' }} {{ isFlatRateEventDate.endDate | date:'MMM' }}</td>
+                    <td>LKR {{ amount | number:'1.2' }}</td>
+                </tr>
+            </ng-container>
+        </table>
+    </div>
+</form>
+<div class="sw__foot">
+    <button type="button" class="sw__btn sw__btn--ghost" (click)="back()">Back</button>
+    <div class="sw__foot-r">
+        <button type="button" class="sw__btn" (click)="savePass()">{{ isPavilionSessionExist ? 'Proceed to pavilion' : 'Proceed to payment' }}</button>
+    </div>
+</div>

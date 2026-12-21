@@ -1,0 +1,45 @@
+:host {
+  display: block;
+}
+
+.visitor-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.visitor-search__icon {
+  position: absolute;
+  left: 13px;
+  display: inline-flex;
+  color: var(--color-text-secondary);
+  pointer-events: none;
+}
+
+// .reg-input base comes from the global registration-forms partial; pad for the
+// leading search icon and trailing scan button.
+.visitor-search__input {
+  padding-left: 38px;
+  padding-right: 46px;
+}
+
+.visitor-search__scan {
+  position: absolute;
+  right: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  transition: color var(--transition-base), background-color var(--transition-base);
+
+  &:hover {
+    color: var(--color-gold);
+    background-color: var(--color-gold-pale);
+  }
+}

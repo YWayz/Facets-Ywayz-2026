@@ -1,0 +1,52 @@
+// =============================================================================
+// Dark restyle for Angular Material tab groups — scoped to .facets-tabs
+// =============================================================================
+// Applied as <mat-tab-group class="facets-tabs">. We keep mat-tab-group (some
+// detail screens' tab children re-subscribe to route params and rely on its
+// lazy matTabContent), and only retheme it: muted labels, gold active label +
+// ink bar, hairline header border. Global because Material renders tab internals
+// with its own (MDC) class names that a component's encapsulated styles can't
+// reach without ::ng-deep everywhere.
+// =============================================================================
+
+.facets-tabs {
+  .mat-mdc-tab-header {
+    border-bottom: 0.5px solid var(--color-border);
+    --mat-tab-header-divider-color: transparent;
+  }
+
+  .mat-mdc-tab .mdc-tab__text-label {
+    font-family: var(--font-body);
+    font-size: 13px;
+    letter-spacing: 0.02em;
+    color: var(--color-text-secondary);
+    transition: color var(--transition-base);
+  }
+
+  .mat-mdc-tab:hover .mdc-tab__text-label {
+    color: var(--color-text-primary);
+  }
+
+  // Active label — gold
+  .mat-mdc-tab.mdc-tab--active .mdc-tab__text-label,
+  .mat-mdc-tab-link.mdc-tab--active .mdc-tab__text-label {
+    color: var(--color-gold);
+  }
+
+  // Ink bar — gold
+  .mdc-tab-indicator__content--underline {
+    border-color: var(--color-gold);
+    border-top-width: 2px;
+  }
+
+  // Kill Material's ripple/hover fill so it reads flat-dark
+  .mat-mdc-tab .mat-ripple-element,
+  .mat-mdc-tab .mat-mdc-tab-ripple {
+    display: none;
+  }
+
+  .mat-mdc-tab-body-content {
+    padding: 24px 0 0;
+    overflow: visible;
+  }
+}

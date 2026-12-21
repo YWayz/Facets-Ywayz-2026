@@ -1,0 +1,78 @@
+:host {
+  display: block;
+}
+
+.pav {
+  border: 1px solid var(--reg-border, #d9dee5);
+  border-radius: 12px;
+  background: #fff;
+  padding: 1rem 1.1rem;
+}
+
+.pav__title {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.pav__optional {
+  font-weight: 400;
+  color: #5e6977;
+}
+
+.pav__hint {
+  margin: 0.25rem 0 0.8rem;
+  font-size: 0.85rem;
+  color: #5e6977;
+}
+
+.pav__group + .pav__group {
+  margin-top: 0.9rem;
+}
+
+.pav__name {
+  font-weight: 600;
+  margin-bottom: 0.4rem;
+}
+
+.pav__rate {
+  font-weight: 400;
+  color: #5e6977;
+  font-size: 0.85rem;
+  margin-left: 6px;
+}
+
+.pav__session {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--reg-border, #d9dee5);
+  border-radius: 8px;
+  margin-bottom: 6px;
+  cursor: pointer;
+
+  input {
+    width: 18px;
+    height: 18px;
+    flex: 0 0 auto;
+  }
+}
+
+.pav__session--on {
+  border-color: #1b6ef3;
+  background: #f1f6ff;
+}
+
+.pav__when {
+  flex: 1 1 auto;
+}
+
+.pav__seats {
+  font-size: 0.8rem;
+  color: #5e6977;
+}
+
+.pav__total {
+  margin: 0.7rem 0 0;
+  text-align: right;
+}

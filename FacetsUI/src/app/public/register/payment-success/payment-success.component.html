@@ -1,0 +1,44 @@
+<div class="reg-page">
+  <facets-public-header></facets-public-header>
+
+  <div class="pay-success">
+    <!-- Checking payment status -->
+    <div class="pay-success__state" *ngIf="state === 'checking'">
+      <div class="pay-success__spinner" aria-hidden="true"></div>
+      <h1 class="pay-success__title">Confirming your payment…</h1>
+      <p class="pay-success__sub">This can take a few moments. Please don't close this window.</p>
+    </div>
+
+    <!-- Paid — show the pass (or a simple confirmation if the pass can't be loaded) -->
+    <ng-container *ngIf="state === 'paid'">
+      <facets-pass-card
+        *ngIf="passData; else paidNoPass"
+        [passData]="passData"
+        [transactionRef]="passTransactionRef"
+        [paymentMethod]="isComplimentary ? 'complimentary' : 'online'"
+        [walletEnabled]="walletEnabled"
+        (downloadPdfClick)="downloadPassPdf()"
+      ></facets-pass-card>
+      <ng-template #paidNoPass>
+        <div class="pay-success__state">
+          <h1 class="pay-success__title">Payment confirmed</h1>
+          <p class="pay-success__sub">Your registration is confirmed and your pass has been emailed to you.</p>
+          <button type="button" class="reg-btn reg-btn--primary" (click)="goHome()">Done</button>
+        </div>
+      </ng-template>
+    </ng-container>
+
+    <!-- Failed / cancelled -->
+    <div class="pay-success__state" *ngIf="state === 'failed'">
+      <h1 class="pay-success__title">Payment not completed</h1>
+      <p class="pay-success__sub">
+        We couldn't confirm your payment yet. If it was cancelled or declined, you can try again. If you did pay, your pass is emailed to you as soon as the bank confirms, and you can press Check again.
+      </p>
+      <div class="pay-success__actions">
+        <button type="button" class="reg-btn reg-btn--ghost" (click)="retryStatus()">Check again</button>
+        <button type="button" class="reg-btn reg-btn--primary" (click)="retryPayment()">Retry payment</button>
+      </div>
+      <button type="button" class="reg-btn reg-btn--link" (click)="goHome()">Back to home</button>
+    </div>
+  </div>
+</div>

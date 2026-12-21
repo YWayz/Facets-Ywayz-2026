@@ -1,0 +1,131 @@
+// =============================================================================
+// Gate pass verification result (event and pavilion). The outcome is carried by an icon and words as well as colour:
+// green "Valid · Admit", amber "Not valid today", red "Do not admit". Colours are the semantic tokens.
+// =============================================================================
+// Scoped under .modal-content so these win over the screens' older element rules (p, h3, h6) in their component styles.
+.modal-content {
+  .verdict {
+    display: grid;
+    gap: 6px;
+    justify-items: start;
+    padding: 22px 24px 20px;
+    text-align: left;
+    border-radius: var(--radius-md) var(--radius-md) 0 0;
+
+    &__icon {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: #fff;
+      display: grid;
+      place-items: center;
+
+      svg {
+        width: 34px;
+        height: 34px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 2.6;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+    }
+
+    &__label {
+      margin: 6px 0 0;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+    }
+
+    &__headline {
+      margin: 0;
+      padding: 0 !important;
+      font-family: var(--font-display);
+      font-size: 44px !important; // the legacy global h3 rule is !important
+      font-weight: 600;
+      line-height: 1.02;
+    }
+
+    &__reason {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 400;
+    }
+
+    &--ok {
+      background: #e4f3ea;
+      color: var(--color-success);
+    }
+
+    &--warn {
+      background: #fdf1d6;
+      color: var(--color-warning);
+    }
+
+    &--bad {
+      background: #fbe7e7;
+      color: var(--color-error);
+    }
+  }
+
+  .verdict-person {
+    display: flex;
+    gap: 18px;
+    align-items: center;
+    padding: 18px 24px;
+    text-align: left;
+
+    &__photo img {
+      width: 84px;
+      height: 112px;
+      object-fit: cover;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--color-border-mid);
+      background: var(--color-bg-surface);
+    }
+
+    &__name {
+      font-family: var(--font-display);
+      font-size: 34px;
+      font-weight: 600;
+      line-height: 1.1;
+      margin: 0 0 8px;
+      color: var(--color-text-primary);
+    }
+
+    dl {
+      margin: 0;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 4px 16px;
+      font-size: 17px;
+    }
+
+    dt {
+      color: var(--color-text-secondary);
+      font-size: 12px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      align-self: center;
+    }
+
+    dd {
+      margin: 0;
+      color: var(--color-text-primary);
+    }
+  }
+
+  .verdict-actions {
+    display: grid;
+    padding: 16px 24px 22px;
+
+    .btn {
+      min-height: 56px;
+      font-size: 15px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+  }
+}

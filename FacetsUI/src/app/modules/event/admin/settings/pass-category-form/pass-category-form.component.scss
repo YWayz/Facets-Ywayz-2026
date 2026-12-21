@@ -1,0 +1,14 @@
+.color-field {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.color-swatch {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  border-radius: var(--radius-sm);
+  border: 0.5px solid var(--color-border-mid);
+  cursor: pointer;
+}

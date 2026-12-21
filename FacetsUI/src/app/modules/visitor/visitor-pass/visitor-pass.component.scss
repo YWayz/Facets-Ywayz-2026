@@ -1,0 +1,14 @@
+// Styles for this screen live in the shared admin UI stylesheet (src/styles/_admin-ui.scss).
+:host {
+  display: block;
+}
+
+.adm__note {
+    margin: 0 0 14px;
+    padding: 10px 14px;
+    border-left: 3px solid var(--color-gold, #c8a45c);
+    background: var(--color-gold-pale, #f6f0e0);
+    color: var(--color-text-primary, #222);
+    font-size: 13px;
+    line-height: 1.5;
+}

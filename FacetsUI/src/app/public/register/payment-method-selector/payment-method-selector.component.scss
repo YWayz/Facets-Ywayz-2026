@@ -1,0 +1,32 @@
+:host {
+  display: block;
+}
+
+.pay-secure {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 1.1rem 1.2rem;
+  background-color: var(--color-bg-card);
+  border: 0.5px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.pay-secure__icon {
+  flex: 0 0 auto;
+  font-size: 20px;
+  line-height: 1.4;
+}
+
+.pay-secure__title {
+  margin: 0 0 4px;
+  font-size: 13px;
+  color: var(--color-text-primary);
+}
+
+.pay-secure__text {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--color-text-secondary);
+}

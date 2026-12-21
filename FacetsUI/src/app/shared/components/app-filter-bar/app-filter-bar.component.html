@@ -1,0 +1,9 @@
+<div class="filter-bar">
+  <span class="filter-bar__title" *ngIf="title">{{ title }}</span>
+  <div class="filter-bar__left">
+    <ng-content select="[filter-bar-left]"></ng-content>
+  </div>
+  <div class="filter-bar__right">
+    <ng-content select="[filter-bar-right]"></ng-content>
+  </div>
+</div>

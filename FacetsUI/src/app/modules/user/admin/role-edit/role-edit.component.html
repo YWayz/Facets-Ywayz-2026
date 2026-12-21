@@ -1,0 +1,33 @@
+<div class="admin-page">
+  <div>
+    <button type="button" class="admin-back" (click)="discard()">
+      <mat-icon>arrow_back</mat-icon>
+      Back to roles
+    </button>
+    <app-page-header eyebrow="User Management" title="Edit Role"></app-page-header>
+  </div>
+
+  <div class="admin-form">
+    <app-panel title="Role details">
+      <app-field label="Role Name">
+        <input class="reg-input" type="text" name="roleName" [(ngModel)]="roleName" required />
+      </app-field>
+    </app-panel>
+
+    <app-panel title="Permissions">
+      <app-permission-list
+        [permissions]="permissions"
+        (permissionsChange)="onPermissionsChange($event)"
+      ></app-permission-list>
+    </app-panel>
+
+    <app-alert-banner *ngIf="showPermissionError" variant="error">
+      Select at least one permission before saving this role.
+    </app-alert-banner>
+
+    <div class="form-actions">
+      <button type="button" class="reg-btn reg-btn--primary" (click)="update()">Update</button>
+      <button type="button" class="reg-btn reg-btn--ghost" (click)="discard()">Discard</button>
+    </div>
+  </div>
+</div>

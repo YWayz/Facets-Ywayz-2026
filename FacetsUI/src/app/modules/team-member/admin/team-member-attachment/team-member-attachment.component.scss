@@ -1,0 +1,92 @@
+// Mirrors visitor-view-attachment (component-scoped styles don't cross components).
+:host {
+  display: block;
+}
+
+.vatt {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.vatt__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.vatt__eyebrow {
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+}
+
+.vatt__upload mat-icon {
+  font-size: 16px;
+  width: 16px;
+  height: 16px;
+}
+
+.vatt__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.vatt__card {
+  margin: 0;
+  border: 0.5px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-card);
+  overflow: hidden;
+}
+
+.vatt__img {
+  height: 150px;
+  background: var(--color-bg-surface);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.vatt__ph {
+  color: var(--color-text-disabled);
+
+  mat-icon {
+    font-size: 34px;
+    width: 34px;
+    height: 34px;
+  }
+}
+
+.vatt__cap {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 12px;
+}
+
+.vatt__type {
+  font-size: 12px;
+  color: var(--color-text-primary);
+}
+
+.vatt__date {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--color-text-secondary);
+}
+
+@media (max-width: 520px) {
+  .vatt__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

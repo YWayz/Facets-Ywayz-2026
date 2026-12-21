@@ -1,0 +1,22 @@
+<div class="dlg">
+  <div class="dlg__head">
+    <span class="dlg__title">Pavilion rates — {{ data.pavilionName }}</span>
+    <button type="button" class="dlg__close" (click)="cancel()" aria-label="Close"><mat-icon>close</mat-icon></button>
+  </div>
+
+  <div class="dlg__body">
+    <div class="pav-rate-row pav-rate-row--head">
+      <span>Pass Category</span>
+      <span>Pavilion Rate (LKR)</span>
+    </div>
+    <div class="pav-rate-row" *ngFor="let r of rates">
+      <span class="pav-rate-row__name">{{ r.passCategoryName }}</span>
+      <input class="reg-input reg-input--mono" type="number" min="0" step="0.01" [(ngModel)]="r.pavilionRate" [name]="r.passCategoryId" />
+    </div>
+  </div>
+
+  <div class="dlg__footer">
+    <button type="button" class="reg-btn reg-btn--ghost" (click)="cancel()">Cancel</button>
+    <button type="button" class="reg-btn reg-btn--primary" (click)="save()">Save rates</button>
+  </div>
+</div>

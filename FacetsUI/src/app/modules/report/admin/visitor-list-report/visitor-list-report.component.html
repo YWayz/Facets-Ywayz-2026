@@ -1,0 +1,63 @@
+<div class="report">
+  <app-filter-bar>
+    <div filter-bar-left class="date-chip-group">
+      <span class="date-chip-group__label">Event dates</span>
+      <button
+        *ngFor="let d of eventDates"
+        type="button"
+        class="date-chip"
+        [class.date-chip--selected]="d.selected"
+        (click)="toggleDate(d)"
+      >
+        <mat-icon *ngIf="d.selected" class="date-chip__tick">check</mat-icon>
+        {{ d.label }}
+      </button>
+    </div>
+
+    <div filter-bar-right class="report-controls">
+      <app-select [options]="periodOptions" [(ngModel)]="period" placeholder="Period"></app-select>
+      <app-date-range-picker *ngIf="period === 'specific'" mode="single" [(startDate)]="specificDate"></app-date-range-picker>
+      <app-date-range-picker *ngIf="period === 'range'" mode="range" [(startDate)]="startDate" [(endDate)]="endDate"></app-date-range-picker>
+      <button type="button" class="reg-btn reg-btn--ghost report-controls__filters" (click)="showFilters = !showFilters">
+        <mat-icon>tune</mat-icon>
+        Filters
+      </button>
+      <app-export-button format="excel" (exportClick)="export()"></app-export-button>
+    </div>
+  </app-filter-bar>
+
+  <app-panel *ngIf="showFilters" title="Filters">
+    <div class="form-grid-2">
+      <app-field label="Country">
+        <app-select [options]="countryOptions" [multiple]="true" [(ngModel)]="countryIds" placeholder="All countries"></app-select>
+      </app-field>
+      <app-field label="Pass Category">
+        <app-select [options]="passCategoryOptions" [multiple]="true" [(ngModel)]="passCategoryIds" placeholder="All categories"></app-select>
+      </app-field>
+      <app-field label="Status">
+        <app-select [options]="statusOptions" [multiple]="true" [(ngModel)]="statusIds" placeholder="All statuses"></app-select>
+      </app-field>
+    </div>
+    <div class="filter-actions">
+      <button type="button" class="reg-btn reg-btn--primary" (click)="applyFilters()">Apply filters</button>
+      <button type="button" class="reg-btn reg-btn--link" (click)="clearFilters()">Clear</button>
+    </div>
+  </app-panel>
+
+  <ng-container *ngIf="hasDates; else noDates">
+    <app-data-table [columns]="columns" [rows]="rows" [clickableRows]="false"></app-data-table>
+    <div class="report-footer">Total visitors:<strong>{{ rows.length }}</strong></div>
+  </ng-container>
+
+  <ng-template #noDates>
+    <app-empty-state message="Select event dates to generate the report"></app-empty-state>
+  </ng-template>
+</div>
+
+<ng-template #categoryCell let-row>
+  <app-badge variant="muted">{{ row.passCategory }}</app-badge>
+</ng-template>
+
+<ng-template #statusCell let-row>
+  <app-badge [variant]="row.status === 'Active' ? 'success' : 'muted'">{{ row.status }}</app-badge>
+</ng-template>

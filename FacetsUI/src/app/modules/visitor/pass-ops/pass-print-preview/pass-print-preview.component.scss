@@ -1,0 +1,53 @@
+.print-preview {
+  padding: 1.25rem;
+}
+
+.print-preview__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.print-preview__title {
+  font-family: var(--font-display);
+  font-size: 20px;
+  color: var(--color-text-primary);
+}
+
+.print-preview__close {
+  border: 0;
+  background: transparent;
+  color: var(--color-text-secondary);
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+
+  &:hover {
+    color: var(--color-text-primary);
+  }
+}
+
+.print-preview__stage {
+  display: flex;
+  justify-content: center;
+  padding: 1rem;
+  background: var(--color-bg-primary);
+  border: 0.5px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+// The canvas holds the organiser's pass artwork; don't restyle its contents.
+.print-preview__canvas {
+  max-width: 100%;
+}
+
+.print-preview__qr-hidden {
+  display: none;
+}
+
+.print-preview__actions {
+  display: flex;
+  justify-content: center;
+  margin-top: 1.25rem;
+}

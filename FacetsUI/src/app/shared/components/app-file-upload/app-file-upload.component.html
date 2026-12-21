@@ -1,0 +1,31 @@
+<label
+  class="app-file-upload__zone"
+  [class.app-file-upload__zone--dragover]="isDragOver"
+  (dragover)="onDragOver($event)"
+  (dragleave)="onDragLeave($event)"
+  (drop)="onDrop($event)"
+>
+  <input
+    class="app-file-upload__input"
+    type="file"
+    [accept]="accept"
+    [multiple]="multiple"
+    (change)="onInputChange($event)"
+  />
+  <svg class="app-file-upload__icon" width="26" height="26" viewBox="0 0 26 26" fill="none" aria-hidden="true">
+    <path d="M13 17 V5 M8 10 L13 5 L18 10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M4 17 V20 A1 1 0 0 0 5 21 H21 A1 1 0 0 0 22 20 V17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+  </svg>
+  <div class="app-file-upload__title">{{ title }}</div>
+  <div class="app-file-upload__hint" *ngIf="hint">{{ hint }}</div>
+</label>
+
+<div class="app-file-upload__files" *ngIf="selected.length">
+  <div class="app-file-upload__file" *ngFor="let item of selected">
+    <img *ngIf="item.previewUrl" class="app-file-upload__thumb" [src]="item.previewUrl" [alt]="item.name" />
+    <div class="app-file-upload__meta">
+      <span class="app-file-upload__name">{{ item.name }}</span>
+      <span class="app-file-upload__size">{{ item.sizeLabel }}</span>
+    </div>
+  </div>
+</div>

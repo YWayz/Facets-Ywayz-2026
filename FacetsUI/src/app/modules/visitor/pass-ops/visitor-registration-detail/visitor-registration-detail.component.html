@@ -1,0 +1,81 @@
+<div class="detail" *ngIf="detail">
+  <button type="button" class="detail__back" (click)="back.emit()">
+    <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M7.5 2.5 L4 6 L7.5 9.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" /></svg>
+    Back to list
+  </button>
+
+  <app-page-header eyebrow="Registration Detail" [title]="detail.fullName"></app-page-header>
+
+  <div class="detail__sections">
+    <!-- 1 · Personal information -->
+    <app-panel title="Personal information">
+      <div class="detail__personal">
+        <div class="detail__avatar">
+          <img *ngIf="detail.profileImageUrl" [src]="detail.profileImageUrl" [alt]="detail.fullName" />
+          <span *ngIf="!detail.profileImageUrl" class="detail__avatar-fallback">{{ detail.firstName.charAt(0) }}{{ detail.lastName.charAt(0) }}</span>
+        </div>
+        <div class="detail__grid">
+          <div class="detail__cell"><span class="detail__label">First Name</span><span class="detail__value">{{ detail.firstName }}</span></div>
+          <div class="detail__cell"><span class="detail__label">Last Name</span><span class="detail__value">{{ detail.lastName }}</span></div>
+          <div class="detail__cell"><span class="detail__label">ID Number</span><span class="detail__value detail__value--mono">{{ detail.idNumber }}</span></div>
+          <div class="detail__cell"><span class="detail__label">Mobile</span><span class="detail__value">{{ detail.mobile }}</span></div>
+          <div class="detail__cell"><span class="detail__label">Country</span><span class="detail__value">{{ detail.country }}</span></div>
+          <div class="detail__cell" *ngIf="detail.company"><span class="detail__label">Company</span><span class="detail__value">{{ detail.company }}</span></div>
+          <div class="detail__cell" *ngIf="detail.email"><span class="detail__label">Email</span><span class="detail__value">{{ detail.email }}</span></div>
+          <div class="detail__cell" *ngIf="detail.address"><span class="detail__label">Address</span><span class="detail__value">{{ detail.address }}</span></div>
+        </div>
+      </div>
+    </app-panel>
+
+    <!-- 2 · Pass information -->
+    <app-panel title="Pass information">
+      <div class="detail__grid">
+        <div class="detail__cell">
+          <span class="detail__label">Pass Category</span>
+          <span><app-badge [variant]="detail.passCategoryVariant" [dot]="false">{{ detail.passCategory }}</app-badge></span>
+        </div>
+        <div class="detail__cell">
+          <span class="detail__label">Pass Dates</span>
+          <span class="detail__pills">
+            <span class="detail__pill" *ngFor="let d of detail.passDates">{{ d }}</span>
+          </span>
+        </div>
+        <div class="detail__cell"><span class="detail__label">Registration Method</span><span class="detail__value">{{ detail.registrationMethod }}</span></div>
+        <div class="detail__cell"><span class="detail__label">Registration Date &amp; Time</span><span class="detail__value">{{ detail.registrationDateTime }}</span></div>
+      </div>
+    </app-panel>
+
+    <!-- 3 · Payment information (chargeable only) -->
+    <app-panel title="Payment information" *ngIf="detail.isChargeable">
+      <div class="detail__grid">
+        <div class="detail__cell"><span class="detail__label">Payment Method</span><span class="detail__value">{{ detail.paymentMethod }}</span></div>
+        <div class="detail__cell"><span class="detail__label">Paid Amount</span><span class="detail__value">{{ detail.paidAmount }}</span></div>
+      </div>
+    </app-panel>
+
+    <!-- 4 · Images & attachments -->
+    <app-panel title="Images &amp; attachments">
+      <div class="detail__attachments">
+        <button type="button" class="detail__thumb" *ngIf="detail.idImageUrl" (click)="viewImage.emit(detail.idImageUrl!)">
+          <img [src]="detail.idImageUrl" alt="ID image" />
+          <span class="detail__thumb-label">ID</span>
+        </button>
+        <button type="button" class="detail__thumb" *ngFor="let a of detail.otherAttachments" (click)="viewImage.emit(a)">
+          <img [src]="a" alt="Attachment" />
+        </button>
+        <div class="detail__no-attach" *ngIf="!detail.idImageUrl && !detail.otherAttachments.length">No attachments uploaded</div>
+      </div>
+    </app-panel>
+  </div>
+
+  <!-- Sticky action bar -->
+  <div class="detail__actions">
+    <button type="button" class="reg-btn detail__blacklist" (click)="blacklist.emit()">Blacklist Visitor</button>
+    <button
+      type="button"
+      class="reg-btn reg-btn--primary"
+      [disabled]="detail.passAlreadyGenerated"
+      (click)="generatePass.emit()"
+    >{{ detail.passAlreadyGenerated ? 'Pass Already Generated' : 'Generate Pass' }}</button>
+  </div>
+</div>

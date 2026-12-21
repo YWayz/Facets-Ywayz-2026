@@ -1,0 +1,23 @@
+<div class="report">
+  <app-alert-banner *ngIf="saved" variant="success" [dismissible]="true" (dismiss)="saved = false">
+    Payment settings updated.
+  </app-alert-banner>
+
+  <app-panel title="For live registration">
+    <div class="radio-group">
+      <label class="radio-option"><input type="radio" name="mode" value="PayAtRegistration" [(ngModel)]="model.onSitePayingMode" />Pay at Registration</label>
+      <label class="radio-option"><input type="radio" name="mode" value="PayAtPassGeneration" [(ngModel)]="model.onSitePayingMode" />Pay at Pass Generation</label>
+    </div>
+  </app-panel>
+
+  <app-panel title="For online registration">
+    <div class="toggle-row">
+      <app-toggle [(ngModel)]="model.payLaterForOnlineRegistration"></app-toggle>
+      <span class="toggle-row__label">Pay Later — allow online visitors to defer payment</span>
+    </div>
+  </app-panel>
+
+  <div class="form-actions">
+    <button type="button" class="reg-btn reg-btn--primary" (click)="update()">Update</button>
+  </div>
+</div>

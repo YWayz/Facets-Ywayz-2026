@@ -1,0 +1,44 @@
+<form [formGroup]="loginForm" class="login" (ngSubmit)="authenticate()" novalidate>
+    <div class="login__card" role="main">
+        <div class="login__brand">
+            <svg class="login__logo" width="44" height="44" viewBox="0 0 30 30" fill="none" aria-hidden="true">
+                <polygon points="15,2 26,8.5 26,21.5 15,28 4,21.5 4,8.5" stroke="var(--color-gold)" stroke-width="1.4" />
+                <polygon points="15,8 20.5,11.25 20.5,18.75 15,22 9.5,18.75 9.5,11.25" fill="var(--color-gold)"
+                    fill-opacity="0.15" stroke="var(--color-gold)" stroke-width="1" />
+            </svg>
+            <span class="login__name">Facets</span>
+            <span class="login__org">Sri Lanka Gem and Jewellery Association</span>
+        </div>
+
+        <h1 class="login__title">Login</h1>
+
+        <div class="login__field">
+            <label for="login-email">Username or Email</label>
+            <input id="login-email" type="text" required formControlName="email" autocomplete="username"
+                [class.login__input--invalid]="validationModel.displayMessage.email">
+            <div class="login__error" *ngIf="validationModel.displayMessage.email">
+                {{validationModel.displayMessage.email}}
+            </div>
+        </div>
+
+        <div class="login__field">
+            <label for="login-password">Password</label>
+            <input id="login-password" type="password" required formControlName="password"
+                autocomplete="current-password"
+                [class.login__input--invalid]="validationModel.displayMessage.password">
+            <div class="login__error" *ngIf="validationModel.displayMessage.password">
+                {{validationModel.displayMessage.password}}
+            </div>
+        </div>
+
+        <button type="submit" class="login__submit" [disabled]="isRequested">
+            <span *ngIf="isRequested" class="login__spinner" aria-hidden="true"></span>
+            Login
+        </button>
+
+        <div class="login__links">
+            <a role="button" tabindex="0" (click)="openResetPasswordLink()"
+                (keydown.enter)="openResetPasswordLink()">Forgot password?</a>
+        </div>
+    </div>
+</form>

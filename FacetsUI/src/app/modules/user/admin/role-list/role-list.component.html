@@ -1,0 +1,47 @@
+<div class="admin-page">
+  <app-page-header eyebrow="User Management" title="Roles &amp; Permissions"></app-page-header>
+
+  <app-filter-bar>
+    <div filter-bar-right>
+      <button type="button" class="reg-btn reg-btn--primary" (click)="newRole()">
+        <mat-icon>add</mat-icon>
+        New Role
+      </button>
+    </div>
+  </app-filter-bar>
+
+  <app-data-table
+    [columns]="columns"
+    [rows]="roles"
+    (rowClick)="viewRole($any($event))"
+  ></app-data-table>
+</div>
+
+<ng-template #permsCell let-row>
+  <span class="role-perms">{{ row.permissionCount }} of {{ totalPermissions }}</span>
+</ng-template>
+
+<ng-template #actionsCell let-row>
+  <div class="admin-page__row-actions">
+    <ng-container *ngIf="!row.isDefault; else locked">
+      <button type="button" class="icon-btn" aria-label="View role"
+        (click)="viewRole(row); $event.stopPropagation()">
+        <mat-icon>visibility</mat-icon>
+      </button>
+      <button type="button" class="icon-btn" aria-label="Edit role"
+        (click)="editRole(row); $event.stopPropagation()">
+        <mat-icon>edit</mat-icon>
+      </button>
+      <button type="button" class="icon-btn icon-btn--danger" aria-label="Delete role"
+        (click)="deleteRole(row); $event.stopPropagation()">
+        <mat-icon>delete</mat-icon>
+      </button>
+    </ng-container>
+    <ng-template #locked>
+      <app-badge variant="gold">
+        <mat-icon class="role-lock-icon">lock</mat-icon>
+        System role
+      </app-badge>
+    </ng-template>
+  </div>
+</ng-template>

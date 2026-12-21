@@ -1,0 +1,56 @@
+<div class="admin-page">
+  <div>
+    <button type="button" class="admin-back" (click)="back()">
+      <mat-icon>arrow_back</mat-icon>
+      Back to events
+    </button>
+    <app-page-header eyebrow="Events" [title]="event.name">
+      <ng-container page-header-action>
+        <div class="event-view__actions">
+          <app-badge [variant]="event.active ? 'success' : 'muted'">{{ event.active ? 'Active' : 'Inactive' }}</app-badge>
+          <button type="button" class="reg-btn reg-btn--ghost" (click)="edit()">Edit Event</button>
+        </div>
+      </ng-container>
+    </app-page-header>
+  </div>
+
+  <app-panel title="Overview">
+    <div class="event-overview">
+      <div class="event-overview__logo">
+        <img *ngIf="event.logoUrl; else logoPlaceholder" [src]="event.logoUrl" alt="Event logo" />
+        <ng-template #logoPlaceholder>
+          <svg width="46" height="46" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+            <polygon points="24,4 41.3,14 41.3,34 24,44 6.7,34 6.7,14" stroke="var(--color-gold)" stroke-width="1.5" />
+            <polygon points="24,13 33.5,18.5 33.5,29.5 24,35 14.5,29.5 14.5,18.5" fill="var(--color-gold)" fill-opacity="0.15" stroke="var(--color-gold)" stroke-width="1" />
+          </svg>
+        </ng-template>
+      </div>
+      <p class="event-overview__desc">{{ event.description || 'No description provided.' }}</p>
+    </div>
+  </app-panel>
+
+  <div class="form-grid-2">
+    <app-panel title="Event dates">
+      <div class="date-card-row">
+        <div class="date-card" *ngFor="let d of event.eventDates">
+          <span class="date-card__day">{{ d | date: 'dd' }}</span>
+          <span class="date-card__mon">{{ d | date: 'MMM' }}</span>
+        </div>
+      </div>
+    </app-panel>
+
+    <app-panel title="Visitor registration window">
+      <div class="date-card-row date-card-row--range">
+        <div class="date-card">
+          <span class="date-card__day">{{ event.regStart | date: 'dd' }}</span>
+          <span class="date-card__mon">{{ event.regStart | date: 'MMM' }}</span>
+        </div>
+        <span class="date-card-to">to</span>
+        <div class="date-card">
+          <span class="date-card__day">{{ event.regEnd | date: 'dd' }}</span>
+          <span class="date-card__mon">{{ event.regEnd | date: 'MMM' }}</span>
+        </div>
+      </div>
+    </app-panel>
+  </div>
+</div>

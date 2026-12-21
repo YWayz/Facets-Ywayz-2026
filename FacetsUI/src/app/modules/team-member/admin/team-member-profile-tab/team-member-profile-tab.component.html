@@ -1,0 +1,53 @@
+<app-panel>
+  <div class="tp__head">
+    <div class="tp__avatar">
+      <img
+        *ngIf="profile.profileImageUrl; else initials"
+        [appLightbox]
+        [lightboxCaption]="fullName + ' — profile photo'"
+        [src]="profile.profileImageUrl"
+        alt="Profile photo"
+      />
+      <ng-template #initials><span class="tp__initials">{{ profile.firstName.charAt(0) }}{{ profile.lastName.charAt(0) }}</span></ng-template>
+    </div>
+    <div class="tp__id">
+      <h2 class="tp__name">{{ fullName }}</h2>
+      <app-badge variant="muted">{{ profile.passCategory }}</app-badge>
+    </div>
+    <button type="button" class="reg-btn reg-btn--ghost tp__edit" (click)="editing ? save() : toggleEdit()">
+      <mat-icon>{{ editing ? 'check' : 'edit' }}</mat-icon>
+      {{ editing ? 'Save' : 'Edit' }}
+    </button>
+  </div>
+
+  <div class="tp__grid" *ngIf="!editing">
+    <div class="tp__row"><span class="tp__label">Title</span><span class="tp__value">{{ profile.title }}</span></div>
+    <div class="tp__row"><span class="tp__label">First Name</span><span class="tp__value">{{ profile.firstName }}</span></div>
+    <div class="tp__row"><span class="tp__label">Last Name</span><span class="tp__value">{{ profile.lastName }}</span></div>
+    <div class="tp__row"><span class="tp__label">ID Number</span><span class="tp__value tp__value--mono">{{ profile.idNumber }}</span></div>
+    <div class="tp__row"><span class="tp__label">Country</span><span class="tp__value">{{ profile.country }}</span></div>
+    <div class="tp__row"><span class="tp__label">Mobile</span><span class="tp__value">{{ profile.mobile }}</span></div>
+    <div class="tp__row"><span class="tp__label">Email</span><span class="tp__value">{{ profile.email || '—' }}</span></div>
+    <div class="tp__row vp__row--wide"><span class="tp__label">Address</span><span class="tp__value">{{ profile.address || '—' }}</span></div>
+  </div>
+
+  <div class="tp__form" *ngIf="editing">
+    <div class="form-grid-2">
+      <app-field label="Title"><app-select [options]="titleOptions" [(ngModel)]="profile.title" name="t"></app-select></app-field>
+      <app-field label="Pass Category"><app-select [options]="passCategoryOptions" [(ngModel)]="profile.passCategory" name="pc"></app-select></app-field>
+    </div>
+    <div class="form-grid-2">
+      <app-field label="First Name"><input class="reg-input" [(ngModel)]="profile.firstName" name="fn" /></app-field>
+      <app-field label="Last Name"><input class="reg-input" [(ngModel)]="profile.lastName" name="ln" /></app-field>
+    </div>
+    <div class="form-grid-2">
+      <app-field label="ID Number"><input class="reg-input" [(ngModel)]="profile.idNumber" name="id" /></app-field>
+      <app-field label="Country"><app-select [options]="countryOptions" [(ngModel)]="profile.country" name="co"></app-select></app-field>
+    </div>
+    <div class="form-grid-2">
+      <app-field label="Mobile"><input class="reg-input" [(ngModel)]="profile.mobile" name="mob" /></app-field>
+      <app-field label="Email"><input class="reg-input" type="email" [(ngModel)]="profile.email" name="em" /></app-field>
+    </div>
+    <app-field label="Address"><textarea class="reg-textarea" [(ngModel)]="profile.address" name="addr" rows="2"></textarea></app-field>
+  </div>
+</app-panel>

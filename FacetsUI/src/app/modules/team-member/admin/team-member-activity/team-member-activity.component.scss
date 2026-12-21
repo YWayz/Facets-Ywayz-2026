@@ -1,0 +1,59 @@
+// Mirrors visitor-view-activity's timeline (component-scoped).
+:host {
+  display: block;
+}
+
+.timeline {
+  display: flex;
+  flex-direction: column;
+}
+
+.timeline__row {
+  display: flex;
+  gap: 14px;
+  padding-bottom: 22px;
+  position: relative;
+}
+
+.timeline__row:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  left: 5px;
+  top: 16px;
+  bottom: 0;
+  width: 1px;
+  background: var(--color-border);
+}
+
+.timeline__dot {
+  position: relative;
+  z-index: 1;
+  width: 11px;
+  height: 11px;
+  margin-top: 3px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--color-text-disabled);
+}
+
+.timeline__dot--success { background: var(--color-success); }
+.timeline__dot--error { background: var(--color-error); }
+.timeline__dot--info { background: var(--color-info); }
+
+.timeline__body {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.timeline__label {
+  font-size: 13px;
+  color: var(--color-text-primary);
+  line-height: 1.4;
+}
+
+.timeline__time {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--color-text-secondary);
+}

@@ -1,0 +1,59 @@
+:host {
+  display: inline-block;
+}
+
+.export-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 36px;
+  padding: 0 14px;
+  border: 0.5px solid var(--color-border-mid);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-text-secondary);
+  font-family: var(--font-body);
+  font-size: 12px;
+  cursor: pointer;
+  transition: color var(--transition-base), border-color var(--transition-base);
+
+  &:hover:not(:disabled) {
+    color: var(--color-text-primary);
+    border-color: var(--color-text-secondary);
+  }
+
+  &:disabled {
+    cursor: default;
+  }
+}
+
+.export-btn__icon {
+  flex-shrink: 0;
+}
+
+.export-btn__badge {
+  font-size: 9px;
+  letter-spacing: 0.06em;
+  color: var(--color-gold);
+}
+
+.export-btn__spinner {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  border: 1.5px solid var(--color-border-mid);
+  border-top-color: var(--color-gold);
+  animation: export-spin 0.8s linear infinite;
+}
+
+@keyframes export-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .export-btn__spinner {
+    animation-duration: 2s;
+  }
+}

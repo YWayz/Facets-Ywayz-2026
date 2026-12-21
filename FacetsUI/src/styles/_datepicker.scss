@@ -1,0 +1,52 @@
+// =============================================================================
+// app-date-range-picker — mat-datepicker calendar (CDK overlay) dark theme
+// =============================================================================
+// The calendar pops in a document-root overlay, so its dark treatment must be
+// global. Scoped to the `facets-datepicker` panelClass set on the datepickers.
+// =============================================================================
+
+.facets-datepicker {
+  .mat-datepicker-content {
+    background-color: var(--color-bg-card);
+    border: 0.5px solid var(--color-border-mid);
+    border-radius: var(--radius-md);
+    color: var(--color-text-primary);
+    box-shadow: var(--shadow-elevated);
+  }
+
+  .mat-calendar-body-cell-content {
+    color: var(--color-text-primary);
+    border-color: transparent;
+  }
+
+  .mat-calendar-body-label,
+  .mat-calendar-period-button,
+  .mat-calendar-arrow,
+  .mat-datepicker-content .mat-calendar-next-button,
+  .mat-datepicker-content .mat-calendar-previous-button,
+  .mat-calendar-table-header th {
+    color: var(--color-text-secondary);
+  }
+
+  .mat-calendar-arrow {
+    fill: var(--color-text-secondary);
+  }
+
+  // Today outline + selected fill in gold.
+  .mat-calendar-body-today:not(.mat-calendar-body-selected) {
+    border-color: var(--color-gold-border);
+  }
+
+  .mat-calendar-body-selected {
+    background-color: var(--color-gold);
+    color: var(--color-bg-primary);
+  }
+
+  .mat-calendar-body-cell:hover .mat-calendar-body-cell-content:not(.mat-calendar-body-selected) {
+    background-color: var(--color-bg-surface);
+  }
+
+  .mat-calendar-body-disabled > .mat-calendar-body-cell-content {
+    color: var(--color-text-disabled);
+  }
+}

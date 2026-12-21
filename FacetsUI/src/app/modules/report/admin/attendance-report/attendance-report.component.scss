@@ -1,0 +1,21 @@
+:host {
+  display: block;
+}
+
+.report {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.date-chip__tick {
+  font-size: 14px;
+  width: 14px;
+  height: 14px;
+}
+
+.report-controls__filters mat-icon {
+  font-size: 16px;
+  width: 16px;
+  height: 16px;
+}

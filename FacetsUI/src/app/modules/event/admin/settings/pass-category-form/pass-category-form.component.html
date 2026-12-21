@@ -1,0 +1,39 @@
+<div class="dlg">
+  <div class="dlg__head">
+    <span class="dlg__title">{{ title }}</span>
+    <button type="button" class="dlg__close" (click)="cancel()" aria-label="Close"><mat-icon>close</mat-icon></button>
+  </div>
+
+  <div class="dlg__body">
+    <ng-container *ngIf="!isDefault">
+      <app-field label="Pass Category Name" [invalid]="nameInvalid" error="Pass category name is required">
+        <input class="reg-input" type="text" name="name" [(ngModel)]="name" />
+      </app-field>
+
+      <app-field label="Description" hint="Optional">
+        <textarea class="reg-textarea" name="description" [(ngModel)]="description" rows="2"></textarea>
+      </app-field>
+
+      <app-field label="Pass Type" *ngIf="!isEdit" hint="Fixed once the category is created">
+        <div class="radio-group radio-group--row">
+          <label class="radio-option"><input type="radio" name="ptype" value="Custom_Visitor" [(ngModel)]="passCategoryType" />Visitor</label>
+          <label class="radio-option"><input type="radio" name="ptype" value="TeamMember" [(ngModel)]="passCategoryType" />Team Member</label>
+        </div>
+      </app-field>
+    </ng-container>
+
+    <div class="dlg__note" *ngIf="isDefault">This is an auto-created category — only its colour can be changed.</div>
+
+    <app-field label="Colour">
+      <div class="color-field">
+        <span class="color-swatch" [style.background]="color" [cpPosition]="'top'" [cpOutputFormat]="'hex'" [(colorPicker)]="color"></span>
+        <input class="reg-input reg-input--mono" [(ngModel)]="color" name="color" />
+      </div>
+    </app-field>
+  </div>
+
+  <div class="dlg__footer">
+    <button type="button" class="reg-btn reg-btn--ghost" (click)="cancel()">Cancel</button>
+    <button type="button" class="reg-btn reg-btn--primary" (click)="save()">Save</button>
+  </div>
+</div>

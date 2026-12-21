@@ -1,0 +1,56 @@
+<div class="admin-page">
+  <app-page-header eyebrow="User Management" title="Users"></app-page-header>
+
+  <app-filter-bar>
+    <div filter-bar-left class="admin-page__search">
+      <input
+        class="reg-input"
+        type="text"
+        placeholder="Search by name or email…"
+        [(ngModel)]="searchTerm"
+      />
+    </div>
+    <div filter-bar-right>
+      <button type="button" class="reg-btn reg-btn--primary" (click)="newUser()">
+        <mat-icon>add</mat-icon>
+        New User
+      </button>
+    </div>
+  </app-filter-bar>
+
+  <app-data-table
+    *ngIf="filteredUsers.length; else empty"
+    [columns]="columns"
+    [rows]="filteredUsers"
+    (rowClick)="editUser($any($event))"
+  ></app-data-table>
+
+  <ng-template #empty>
+    <app-empty-state message="No users found"></app-empty-state>
+  </ng-template>
+</div>
+
+<ng-template #roleCell let-row>
+  <app-badge variant="muted">{{ row.role }}</app-badge>
+</ng-template>
+
+<ng-template #actionsCell let-row>
+  <div class="admin-page__row-actions">
+    <button
+      type="button"
+      class="icon-btn"
+      aria-label="Edit user"
+      (click)="editUser(row); $event.stopPropagation()"
+    >
+      <mat-icon>edit</mat-icon>
+    </button>
+    <button
+      type="button"
+      class="icon-btn icon-btn--danger"
+      aria-label="Delete user"
+      (click)="deleteUser(row); $event.stopPropagation()"
+    >
+      <mat-icon>delete</mat-icon>
+    </button>
+  </div>
+</ng-template>

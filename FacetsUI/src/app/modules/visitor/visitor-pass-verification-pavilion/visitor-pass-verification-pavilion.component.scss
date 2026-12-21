@@ -1,0 +1,121 @@
+p {
+    font-size: 16px;
+    font-weight: 300;
+    margin-top: 15px;
+}
+
+.material-icons-outlined {
+    font-size: 200px !important;
+    margin: 15px 0px;
+    color: #5f7391;
+}
+
+.pass-invalid {
+
+    border: 2px solid #e90303 !important;
+    padding: 10px 5px 15px 5px;
+    color: #e90303;
+}
+
+.pass-valid {
+    border: 2px solid #008428 !important;
+    color: #008428;
+    padding: 10px 5px 15px 5px;
+}
+
+h3,
+h2.tap-title {
+    padding-top: 8px;
+}
+
+h6 {
+    padding-top: 8px;
+    font-size: 13px;
+}
+
+.border-pass {
+    background-color: #e90303 !important;
+    padding: 20px 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.prof-image {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+
+.border-pass-valid {
+    background-color: #008428 !important;
+    padding: 20px 0 30px 0;
+}
+
+
+.scan-qr-des {
+    cursor: pointer;
+}
+
+.valid-card {
+    background-color: #ffff;
+    padding: 20px;
+    margin-top: 20px;
+}
+
+.white {
+    background-color: #ffff;
+    border-radius: 6px;
+    padding: 30px 20px;
+    border: 1px solid #D9D9D9;
+    border-top-right-radius: 0px !important;
+    border-bottom-right-radius: 0px !important;
+}
+
+
+.grey {
+    background-color: #D9D9D9;
+    border-radius: 6px;
+    padding: 30px 20px;
+    border: 1px solid #D9D9D9;
+    border-top-left-radius: 0px !important;
+    border-bottom-left-radius: 0px !important;
+}
+
+
+.display-space {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+@media(max-width: 1000px) {
+    .row {
+        display: block;
+    }
+
+    .white {
+        width: 100%;
+    }
+}
+
+header {
+    padding: 10px 25px !important;
+    display: grid;
+    grid-template-columns: 3fr 1fr 0.5fr !important;
+    grid-gap: 15px;
+    align-items: center;
+    transition: all 0.4s ease;
+
+    h6 {
+        display: flex;
+        align-items: end;
+        justify-content: end;
+    }
+
+    button {
+        border: solid 1px
+    }
+}

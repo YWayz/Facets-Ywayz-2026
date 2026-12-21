@@ -1,0 +1,35 @@
+<div class="vatt">
+  <section class="vatt__section">
+    <div class="vatt__head">
+      <span class="vatt__eyebrow">ID Document</span>
+      <button type="button" class="reg-btn reg-btn--ghost vatt__upload" (click)="upload('id')"><mat-icon>upload</mat-icon> Upload</button>
+    </div>
+    <div class="vatt__grid" *ngIf="idAttachments.length; else noId">
+      <figure class="vatt__card" *ngFor="let a of idAttachments">
+        <div class="vatt__img">
+          <img *ngIf="a.url; else ph" [appLightbox] [lightboxCaption]="a.docType" [src]="a.url" [alt]="a.docType" />
+          <ng-template #ph><span class="vatt__ph"><mat-icon>image</mat-icon></span></ng-template>
+        </div>
+        <figcaption class="vatt__cap"><span class="vatt__type">{{ a.docType }}</span><span class="vatt__date">{{ a.uploadedDate | date: 'dd MMM yyyy' }}</span></figcaption>
+      </figure>
+    </div>
+    <ng-template #noId><app-empty-state message="No ID document uploaded"></app-empty-state></ng-template>
+  </section>
+
+  <section class="vatt__section">
+    <div class="vatt__head">
+      <span class="vatt__eyebrow">Other Attachments</span>
+      <button type="button" class="reg-btn reg-btn--ghost vatt__upload" (click)="upload('other')"><mat-icon>upload</mat-icon> Upload</button>
+    </div>
+    <div class="vatt__grid" *ngIf="otherAttachments.length; else noOther">
+      <figure class="vatt__card" *ngFor="let a of otherAttachments">
+        <div class="vatt__img">
+          <img *ngIf="a.url; else ph2" [appLightbox] [lightboxCaption]="a.docType" [src]="a.url" [alt]="a.docType" />
+          <ng-template #ph2><span class="vatt__ph"><mat-icon>image</mat-icon></span></ng-template>
+        </div>
+        <figcaption class="vatt__cap"><span class="vatt__type">{{ a.docType }}</span><span class="vatt__date">{{ a.uploadedDate | date: 'dd MMM yyyy' }}</span></figcaption>
+      </figure>
+    </div>
+    <ng-template #noOther><app-empty-state message="No other attachments"></app-empty-state></ng-template>
+  </section>
+</div>

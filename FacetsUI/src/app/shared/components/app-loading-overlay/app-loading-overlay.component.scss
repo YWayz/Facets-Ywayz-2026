@@ -1,0 +1,41 @@
+// Given spec value was rgba(13,15,10,0.85) — that's exactly --color-bg-primary
+// (#0D0F0A) at 85% opacity, so it's derived via color-mix() instead of
+// hardcoded, keeping it tied to the token rather than a duplicate literal.
+:host {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: color-mix(in srgb, var(--color-bg-primary) 85%, transparent);
+}
+
+.app-loading-overlay__spinner {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 2px solid var(--color-border-mid);
+  border-top-color: var(--color-gold);
+  animation: app-loading-overlay-spin 1s linear infinite;
+}
+
+.app-loading-overlay__label {
+  margin-top: 16px;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  color: var(--color-text-secondary);
+}
+
+@keyframes app-loading-overlay-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-loading-overlay__spinner {
+    animation-duration: 2.5s;
+  }
+}

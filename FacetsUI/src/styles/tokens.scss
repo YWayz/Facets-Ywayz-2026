@@ -1,0 +1,88 @@
+// =============================================================================
+// FACETS design tokens — Facets website palette (sapphire blue + white), with the admin's own type
+// =============================================================================
+//
+// Authoritative values. Every shared component, tailwind.config.js, and the global stylesheet read these as
+// CSS custom properties (var(--token-name)) rather than raw hex values — this file is the single source of
+// truth for re-theming.
+//
+// Colours follow facetssrilanka.com: pale grey page (#f8f8f8), white cards, dark text (#1c1c1c / #5e5e5e),
+// sapphire blue actions (#3369af) and a deep navy for navigation (--color-nav-*).
+//
+// NAMING NOTE: the --color-gold* tokens kept their names from the earlier dark/gold theme so no component had to
+// change; they now hold the brand BLUE accent. --color-bg-* are now light surfaces. The sidebar and top header
+// re-scope these tokens to navy locally (layout.component.scss), so components inside them still read the same names.
+//
+// Contrast (WCAG AA, 4.5:1 for text): text-primary on page 15.6, text-secondary on page 6.1, accent on white 5.9,
+// white on accent 5.9, success/warning/error text on their tints all above 6.
+// Radius / shadow / motion tokens are additions consumed by app-badge and tailwind.config.js.
+// =============================================================================
+
+:root {
+  /* Backgrounds (light) */
+  --color-bg-primary: #f8f8f8;   /* page */
+  --color-bg-secondary: #ffffff; /* bars, panels */
+  --color-bg-card: #ffffff;      /* cards, tables */
+  --color-bg-surface: #f1f4f8;   /* table headers, hovered rows, inputs on cards */
+
+  /* Accent (brand blue; token keeps its old name, see note above) */
+  --color-gold: #3369af;
+  --color-gold-hover: #2a5894;
+  --color-gold-pale: rgba(51, 105, 175, 0.08);
+  --color-gold-border: rgba(51, 105, 175, 0.28);
+  --color-gold-border-mid: rgba(51, 105, 175, 0.5);
+
+  /* Text */
+  --color-text-primary: #1c1c1c;
+  --color-text-secondary: #5e5e5e;
+  --color-text-disabled: #6b7280;
+
+  /* Borders */
+  --color-border: rgba(28, 40, 60, 0.12);
+  --color-border-mid: rgba(28, 40, 60, 0.22);
+  --color-control-border: #7f93ad; /* inputs and selects: >= 3:1 against white, so the field edge is visible */
+  --color-hover-overlay: rgba(51, 105, 175, 0.07);
+  --color-overlay-backdrop: rgba(8, 20, 45, 0.92);
+
+  /* Navigation (sidebar and top header): deep navy from the website hero */
+  --color-nav-bg: #0b2a5e;
+  --color-nav-bg-2: #0f367a;
+  --color-nav-text: #ffffff;
+  --color-nav-text-soft: #cfe3f5;
+  --color-nav-accent: #8fc0e6;
+  --color-nav-active-bg: rgba(255, 255, 255, 0.14);
+  --color-nav-hover-bg: rgba(255, 255, 255, 0.08);
+  --color-nav-border: rgba(255, 255, 255, 0.16);
+
+  /* Hero band (sapphire gradient from the website hero; white text is 6:1 or better on all of it, light-blue text 4.5:1) */
+  --gradient-hero: linear-gradient(105deg, #0a2759 0%, #133f84 60%, #25609e 100%);
+
+  /* Semantic (dark enough to read as text on white and on their own tint) */
+  --color-success: #17623b;
+  --color-success-bg: rgba(23, 98, 59, 0.1);
+  --color-success-border: rgba(23, 98, 59, 0.3);
+  --color-warning: #7a5200;
+  --color-warning-bg: rgba(245, 158, 11, 0.16);
+  --color-warning-border: rgba(122, 82, 0, 0.35);
+  --color-error: #9b1c1c;
+  --color-error-bg: rgba(155, 28, 28, 0.08);
+  --color-error-border: rgba(155, 28, 28, 0.3);
+  --color-info: #2a5894;
+  --color-info-bg: rgba(42, 88, 148, 0.1);
+  --color-info-border: rgba(42, 88, 148, 0.3);
+
+  /* Typography (unchanged) */
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'Jost', system-ui, sans-serif;
+  --font-mono: 'DM Mono', 'Courier New', monospace;
+
+  --color-muted: #5e5e5e;
+  --color-muted-bg: rgba(94, 94, 94, 0.1);
+  --color-muted-border: rgba(94, 94, 94, 0.3);
+
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 16px;
+  --shadow-elevated: 0 8px 30px rgba(15, 40, 80, 0.18);
+  --transition-base: 200ms ease-in-out;
+}

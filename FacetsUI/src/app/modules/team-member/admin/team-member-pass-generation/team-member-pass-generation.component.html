@@ -1,0 +1,25 @@
+<div class="tmpass">
+  <header class="tmpass__header">
+    <div class="tmpass__brand">
+      <svg width="26" height="26" viewBox="0 0 30 30" fill="none" aria-hidden="true">
+        <polygon points="15,2 26,8.5 26,21.5 15,28 4,21.5 4,8.5" stroke="var(--color-gold)" stroke-width="1.4" />
+        <polygon points="15,8 20.5,11.25 20.5,18.75 15,22 9.5,18.75 9.5,11.25" fill="var(--color-gold)" fill-opacity="0.15" stroke="var(--color-gold)" stroke-width="1" />
+      </svg>
+      <span class="tmpass__title">Team Member Pass</span>
+    </div>
+    <div class="tmpass__toolbar">
+      <button type="button" class="reg-btn reg-btn--ghost" (click)="back()">Back</button>
+      <button type="button" class="reg-btn reg-btn--primary" (click)="print()">
+        <mat-icon>print</mat-icon>
+        Print Pass
+      </button>
+    </div>
+  </header>
+
+  <main class="tmpass__stage">
+    <div class="tmpass__canvas-wrap">
+      <!-- fabric.js renderer attaches to this canvas by id — untouched -->
+      <canvas [id]="canvasId" class="tmpass__canvas"></canvas>
+    </div>
+  </main>
+</div>

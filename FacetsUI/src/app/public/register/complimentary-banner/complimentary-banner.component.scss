@@ -1,0 +1,44 @@
+:host {
+  display: block;
+}
+
+.comp-banner {
+  background-color: var(--color-success-bg);
+  border: 0.5px solid var(--color-success-border);
+  border-left: 3px solid var(--color-success);
+  border-radius: var(--radius-md);
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.comp-banner__body {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.comp-banner__icon {
+  flex-shrink: 0;
+  color: var(--color-success);
+  margin-top: 1px;
+}
+
+.comp-banner__title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-success);
+  margin: 0 0 4px;
+}
+
+.comp-banner__desc {
+  font-size: 12px;
+  color: var(--color-text-secondary);
+  line-height: 1.6;
+  margin: 0;
+}
+
+.comp-banner__continue {
+  align-self: flex-start;
+}

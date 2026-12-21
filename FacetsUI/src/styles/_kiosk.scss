@@ -1,0 +1,331 @@
+// =============================================================================
+// FACETS — Self-registration KIOSK (Checkpoint B2) shared primitives.
+//
+// Additive, non-destructive: these global classes are consumed ONLY by the
+// standalone /kiosk components (src/app/kiosk). They mirror the register
+// wizard's `.reg-*` primitives but are sized for touch (min 48px targets) and
+// never hardcode a hex value — every colour is a --color-* design token.
+// =============================================================================
+
+// Root wrapper for the whole kiosk experience — disables text selection and
+// the default touch callouts so a public terminal behaves like an appliance.
+.kiosk-root {
+  min-height: 100vh;
+  background-color: var(--color-bg-primary);
+  color: var(--color-text-primary);
+  font-family: var(--font-body);
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+
+  // Inputs are the one place the visitor legitimately selects/edits text.
+  input,
+  textarea {
+    user-select: text;
+    -webkit-user-select: text;
+  }
+}
+
+// The legacy admin stylesheet (styles.scss) has a bare `header { height: 60px; background: #fff…;
+// border-bottom…; z-index: 9999 }` rule that leaks into every <header> on the kiosk (top bar and
+// step headings), giving unreadable light-on-white strips. Reset it inside the kiosk.
+.kiosk-root header {
+  display: block;
+  width: auto;
+  height: auto;
+  padding: 0;
+  background: transparent;
+  border-bottom: 0;
+  z-index: auto;
+}
+
+// Navy top bar, full width of the flow (the flow container pads 2rem each side).
+.kiosk-root header.kiosk-flow__bar {
+  --color-gold: var(--color-nav-accent);
+  display: flex;
+  align-items: center;
+  padding: 1.1rem 2rem;
+  margin: 0 -2rem 2rem;
+  background: var(--color-nav-bg);
+  color: var(--color-nav-text);
+}
+
+// ---- Step heading ----
+.kiosk-step-head {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.kiosk-step-head__title {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: 34px;
+  color: var(--color-text-primary);
+  margin: 0 0 0.5rem;
+}
+
+.kiosk-step-head__subtitle {
+  font-size: 15px;
+  color: var(--color-text-secondary);
+  margin: 0;
+}
+
+// ---- Text input ----
+// The country picker (app-select) must be the same size as the text boxes beside it: same height, same lettering.
+.kiosk-root .app-select .app-select__field.app-select__field {
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  height: 56px;
+  min-height: 56px;
+  padding: 0 2.5rem 0 1rem;
+  font-size: 16px;
+
+  .mat-mdc-select-trigger {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    align-items: center;
+  }
+
+  .mat-mdc-select-value,
+  .mat-mdc-select-placeholder,
+  .mat-mdc-select-value-text {
+    font-size: 16px;
+  }
+}
+
+.kiosk-input {
+  box-sizing: border-box;
+  min-width: 0;
+  width: 100%;
+  min-height: 56px;
+  padding: 0 1rem;
+  background-color: var(--color-bg-surface);
+  border: 1px solid var(--color-control-border);
+  border-radius: var(--radius-sm);
+  color: var(--color-text-primary);
+  font-family: var(--font-body);
+  font-size: 16px;
+
+  &:focus {
+    outline: none;
+    border-color: var(--color-gold-border-mid);
+  }
+
+  &::placeholder {
+    color: var(--color-text-disabled);
+  }
+
+  &--mono {
+    font-family: var(--font-mono);
+    letter-spacing: 0.12em;
+  }
+}
+
+// ---- Buttons (min 48px touch target) ----
+.kiosk-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 56px;
+  padding: 0 2rem;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-body);
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color var(--transition-base), border-color var(--transition-base),
+    color var(--transition-base), opacity var(--transition-base);
+
+  &:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+}
+
+.kiosk-btn--primary {
+  background-color: var(--color-gold);
+  color: var(--color-bg-primary);
+  border: 0.5px solid var(--color-gold);
+
+  &:not(:disabled):hover {
+    background-color: var(--color-gold-hover);
+    border-color: var(--color-gold-hover);
+  }
+}
+
+.kiosk-btn--ghost {
+  background-color: transparent;
+  color: var(--color-text-secondary);
+  border: 0.5px solid var(--color-border-mid);
+
+  &:not(:disabled):hover {
+    color: var(--color-text-primary);
+    border-color: var(--color-text-secondary);
+  }
+}
+
+.kiosk-btn--danger {
+  background-color: transparent;
+  color: var(--color-error);
+  border: 0.5px solid var(--color-error-border);
+
+  &:not(:disabled):hover {
+    background-color: var(--color-error-bg);
+  }
+}
+
+.kiosk-btn--block {
+  width: 100%;
+}
+
+// ---- Centred step container ----
+.kiosk-step {
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.kiosk-step__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 2rem;
+}
+
+// ---- Printed badge (Checkpoint B3) ----
+// Hidden on screen; revealed only when printing so Chrome --kiosk-printing sends
+// JUST the badge to the counter's default badge printer. Colours are the named
+// `black`/`white` (not theme tokens) because this prints on physical white card
+// stock with black ink — the dark-luxury screen palette would be unreadable and
+// waste ink here; named colours also keep the no-hardcoded-hex audit clean.
+.kiosk-badge-print {
+  display: none;
+}
+
+@media print {
+  // The legacy admin stylesheet has `@media print { body * { display: none } }` (for its own .printme
+  // printing). `display: none` on an ancestor removes the whole subtree, so the badge below could never
+  // appear and the printer got a blank page. Keep just the badge's ancestor chain rendered.
+  app-root:has(.kiosk-badge-print),
+  facets-kiosk-shell,
+  facets-kiosk-shell .kiosk-root,
+  facets-kiosk-success {
+    display: block !important;
+  }
+
+  body * {
+    visibility: hidden !important;
+  }
+
+  // The on-screen kiosk content is invisible in print but would still take up space, pushing the
+  // page count past one (a blank second card out of the printer). Collapse it; the badge is
+  // absolutely positioned against the page, so it is unaffected.
+  html,
+  body {
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .kiosk-root {
+    min-height: 0 !important;
+    height: 0 !important;
+    overflow: hidden !important;
+  }
+
+  .kiosk-badge-print,
+  .kiosk-badge-print * {
+    visibility: visible !important;
+  }
+
+  // The legacy `body * { display: none }` also hides the badge's own children; bring them back.
+  .kiosk-badge-print > *,
+  .kiosk-badge-print__info > *,
+  .kiosk-badge-print__qr *,
+  .kiosk-badge-print__meta > * {
+    display: block !important;
+  }
+
+  .kiosk-badge-print__info,
+  .kiosk-badge-print__meta {
+    display: flex !important;
+  }
+
+  // Landscape CR80 card: details left, QR right (40 mm square, ~0.4 mm per module).
+  .kiosk-badge-print {
+    display: flex !important;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4mm;
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    padding: 5mm 4mm;
+    text-align: left;
+    color: black;
+    background: white;
+    font-family: var(--font-body);
+    box-sizing: border-box;
+  }
+
+  .kiosk-badge-print__info {
+    flex: 1 1 0;
+    min-width: 0;
+    flex-direction: column;
+    justify-content: center;
+    gap: 1.5mm;
+  }
+
+  .kiosk-badge-print__qr {
+    flex: 0 0 40mm;
+    width: 40mm;
+    height: 40mm;
+  }
+
+  .kiosk-badge-print__qr canvas,
+  .kiosk-badge-print__qr img {
+    width: 40mm !important;
+    height: 40mm !important;
+  }
+
+  .kiosk-badge-print__event {
+    font-size: 2.4mm;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .kiosk-badge-print__name {
+    font-size: 5mm;
+    font-weight: 600;
+    line-height: 1.15;
+    overflow-wrap: anywhere;
+  }
+
+  .kiosk-badge-print__cat {
+    font-size: 3.4mm;
+    font-weight: 600;
+  }
+
+  .kiosk-badge-print__meta {
+    flex-direction: column;
+    font-size: 2.4mm;
+  }
+
+  .kiosk-badge-print__ref {
+    font-size: 2mm;
+    font-family: var(--font-mono);
+    overflow-wrap: anywhere;
+  }
+
+  // Targets a CR80 landscape card; adjust to the installed printer's card size
+  // if different (see docs/kiosk-windows-setup.md).
+  @page {
+    size: 85.6mm 54mm;
+    margin: 0;
+  }
+}

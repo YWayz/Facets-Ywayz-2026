@@ -1,0 +1,30 @@
+<div class="admin-page">
+  <div>
+    <button type="button" class="admin-back" (click)="back.emit()">
+      <mat-icon>arrow_back</mat-icon>
+      Back to settings
+    </button>
+    <app-page-header eyebrow="Event Settings · Pass Templates" title="Customise Pass Template"></app-page-header>
+  </div>
+
+  <app-tab-bar [tabs]="tabs" [activeTab]="activeTab" (tabChange)="onTab($event)"></app-tab-bar>
+
+  <!-- Canvas toolbar — filter-bar-like surface, but canvas-specific semantics -->
+  <div class="pt-toolbar">
+    <div class="pt-toolbar__left">
+      <span class="pt-toolbar__label">Template size</span>
+      <app-select class="pt-toolbar__size" [options]="sizeOptions" [ngModel]="size" (ngModelChange)="onSize($event)"></app-select>
+    </div>
+    <div class="pt-toolbar__right">
+      <button type="button" class="reg-btn reg-btn--ghost" (click)="discard.emit()">Discard</button>
+      <button type="button" class="reg-btn reg-btn--primary" (click)="save.emit()">
+        <mat-icon>save</mat-icon>
+        Save template
+      </button>
+    </div>
+  </div>
+
+  <div class="pt-body">
+    <ng-content></ng-content>
+  </div>
+</div>

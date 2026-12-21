@@ -1,0 +1,12 @@
+<div class="app-confirm-dialog">
+  <h2 class="app-confirm-dialog__title">{{ data.title }}</h2>
+  <p class="app-confirm-dialog__message">{{ data.message }}</p>
+  <div class="app-confirm-dialog__actions">
+    <button type="button" class="app-confirm-dialog__btn app-confirm-dialog__btn--cancel" (click)="cancel()">
+      {{ cancelLabel }}
+    </button>
+    <button type="button" class="app-confirm-dialog__btn app-confirm-dialog__btn--confirm" (click)="confirm()" cdkFocusInitial>
+      {{ confirmLabel }}
+    </button>
+  </div>
+</div>

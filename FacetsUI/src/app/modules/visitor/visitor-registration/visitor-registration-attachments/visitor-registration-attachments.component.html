@@ -1,0 +1,11 @@
+<facets-block-ui [isBlocked]="isBlocked"></facets-block-ui>
+<div class="sw__attach">
+    <facets-attachment-nic-passport [isUpdated]="sharedService.isUpdateAttachment" [nicFileModels]="nicFileModels" [visitorId]="visitorId" [fileDatas]="nicFileDatas" (fileEmitter)="getNICFiles($event)"></facets-attachment-nic-passport>
+    <facets-attachment-other [isUpdated]="sharedService.isUpdateAttachment" [otherFileModels]="otherFileModels" [visitorId]="visitorId" [fileDatas]="otherFileDatas" (fileEmitter)="getOtherFiles($event)"></facets-attachment-other>
+</div>
+<div class="sw__foot">
+    <button type="button" class="sw__btn sw__btn--ghost" (click)="back()">Back</button>
+    <div class="sw__foot-r">
+        <button type="button" class="sw__btn" (click)="saveAttachment()">Next</button>
+    </div>
+</div>

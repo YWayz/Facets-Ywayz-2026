@@ -1,0 +1,18 @@
+:host {
+  display: block;
+}
+
+.tmv-filters {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.tmv-status {
+  min-width: 140px;
+}
+
+.tmv-cat {
+  min-width: 170px;
+}

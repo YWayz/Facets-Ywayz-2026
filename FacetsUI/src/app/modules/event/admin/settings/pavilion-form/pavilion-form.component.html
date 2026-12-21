@@ -1,0 +1,45 @@
+<div class="dlg">
+  <div class="dlg__head">
+    <span class="dlg__title">{{ title }}</span>
+    <button type="button" class="dlg__close" (click)="cancel()" aria-label="Close"><mat-icon>close</mat-icon></button>
+  </div>
+
+  <div class="dlg__body">
+    <app-field label="Pavilion Name" [invalid]="nameInvalid" error="Pavilion name is required">
+      <input class="reg-input" type="text" name="name" [(ngModel)]="name" />
+    </app-field>
+
+    <div class="pav-sessions">
+      <div class="pav-sessions__label">Sessions</div>
+
+      <div class="pav-session" *ngFor="let s of sessions">
+        <div class="pav-session__info">
+          <span class="pav-session__date">{{ dateLabel(s.date) }}</span>
+          <span class="pav-session__time">{{ s.startTime }} – {{ s.endTime }}</span>
+          <span class="pav-session__count">{{ s.allowedVisitorCount }} pax</span>
+          <app-badge *ngIf="s.isVisitorRegistered" variant="muted">
+            <mat-icon class="pav-lock">lock</mat-icon> Registered
+          </app-badge>
+        </div>
+        <button type="button" class="icon-btn icon-btn--danger" aria-label="Remove session" (click)="removeSession(s)">
+          <mat-icon>delete</mat-icon>
+        </button>
+      </div>
+
+      <div class="pav-add">
+        <app-select [options]="dateOptions" [(ngModel)]="draftDateId" placeholder="Event date"></app-select>
+        <input class="reg-input" type="time" [(ngModel)]="draftStart" name="ds" aria-label="Start time" />
+        <input class="reg-input" type="time" [(ngModel)]="draftEnd" name="de" aria-label="End time" />
+        <input class="reg-input" type="number" min="1" [(ngModel)]="draftCount" name="dc" placeholder="Pax" aria-label="Allowed visitors" />
+        <button type="button" class="reg-btn reg-btn--ghost" (click)="addSession()"><mat-icon>add</mat-icon>Add</button>
+      </div>
+
+      <div class="pav-sessions__error" *ngIf="sessionError">{{ sessionError }}</div>
+    </div>
+  </div>
+
+  <div class="dlg__footer">
+    <button type="button" class="reg-btn reg-btn--ghost" (click)="cancel()">Cancel</button>
+    <button type="button" class="reg-btn reg-btn--primary" (click)="save()">{{ isEdit ? 'Update' : 'Save' }}</button>
+  </div>
+</div>

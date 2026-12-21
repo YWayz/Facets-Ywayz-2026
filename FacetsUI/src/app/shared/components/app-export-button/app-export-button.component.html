@@ -1,0 +1,9 @@
+<button type="button" class="export-btn" [class.export-btn--loading]="loading" [disabled]="loading" (click)="onClick()">
+  <span class="export-btn__spinner" *ngIf="loading" aria-hidden="true"></span>
+  <svg *ngIf="!loading" class="export-btn__icon" width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+    <path d="M7 2 V9 M4 6.5 L7 9.5 L10 6.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M3 11 H11" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" />
+  </svg>
+  <span class="export-btn__label">{{ label }}</span>
+  <span class="export-btn__badge">{{ badge }}</span>
+</button>

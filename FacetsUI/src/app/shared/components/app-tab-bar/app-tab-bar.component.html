@@ -1,0 +1,11 @@
+<div class="app-tab-bar" role="tablist">
+  <button
+    type="button"
+    class="app-tab-bar__item"
+    *ngFor="let tab of tabs"
+    role="tab"
+    [class.app-tab-bar__item--active]="tab.value === activeTab"
+    [attr.aria-selected]="tab.value === activeTab"
+    (click)="select(tab.value)"
+  >{{ tab.label }}</button>
+</div>

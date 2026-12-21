@@ -1,0 +1,73 @@
+:host {
+  display: block;
+}
+
+.drp {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  align-items: start;
+}
+
+.drp--single {
+  grid-template-columns: 1fr;
+}
+
+@media (max-width: 480px) {
+  .drp {
+    grid-template-columns: 1fr;
+  }
+}
+
+.drp__input {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.drp__field {
+  // .reg-input base from the global partial; leave room for the toggle icon.
+  padding-right: 40px;
+  cursor: pointer;
+}
+
+// Recolour Material's datepicker toggle icon to sit inside the dark field.
+.drp__toggle {
+  position: absolute;
+  right: 4px;
+  color: var(--color-text-secondary);
+
+  ::ng-deep .mat-mdc-icon-button {
+    width: 36px;
+    height: 36px;
+    padding: 6px;
+  }
+  ::ng-deep svg {
+    fill: var(--color-text-secondary);
+  }
+}
+
+.drp__clear {
+  position: absolute;
+  right: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border: 0;
+  background: transparent;
+  color: var(--color-text-secondary);
+  font-size: 12px;
+  line-height: 1;
+  cursor: pointer;
+
+  &:hover {
+    color: var(--color-text-primary);
+  }
+}
+
+.drp__clear--single {
+  position: static;
+  margin-top: 4px;
+}

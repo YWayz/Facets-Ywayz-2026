@@ -1,0 +1,23 @@
+<div class="dlg dlg--accent">
+  <div class="dlg__head">
+    <div>
+      <span class="dlg__title">Blacklist visitor</span>
+      <div class="dlg__subtitle dlg__subtitle--gold">{{ data.visitorName }}</div>
+    </div>
+    <button type="button" class="dlg__close" (click)="cancel()" aria-label="Close"><mat-icon>close</mat-icon></button>
+  </div>
+
+  <div class="dlg__body">
+    <app-field label="Reason" [invalid]="reasonInvalid" error="A reason is required">
+      <textarea class="reg-textarea" [(ngModel)]="reason" name="reason" rows="3" placeholder="Why is this visitor being blacklisted?"></textarea>
+    </app-field>
+
+    <app-date-range-picker mode="single" singleLabel="Until date" [(startDate)]="untilDate"></app-date-range-picker>
+    <div class="dlg__field-error" *ngIf="dateInvalid">Choose a future date.</div>
+  </div>
+
+  <div class="dlg__footer">
+    <button type="button" class="reg-btn reg-btn--ghost" (click)="cancel()">Cancel</button>
+    <button type="button" class="reg-btn dlg__btn-danger" (click)="confirm()">Blacklist</button>
+  </div>
+</div>

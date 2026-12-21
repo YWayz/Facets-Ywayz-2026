@@ -1,0 +1,52 @@
+:host {
+  display: block;
+}
+
+.perm-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.perm-topic {
+  border-left: 2px solid var(--color-gold);
+  padding-left: 1rem;
+}
+
+.perm-topic__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 6px;
+}
+
+.perm-topic__title {
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+}
+
+.perm-topic__items {
+  display: flex;
+  flex-direction: column;
+}
+
+.perm-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 0.5px solid var(--color-border);
+}
+
+.perm-item--last {
+  border-bottom: 0;
+}
+
+.perm-item__label {
+  font-size: 13px;
+  color: var(--color-text-primary);
+}

@@ -1,0 +1,105 @@
+:host {
+  display: block;
+}
+
+.report {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.report-controls__filters mat-icon {
+  font-size: 16px;
+  width: 16px;
+  height: 16px;
+}
+
+// Hand-rolled collection matrix. Deliberately not app-data-table — the grouped
+// Card/Cash/Total header (colspan) can't be expressed by its flat [columns].
+// Visual treatment mirrors app-data-table (same tokens) for consistency.
+.collection-table__scroll {
+  overflow-x: auto;
+  border: 0.5px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.collection-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-body);
+  font-size: 13px;
+  min-width: 720px;
+}
+
+.collection-table thead th {
+  background-color: var(--color-bg-card);
+  color: var(--color-text-secondary);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 11px 16px;
+  border-bottom: 0.5px solid var(--color-border);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.collection-table__group {
+  text-align: center;
+  border-left: 0.5px solid var(--color-border);
+}
+
+.collection-table__desc {
+  text-align: left;
+}
+
+.collection-table__num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.collection-table tbody td {
+  padding: 12px 16px;
+  border-bottom: 0.5px solid var(--color-border);
+  color: var(--color-text-primary);
+}
+
+.collection-table tbody td.collection-table__num {
+  font-family: var(--font-mono);
+  color: var(--color-text-secondary);
+}
+
+.collection-table tbody td.collection-table__num--strong {
+  color: var(--color-text-primary);
+}
+
+.collection-table tbody td.collection-table__num--amount {
+  color: var(--color-text-primary);
+}
+
+.collection-table__row:hover td {
+  background-color: var(--color-hover-overlay);
+}
+
+.collection-table__row--total td {
+  border-top: 0.5px solid var(--color-gold-border);
+  border-bottom: none;
+  font-weight: 600;
+  background-color: var(--color-gold-pale);
+}
+
+.collection-table__row--total td.collection-table__desc {
+  color: var(--color-text-primary);
+  text-transform: uppercase;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+}
+
+.collection-table__row--total td.collection-table__num {
+  color: var(--color-text-primary);
+}
+
+.collection-table__row--total td.collection-table__num--amount {
+  color: var(--color-gold);
+  font-size: 14px;
+}

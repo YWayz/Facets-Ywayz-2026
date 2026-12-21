@@ -1,0 +1,92 @@
+<div class="adm">
+    <facets-block-ui [isBlocked]="isBlocked"></facets-block-ui>
+    <div class="adm__header">
+        <h1 class="adm__title">Pass Generation</h1>
+    </div>
+
+    <section class="adm__body">
+        <div class="adm__panel">
+            <label class="adm__panel-label">Event Dates</label>
+            <p class="adm__panel-hint">Please select a date for which you need to verify</p>
+            <div class="adm__dates">
+                <button type="button" class="adm__date" [class.adm__date--selected]="eventDate.isSelected"
+                    *ngFor="let eventDate of eventDates" (click)="selectEventDate(eventDate.key)">
+                    <span class="adm__date-day">{{eventDate.value | date: 'dd' }}</span>
+                    <span class="adm__date-month">{{eventDate.value | date: 'MMM' }}</span>
+                </button>
+            </div>
+        </div>
+
+        <p class="adm__note" role="status" *ngIf="eventDateId && !canGeneratePass">
+            {{ selectedEventDate | date: 'dd MMM yyyy' }} has already passed, so passes are no longer generated for it.
+            You can still search, review visitors and take payments.
+        </p>
+
+        <div class="adm__toolbar adm__toolbar--5">
+            <div class="adm__search">
+                <span class="material-icons-round adm__search-icon">search</span>
+                <input class="adm__search-input" type="text" aria-label="Search visitors"
+                    placeholder="Search by Full Name, NIC/Passport and Mobile No." [(ngModel)]="searchModel.searchTerm">
+                <button type="button" class="adm__clear" aria-label="Clear search" (click)="clearSearchTerm()"
+                    *ngIf="searchModel.searchTerm.length > 0">
+                    <span class="material-icons-round">close</span>
+                </button>
+            </div>
+            <button type="button" class="adm__btn adm__btn--primary" (click)="search()">Search</button>
+            <button type="button" class="adm__btn adm__btn--primary" (click)="scanQr()">
+                <span class="material-icons-outlined adm__btn-icon">qr_code_scanner</span>Scan QR</button>
+            <button type="button" class="adm__btn adm__btn--ghost" (click)="reset()">Reset</button>
+            <button type="button" class="adm__btn adm__btn--ghost" (click)="showAll()">Show All</button>
+        </div>
+
+        <div class="adm__table-wrap">
+            <table class="adm__table">
+                <thead>
+                    <tr>
+                        <th>Full Name</th>
+                        <th>NIC/Passport No.</th>
+                        <th>Mobile No.</th>
+                        <th>Pass Category</th>
+                        <th class="adm__actions-col"></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let visitorPass of visitorPassModels">
+                        <td><button type="button" class="adm__link"
+                                (click)="navigateToVisitorPassProfile(visitorPass.visitorId, visitorPass.attendanceScheduleId, visitorPass.visitorRegistrationId)">{{visitorPass.firstName
+                                + ' ' + visitorPass.lastName }}
+                            </button>
+                        </td>
+                        <td>{{ (visitorPass.nicNumber == null || visitorPass.nicNumber == undefined) ?
+                            visitorPass.passportNumber :
+                            visitorPass.nicNumber }}
+                        </td>
+                        <td>{{visitorPass.mobileNumber}}</td>
+                        <td>{{visitorPass.passCategoryName}}</td>
+                        <td class="adm__actions-col">
+                            <div *ngIf="visitorPass.isInvoiced == true">
+                                <button type="button" class="adm__btn adm__btn--primary adm__btn--sm"
+                                    *ngIf="canGeneratePass"
+                                    [facetsAuthorization]="[passGenerationPermissions.visitorPassGeneration]"
+                                    (click)="generatePass(visitorPass.visitorId, visitorPass.attendanceScheduleId)">Generate
+                                    Pass</button>
+                            </div>
+                            <div
+                                *ngIf="visitorPass.isInvoiced == false && (visitorPass.onSitePayingMode == onSitePayingMode.payAtPassGeneration || paymentSettingsModel.payLaterForOnlineRegistration)">
+                                <button type="button" class="adm__btn adm__btn--primary adm__btn--sm"
+                                    (click)="goToPayLater(visitorPass.visitorRegistrationId,visitorPass)">Pay</button>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+            <facets-no-records [items]="visitorPassModels"></facets-no-records>
+        </div>
+        <div class="adm__footer">
+            <mat-paginator [length]="searchModel.totalRecords" [pageSize]="searchModel.pageSize"
+                (page)="pageChanged($event)" [pageSizeOptions]="pageSizeOptions" aria-label="Select page"
+                [showFirstLastButtons]="true">
+            </mat-paginator>
+        </div>
+    </section>
+</div>

@@ -1,0 +1,15 @@
+<button
+  type="button"
+  class="app-toggle"
+  role="switch"
+  [attr.aria-checked]="checked"
+  [class.app-toggle--on]="checked"
+  [class.app-toggle--disabled]="disabled"
+  [disabled]="disabled"
+  (click)="toggle()"
+>
+  <span class="app-toggle__track">
+    <span class="app-toggle__thumb"></span>
+  </span>
+  <span class="app-toggle__label" *ngIf="label">{{ label }}</span>
+</button>

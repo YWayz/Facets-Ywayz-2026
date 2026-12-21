@@ -1,0 +1,113 @@
+:host {
+  display: block;
+  height: 100%;
+}
+
+.kiosk-prov {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  background-color: var(--color-bg-primary);
+}
+
+.kiosk-prov__card {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 460px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 1rem;
+  padding: 2.5rem 2rem;
+  background-color: var(--color-bg-card);
+  border: 0.5px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-elevated);
+}
+
+.kiosk-prov__logo {
+  margin-bottom: 0.25rem;
+}
+
+.kiosk-prov__eyebrow {
+  font-size: 11px;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+  margin: 0;
+}
+
+.kiosk-prov__title {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: 34px;
+  color: var(--color-text-primary);
+  margin: 0;
+}
+
+.kiosk-prov__subtitle {
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--color-text-secondary);
+  margin: 0 0 0.5rem;
+}
+
+.kiosk-prov__card app-field {
+  display: block;
+  width: 100%;
+  text-align: left;
+}
+
+.kiosk-prov__input {
+  width: 100%;
+  min-height: 56px;
+  padding: 0 1rem;
+  background-color: var(--color-bg-surface);
+  border: 0.5px solid var(--color-border-mid);
+  border-radius: var(--radius-sm);
+  color: var(--color-text-primary);
+  font-family: var(--font-mono);
+  font-size: 20px;
+  letter-spacing: 0.18em;
+  text-align: center;
+  text-transform: uppercase;
+
+  &:focus {
+    outline: none;
+    border-color: var(--color-gold-border-mid);
+  }
+
+  &::placeholder {
+    color: var(--color-text-disabled);
+    letter-spacing: 0.12em;
+  }
+}
+
+.kiosk-prov__btn {
+  width: 100%;
+  min-height: 56px;
+  margin-top: 0.5rem;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-gold);
+  color: var(--color-bg-primary);
+  border: 0.5px solid var(--color-gold);
+  font-family: var(--font-body);
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color var(--transition-base), opacity var(--transition-base);
+
+  &:not(:disabled):hover {
+    background-color: var(--color-gold-hover);
+  }
+
+  &:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+}

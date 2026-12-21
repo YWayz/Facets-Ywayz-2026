@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kiosk: identity and photo steps (mockup)</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Jost:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0b2a5e;--blue:#3369af;--ink:#1c1c1c;--muted:#5e6b7d;--ok:#17623b;--okbg:rgba(23,98,59,.12);--warn:#7a5200;--warnbg:rgba(245,158,11,.2);--bad:#9b1c1c;--badbg:rgba(155,28,28,.1)}
+*{box-sizing:border-box}
+body{margin:0;background:#e9eef5;color:var(--ink);font-family:'Jost',system-ui,sans-serif}
+.wrap{max-width:1240px;margin:0 auto;padding:28px 24px 70px}
+h1{font-family:'Cormorant Garamond',Georgia,serif;font-size:36px;margin:0 0 6px}
+.lead{color:var(--muted);max-width:900px;line-height:1.55;margin:0 0 24px}
+.grid{display:grid;grid-template-columns:repeat(3,360px);gap:34px 30px;justify-content:center}
+.cell h3{margin:0 0 4px;font-size:15px;letter-spacing:.04em}
+.cell p{min-height:88px;margin:0 0 10px;font-size:13.5px;line-height:1.45;color:var(--muted);max-width:360px}
+.badge{display:inline-block;background:var(--navy);color:#fff;border-radius:50%;width:22px;height:22px;text-align:center;line-height:22px;font-size:12px;margin-right:6px}
+.screen{width:337.5px;height:600px;border:6px solid #14213a;border-radius:16px;overflow:hidden;background:#f8f8f8;box-shadow:0 10px 26px rgba(11,34,64,.22);position:relative}
+.frame{width:1080px;height:1920px;transform:scale(.3125);transform-origin:top left;position:absolute;left:0;top:0;background:#f4f6fa}
+/* the kiosk's own look: navy bar, stepper, centred body */
+.bar{height:120px;background:var(--navy);color:#fff;display:flex;align-items:center;gap:22px;padding:0 48px;font-size:36px;letter-spacing:.1em;text-transform:uppercase;font-family:'Cormorant Garamond',serif;font-weight:600}
+.bar svg{width:44px;height:44px}
+.stepper{display:flex;justify-content:center;gap:0;padding:46px 60px 10px}
+.st{flex:1;text-align:center;position:relative;font-size:26px;color:var(--muted)}
+.st i{display:block;width:62px;height:62px;border-radius:50%;margin:0 auto 10px;border:3px solid #b8c4d6;background:#fff;line-height:56px;font-style:normal;font-size:28px;font-weight:600;color:var(--muted)}
+.st.done i{background:var(--blue);border-color:var(--blue);color:#fff}
+.st.cur i{border-color:var(--blue);color:var(--blue);box-shadow:0 0 0 8px rgba(51,105,175,.18)}
+.st.cur{color:var(--ink);font-weight:600}
+.st:not(:last-child)::after{content:"";position:absolute;top:31px;left:calc(50% + 40px);width:calc(100% - 80px);height:3px;background:#b8c4d6}
+.st.done:not(:last-child)::after{background:var(--blue)}
+.body{padding:34px 70px}
+.title{font-family:'Cormorant Garamond',serif;font-size:76px;margin:10px 0 8px;text-align:center;color:var(--navy)}
+.sub{font-size:36px;text-align:center;color:var(--muted);margin:0 0 30px;line-height:1.35}
+/* camera stage: tall 3:4, head-and-shoulders oval */
+.stage{position:relative;width:840px;height:1120px;margin:0 auto -170px;transform:scale(.848);transform-origin:top center;border-radius:36px;overflow:hidden;background:linear-gradient(180deg,#cfd9e6 0%,#aab9cc 60%,#8c9db4 100%);border:4px solid #fff;box-shadow:0 0 0 3px #b8c4d6}
+.stage svg.person{position:absolute}
+.shade{position:absolute;inset:0}
+.oval{position:absolute;left:50%;top:44%;width:540px;height:710px;transform:translate(-50%,-50%);border:10px dashed #fff;border-radius:50%}
+.oval.ok{border:10px solid #3fd08a;box-shadow:0 0 0 14px rgba(63,208,138,.25)}
+.oval.warn{border-color:#ffc247}
+.countdown{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);font-size:300px;font-weight:600;color:#fff;text-shadow:0 8px 30px rgba(0,0,0,.45);font-family:'Jost',sans-serif}
+.rec{position:absolute;left:30px;top:26px;background:rgba(0,0,0,.5);color:#fff;font-size:26px;padding:8px 18px;border-radius:30px;display:flex;gap:10px;align-items:center}
+.rec b{width:16px;height:16px;border-radius:50%;background:#e24d4d;display:inline-block}
+.guide-lines{position:absolute;left:0;right:0;top:44%;height:0;border-top:3px dashed rgba(255,255,255,.55)}
+.hint{position:absolute;left:0;right:0;bottom:26px;text-align:center;color:#fff;font-size:30px;text-shadow:0 2px 10px rgba(0,0,0,.6)}
+.feedback{margin:44px auto 0;width:840px;border-radius:30px;padding:30px 36px;font-size:46px;font-weight:600;display:flex;align-items:center;gap:22px;justify-content:center;text-align:center}
+.feedback.warn{background:var(--warnbg);color:var(--warn)}
+.feedback.ok{background:var(--okbg);color:var(--ok)}
+.feedback.bad{background:var(--badbg);color:var(--bad)}
+.feedback svg{width:60px;height:60px;flex:none}
+.checks{display:flex;justify-content:center;gap:16px;margin:26px 0 0;flex-wrap:wrap}
+.chk{font-size:28px;padding:10px 22px;border-radius:40px;border:3px solid #c6d0de;color:var(--muted);background:#fff}
+.chk.ok{border-color:#3fd08a;color:var(--ok);background:#effaf4}
+.chk.ok::before{content:"\2713 ";}
+.actions{display:flex;gap:30px;justify-content:center;margin-top:40px}
+.btn{font-family:inherit;font-size:44px;font-weight:600;padding:0 60px;height:130px;border-radius:26px;border:3px solid var(--blue);display:flex;align-items:center;justify-content:center;min-width:360px}
+.btn.primary{background:var(--blue);color:#fff}
+.btn.ghost{background:#fff;color:var(--blue)}
+.btn.big{width:840px}
+/* identity step */
+.field{width:840px;margin:0 auto 30px}
+.field label{display:block;font-size:34px;color:var(--muted);margin-bottom:12px}
+.input{height:130px;border:3px solid #7f93ad;border-radius:22px;background:#fff;font-family:'DM Mono',monospace;font-size:54px;padding:0 36px;display:flex;align-items:center;letter-spacing:.06em}
+.toggle{display:flex;width:840px;margin:0 auto 34px;border:3px solid var(--blue);border-radius:24px;overflow:hidden}
+.toggle div{flex:1;text-align:center;font-size:40px;padding:30px 0;color:var(--blue);font-weight:500}
+.toggle .on{background:var(--blue);color:#fff;font-weight:600}
+.note{width:840px;margin:0 auto;font-size:30px;color:var(--muted);line-height:1.4;text-align:center}
+/* setup view */
+.setup{position:absolute;right:26px;top:26px;background:rgba(10,22,48,.86);color:#d7e6ff;font-family:'DM Mono',monospace;font-size:24px;line-height:1.5;padding:16px 20px;border-radius:16px}
+.panel{background:#fff;border:1px solid rgba(28,40,60,.12);border-radius:14px;padding:22px 26px;margin-top:30px}
+.panel h2{margin:0 0 10px;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--blue);font-weight:500}
+.panel table{border-collapse:collapse;width:100%;font-size:14.5px;line-height:1.45}
+.panel td,.panel th{border-top:1px solid #e3eaf3;padding:8px 10px;text-align:left;vertical-align:top}
+.panel th{font-weight:600;color:var(--muted);font-size:12.5px;letter-spacing:.06em;text-transform:uppercase}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.pill{display:inline-block;padding:2px 10px;border-radius:20px;font-size:12.5px;font-weight:600}
+.pill.w{background:var(--warnbg);color:var(--warn)} .pill.o{background:var(--okbg);color:var(--ok)} .pill.b{background:var(--badbg);color:var(--bad)}
+ul{margin:6px 0 0;padding-left:20px;font-size:14.5px;line-height:1.55}
+@media(max-width:1180px){.grid{grid-template-columns:repeat(2,360px)}.cols{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Kiosk: identity and photo steps</h1>
+<p class="lead">Mockup of the proposed changes to the <b>existing self-registration kiosk flow</b> (Type &rarr; Details &rarr; Identity &rarr; Photo &rarr; Payment). Nothing is added to the flow: the <b>Identity</b> step loses the document upload, and the <b>Photo</b> step ("Take your photo") becomes a guided portrait photo. Drawn for an upright 1080 &times; 1920 screen, shown at about one third size. The people in the camera view are silhouettes: the real screen shows the live camera.</p>
+
+<div class="grid">
+
+<!-- 1 IDENTITY -->
+<div class="cell">
+  <h3><span class="badge">1</span>Identity step (document upload removed)</h3>
+  <p>Only the ID type and number are asked for, as before. The "capture or upload a photo of your document" box is gone (it opened the Windows file browser on the kiosk).</p>
+  <div class="screen"><div class="frame">
+    <div class="bar"><svg viewBox="0 0 30 30" fill="none"><polygon points="15,2 26,8.5 26,21.5 15,28 4,21.5 4,8.5" stroke="#8fc0e6" stroke-width="1.6"/></svg>Facets &middot; Self Registration</div>
+    <div class="stepper"><div class="st done"><i>&#10003;</i>Type</div><div class="st done"><i>&#10003;</i>Details</div><div class="st cur"><i>3</i>Identity</div><div class="st"><i>4</i>Photo</div><div class="st"><i>5</i>Payment</div></div>
+    <div class="body">
+      <div class="title">Identity</div>
+      <div class="sub">Choose your document and enter the number.</div>
+      <div class="toggle"><div class="on">National ID (NIC)</div><div>Passport</div></div>
+      <div class="field"><label>NIC number</label><div class="input">199512345678</div></div>
+      <div class="note">Please bring the same document with you. Our team may check it at the entrance.</div>
+      <div class="actions" style="margin-top:90px"><div class="btn primary big">Continue &rarr;</div></div>
+    </div>
+  </div></div>
+</div>
+
+<!-- 2 PHOTO: adjust -->
+<div class="cell">
+  <h3><span class="badge">2</span>Photo: help the visitor get in place</h3>
+  <p>A tall frame with a head-and-shoulders oval. The kiosk watches the camera and says, in plain words, what to change. No button yet: nothing is captured until the position is right.</p>
+  <div class="screen"><div class="frame">
+    <div class="bar"><svg viewBox="0 0 30 30" fill="none"><polygon points="15,2 26,8.5 26,21.5 15,28 4,21.5 4,8.5" stroke="#8fc0e6" stroke-width="1.6"/></svg>Facets &middot; Self Registration</div>
+    <div class="stepper"><div class="st done"><i>&#10003;</i>Type</div><div class="st done"><i>&#10003;</i>Details</div><div class="st done"><i>&#10003;</i>Identity</div><div class="st cur"><i>4</i>Photo</div><div class="st"><i>5</i>Payment</div></div>
+    <div class="body" style="padding-top:20px">
+      <div class="title" style="font-size:68px">Take your photo</div>
+      <div class="sub" style="margin-bottom:22px">Look at the camera and stand where the oval is.</div>
+      <div class="stage">
+        <svg class="person" style="left:300px;top:380px;width:360px;height:620px" viewBox="0 0 200 330"><circle cx="100" cy="85" r="52" fill="#7f95b3"/><path d="M8 330c4-100 40-150 92-150s88 50 92 150z" fill="#7f95b3"/></svg>
+        <div class="oval warn"></div>
+        <div class="rec"><b></b>Camera on</div>
+      </div>
+      <div class="feedback warn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v14M6 11l6 6 6-6"/></svg>Step a little closer</div>
+      <div class="checks"><span class="chk">Face found</span><span class="chk">In the oval</span><span class="chk">Right distance</span><span class="chk">Head straight</span><span class="chk">Good light</span></div>
+    </div>
+  </div></div>
+</div>
+
+<!-- 3 PHOTO: ready, countdown -->
+<div class="cell">
+  <h3><span class="badge">3</span>Photo: in place, hold still</h3>
+  <p>When the face is found, centred, the right size, straight and well lit, the oval turns green and a 3-2-1 countdown takes the photo by itself. If the person moves, the countdown stops and starts again.</p>
+  <div class="screen"><div class="frame">
+    <div class="bar"><svg viewBox="0 0 30 30" fill="none"><polygon points="15,2 26,8.5 26,21.5 15,28 4,21.5 4,8.5" stroke="#8fc0e6" stroke-width="1.6"/></svg>Facets &middot; Self Registration</div>
+    <div class="stepper"><div class="st done"><i>&#10003;</i>Type</div><div class="st done"><i>&#10003;</i>Details</div><div class="st done"><i>&#10003;</i>Identity</div><div class="st cur"><i>4</i>Photo</div><div class="st"><i>5</i>Payment</div></div>
+    <div class="body" style="padding-top:20px">
+      <div class="title" style="font-size:68px">Take your photo</div>
+      <div class="sub" style="margin-bottom:22px">Look at the camera and stand where the oval is.</div>
+      <div class="stage">
+        <svg class="person" style="left:210px;top:210px;width:420px;height:860px" viewBox="0 0 200 330"><circle cx="100" cy="85" r="52" fill="#6f87a8"/><path d="M8 330c4-100 40-150 92-150s88 50 92 150z" fill="#6f87a8"/></svg>
+        <div class="oval ok"></div>
+        <div class="countdown">2</div>
+        <div class="rec"><b></b>Camera on</div>
+      </div>
+      <div class="feedback ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg>Perfect. Hold still&hellip;</div>
+      <div class="checks"><span class="chk ok">Face found</span><span class="chk ok">In the oval</span><span class="chk ok">Right distance</span><span class="chk ok">Head straight</span><span class="chk ok">Good light</span></div>
+    </div>
+  </div></div>
+</div>
+
+<!-- 4 PHOTO: preview -->
+<div class="cell">
+  <h3><span class="badge">4</span>Photo: check and confirm</h3>
+  <p>The photo is shown full size in the shape it will have on the pass (the same tall crop), so what they see is what is printed. Retake starts again; the flow carries on only when they accept it.</p>
+  <div class="screen"><div class="frame">
+    <div class="bar"><svg viewBox="0 0 30 30" fill="none"><polygon points="15,2 26,8.5 26,21.5 15,28 4,21.5 4,8.5" stroke="#8fc0e6" stroke-width="1.6"/></svg>Facets &middot; Self Registration</div>
+    <div class="stepper"><div class="st done"><i>&#10003;</i>Type</div><div class="st done"><i>&#10003;</i>Details</div><div class="st done"><i>&#10003;</i>Identity</div><div class="st cur"><i>4</i>Photo</div><div class="st"><i>5</i>Payment</div></div>
+    <div class="body" style="padding-top:20px">
+      <div class="title" style="font-size:68px">Is this photo OK?</div>
+      <div class="sub" style="margin-bottom:22px">This photo goes on your pass.</div>
+      <div class="stage" style="border-color:#fff">
+        <svg class="person" style="left:210px;top:210px;width:420px;height:860px" viewBox="0 0 200 330"><circle cx="100" cy="85" r="52" fill="#6f87a8"/><path d="M8 330c4-100 40-150 92-150s88 50 92 150z" fill="#6f87a8"/></svg>
+      </div>
+      <div class="actions" style="margin-top:38px"><div class="btn ghost">Retake</div><div class="btn primary">Use this photo &rarr;</div></div>
+    </div>
+  </div></div>
+</div>
+
+<!-- 5 PHOTO: fallback -->
+<div class="cell">
+  <h3><span class="badge">5</span>Photo: if the checks cannot run</h3>
+  <p>If the face check is too slow on the machine or cannot start, the guide stays on screen and the visitor taps one big button to take the photo themselves. If there is no camera at all, the screen says so and asks them to call staff.</p>
+  <div class="screen"><div class="frame">
+    <div class="bar"><svg viewBox="0 0 30 30" fill="none"><polygon points="15,2 26,8.5 26,21.5 15,28 4,21.5 4,8.5" stroke="#8fc0e6" stroke-width="1.6"/></svg>Facets &middot; Self Registration</div>
+    <div class="stepper"><div class="st done"><i>&#10003;</i>Type</div><div class="st done"><i>&#10003;</i>Details</div><div class="st done"><i>&#10003;</i>Identity</div><div class="st cur"><i>4</i>Photo</div><div class="st"><i>5</i>Payment</div></div>
+    <div class="body" style="padding-top:20px">
+      <div class="title" style="font-size:68px">Take your photo</div>
+      <div class="sub" style="margin-bottom:22px">Stand where the oval is, then tap the button.</div>
+      <div class="stage">
+        <svg class="person" style="left:210px;top:230px;width:420px;height:860px" viewBox="0 0 200 330"><circle cx="100" cy="85" r="52" fill="#6f87a8"/><path d="M8 330c4-100 40-150 92-150s88 50 92 150z" fill="#6f87a8"/></svg>
+        <div class="oval"></div>
+        <div class="rec"><b></b>Camera on</div>
+      </div>
+      <div class="actions" style="margin-top:36px"><div class="btn primary big">Take photo</div></div>
+      <div class="note" style="margin-top:26px">Need help? Please ask a member of staff.</div>
+    </div>
+  </div></div>
+</div>
+
+<!-- 6 STAFF SET-UP VIEW -->
+<div class="cell">
+  <h3><span class="badge">6</span>Staff camera set-up view (not seen by visitors)</h3>
+  <p>For fitting and tuning the real kiosk: shows what the camera sees and the measured numbers, so the camera height and the face-size limits can be set in minutes. Opened by staff only.</p>
+  <div class="screen"><div class="frame">
+    <div class="bar"><svg viewBox="0 0 30 30" fill="none"><polygon points="15,2 26,8.5 26,21.5 15,28 4,21.5 4,8.5" stroke="#8fc0e6" stroke-width="1.6"/></svg>Camera set-up &middot; staff only</div>
+    <div class="body" style="padding-top:40px">
+      <div class="stage" style="margin-top:0">
+        <svg class="person" style="left:210px;top:210px;width:420px;height:860px" viewBox="0 0 200 330"><circle cx="100" cy="85" r="52" fill="#6f87a8"/><path d="M8 330c4-100 40-150 92-150s88 50 92 150z" fill="#6f87a8"/></svg>
+        <div class="oval ok"></div>
+        <div class="guide-lines"></div>
+        <div class="setup">camera 1920&times;1080 &middot; 30 fps<br>face width 36% (want 30&ndash;48)<br>centre offset 3% (max 12)<br>tilt 2&deg; (max 10)<br>brightness 128 (want 70&ndash;200)</div>
+      </div>
+      <div class="actions" style="margin-top:36px"><div class="btn ghost" style="min-width:250px;font-size:36px">Rotate 90&deg;</div><div class="btn ghost" style="min-width:250px;font-size:36px">Mirror</div><div class="btn ghost" style="min-width:250px;font-size:36px">Camera: USB 2K</div></div>
+    </div>
+  </div></div>
+</div>
+
+</div>
+
+<div class="cols">
+<div class="panel">
+  <h2>What the kiosk checks before taking the photo</h2>
+  <table>
+    <tr><th>Check</th><th>Message if it fails</th></tr>
+    <tr><td>One face, and only one</td><td>"We can only see one person at a time" / "Please stand in front of the camera"</td></tr>
+    <tr><td>Face centred in the oval</td><td>"Move a little to the left / right", "Raise / lower your head a little"</td></tr>
+    <tr><td>Right distance (face width as a share of the picture)</td><td>"Step a little closer" / "Step back a little"</td></tr>
+    <tr><td>Head straight (not tilted or turned away)</td><td>"Keep your head straight and look at the camera"</td></tr>
+    <tr><td>Enough light, not backlit</td><td>"It is a little dark here" / "Please face the light"</td></tr>
+    <tr><td>Held steady for about 2 seconds</td><td>3-2-1 countdown, then the photo is taken</td></tr>
+  </table>
+</div>
+<div class="panel">
+  <h2>What changes, and what stays</h2>
+  <ul>
+    <li><b>Same flow:</b> still Type, Details, Identity, Photo, Payment, forward only, with the 90-second idle reset.</li>
+    <li><b>Identity:</b> no document upload; the ID number is still checked (NIC format).</li>
+    <li><b>Photo:</b> tall 3:4 frame (the pass photo shape) instead of a square, saved at a larger size so it prints sharp.</li>
+    <li><b>Face check runs on the kiosk itself:</b> no picture is sent anywhere until the visitor accepts it.</li>
+    <li><b>Limits are settings:</b> face size, centring and brightness can be tuned on the real kiosk without a new release.</li>
+    <li><b>Layout:</b> built for an upright screen; the same screens still work on a laptop for testing.</li>
+  </ul>
+</div>
+</div>
+</div>
+</body>
+</html>

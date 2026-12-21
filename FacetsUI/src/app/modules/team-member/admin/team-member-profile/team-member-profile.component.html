@@ -1,0 +1,43 @@
+<div class="admin-page">
+  <div>
+    <button type="button" class="admin-back" (click)="back()">
+      <mat-icon>arrow_back</mat-icon>
+      Back to team members
+    </button>
+    <app-page-header eyebrow="Team" [title]="fullName || 'Team member'">
+      <ng-container page-header-action>
+        <div class="tmp-actions">
+          <app-badge [variant]="statusVariant">{{ statusLabel }}</app-badge>
+          <button type="button" class="reg-btn reg-btn--primary" (click)="generatePass()">
+            <mat-icon>qr_code_2</mat-icon>
+            Generate Pass
+          </button>
+          <button *ngIf="status !== 'BlackListed'" type="button" class="reg-btn tmp-btn-danger" (click)="blacklist()">Blacklist</button>
+          <button *ngIf="status === 'BlackListed'" type="button" class="reg-btn reg-btn--ghost" (click)="removeFromBlacklist()">Remove from Blacklist</button>
+          <button type="button" class="reg-btn reg-btn--ghost" (click)="cancelFromEvent()">Cancel from event</button>
+        </div>
+      </ng-container>
+    </app-page-header>
+  </div>
+
+  <mat-tab-group class="facets-tabs" mat-stretch-tabs="false" animationDuration="0ms">
+    <mat-tab label="Profile">
+      <ng-template matTabContent>
+        <facets-admin-team-member-profile-tab
+          (fullNameChange)="fullName = $event"
+          (statusChange)="status = $event"
+        ></facets-admin-team-member-profile-tab>
+      </ng-template>
+    </mat-tab>
+    <mat-tab label="Attachments">
+      <ng-template matTabContent>
+        <facets-admin-team-member-attachment></facets-admin-team-member-attachment>
+      </ng-template>
+    </mat-tab>
+    <mat-tab label="Activities">
+      <ng-template matTabContent>
+        <facets-admin-team-member-activity></facets-admin-team-member-activity>
+      </ng-template>
+    </mat-tab>
+  </mat-tab-group>
+</div>

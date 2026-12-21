@@ -1,0 +1,42 @@
+.app-badge {
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.app-badge__dot {
+  width: 6px;
+  height: 6px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background-color: currentColor;
+}
+
+@mixin app-badge-variant($color, $bg, $border) {
+  color: $color;
+  background-color: $bg;
+  border-color: $border;
+}
+
+.app-badge--success {
+  @include app-badge-variant(var(--color-success), var(--color-success-bg), var(--color-success-border));
+}
+
+.app-badge--warning {
+  @include app-badge-variant(var(--color-warning), var(--color-warning-bg), var(--color-warning-border));
+}
+
+.app-badge--error {
+  @include app-badge-variant(var(--color-error), var(--color-error-bg), var(--color-error-border));
+}
+
+.app-badge--info {
+  @include app-badge-variant(var(--color-info), var(--color-info-bg), var(--color-info-border));
+}
+
+.app-badge--gold {
+  @include app-badge-variant(var(--color-gold), var(--color-gold-pale), var(--color-gold-border-mid));
+}
+
+.app-badge--muted {
+  @include app-badge-variant(var(--color-muted), var(--color-muted-bg), var(--color-muted-border));
+}

@@ -1,0 +1,70 @@
+:host {
+  display: block;
+}
+
+.kiosk-success {
+  min-height: 60vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 2rem;
+}
+
+.kiosk-success__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  max-width: 520px;
+}
+
+.kiosk-success__check {
+  width: 88px;
+  height: 88px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  color: var(--color-success);
+  background-color: var(--color-success-bg);
+  border: 0.5px solid var(--color-success-border);
+  margin-bottom: 0.5rem;
+}
+
+.kiosk-success__eyebrow {
+  font-size: 12px;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+  margin: 0;
+}
+
+.kiosk-success__title {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: clamp(32px, 5vw, 48px);
+  color: var(--color-text-primary);
+  margin: 0;
+}
+
+.kiosk-success__subtitle {
+  font-size: 15px;
+  color: var(--color-gold);
+  margin: 0;
+}
+
+.kiosk-success__msg {
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--color-text-secondary);
+  margin: 0.5rem 0 1rem;
+}
+
+.kiosk-success__reprint {
+  min-height: 48px;
+}
+
+.kiosk-success__done {
+  min-width: 200px;
+}

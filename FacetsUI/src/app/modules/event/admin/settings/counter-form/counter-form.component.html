@@ -1,0 +1,29 @@
+<div class="dlg">
+  <div class="dlg__head">
+    <span class="dlg__title">{{ title }}</span>
+    <button type="button" class="dlg__close" (click)="cancel()" aria-label="Close"><mat-icon>close</mat-icon></button>
+  </div>
+
+  <div class="dlg__body">
+    <app-field label="Counter Type">
+      <div class="radio-group">
+        <label class="radio-option"><input type="radio" name="ct" value="RegistrationAndPayment" [(ngModel)]="counterType" />Registration and Payment</label>
+        <label class="radio-option"><input type="radio" name="ct" value="RegistrationOnly" [(ngModel)]="counterType" />Registration Only</label>
+        <label class="radio-option"><input type="radio" name="ct" value="PaymentOnly" [(ngModel)]="counterType" />Payment Only</label>
+      </div>
+    </app-field>
+
+    <app-field label="Counter Name" [invalid]="nameInvalid" error="Counter name is required">
+      <input class="reg-input" type="text" name="name" [(ngModel)]="name" />
+    </app-field>
+
+    <app-field label="Description" hint="Optional">
+      <textarea class="reg-textarea" name="description" [(ngModel)]="description" rows="2"></textarea>
+    </app-field>
+  </div>
+
+  <div class="dlg__footer">
+    <button type="button" class="reg-btn reg-btn--ghost" (click)="cancel()">Cancel</button>
+    <button type="button" class="reg-btn reg-btn--primary" (click)="save()">Save</button>
+  </div>
+</div>

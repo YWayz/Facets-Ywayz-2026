@@ -1,0 +1,24 @@
+<facets-pass-template-shell
+  activeTab="member"
+  [size]="size"
+  [eventName]="eventName"
+  (tabChange)="onTab($event)"
+  (sizeChange)="onSize($event)"
+  (save)="onSave()"
+  (discard)="onDiscard()"
+  (back)="onBack()"
+>
+  <facets-pass-template-value-panel
+    memberType="teamMember"
+    [placedIds]="placedIds"
+    (fieldDragStart)="onFieldDrag($event)"
+  ></facets-pass-template-value-panel>
+
+  <facets-pass-template-canvas-area
+    editCanvasId="canvasMember"
+    previewCanvasId="canvasMemberPreview"
+    (canvasDrop)="onCanvasDrop($event)"
+    (canvasDragOver)="onCanvasDragOver($event)"
+    (removeSelected)="onRemove()"
+  ></facets-pass-template-canvas-area>
+</facets-pass-template-shell>

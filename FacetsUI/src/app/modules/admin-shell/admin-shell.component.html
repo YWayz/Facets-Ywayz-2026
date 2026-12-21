@@ -1,0 +1,36 @@
+<app-shell>
+  <app-topbar
+    [currentEvent]="currentEvent"
+    [userName]="userName"
+    [userRole]="userRole"
+    [notificationCount]="notificationCount"
+    (eventSwitchClick)="toggleSwitcher()"
+  ></app-topbar>
+
+  <app-sidebar [navItems]="navItems">
+    <div sidebar-footer class="admin-shell__footer">
+      <span class="admin-shell__footer-name">FACETS 2026</span>
+      <span class="admin-shell__footer-meta">25–26 Jul · Registration open</span>
+    </div>
+  </app-sidebar>
+
+  <router-outlet></router-outlet>
+</app-shell>
+
+<!-- Event switcher panel (shell-owned; opened by the topbar event pill) -->
+<div class="event-switcher" *ngIf="switcherOpen">
+  <div class="event-switcher__backdrop" (click)="switcherOpen = false"></div>
+  <div class="event-switcher__panel" role="menu">
+    <div class="event-switcher__title">Switch event</div>
+    <button
+      *ngFor="let e of events"
+      type="button"
+      class="event-switcher__item"
+      [class.event-switcher__item--active]="e.id === selectedEventId"
+      (click)="changeEvent(e)"
+    >
+      <span class="event-switcher__name">{{ e.name }}</span>
+      <mat-icon *ngIf="e.id === selectedEventId" class="event-switcher__check">check</mat-icon>
+    </button>
+  </div>
+</div>

@@ -1,0 +1,13 @@
+<div class="wallet-actions">
+  <button type="button" class="wallet-btn wallet-btn--apple" *ngIf="walletEnabled" (click)="onApple()">
+    <span class="wallet-btn__icon">&#127823;</span>
+    <span>Add to Apple Wallet</span>
+  </button>
+  <button type="button" class="wallet-btn wallet-btn--google" *ngIf="walletEnabled" (click)="onGoogle()">
+    <span class="wallet-btn__icon">&#128241;</span>
+    <span>Save to Google Wallet</span>
+  </button>
+  <button type="button" class="wallet-btn wallet-btn--pdf" (click)="onDownload()">
+    <span>&#8595; Download Pass PDF</span>
+  </button>
+</div>

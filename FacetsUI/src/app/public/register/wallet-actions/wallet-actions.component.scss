@@ -1,0 +1,63 @@
+:host {
+  display: block;
+}
+
+.wallet-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+}
+
+.wallet-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  width: 100%;
+  padding: 12px 20px;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-body);
+  font-size: 12px;
+  cursor: pointer;
+  transition: background-color var(--transition-base), border-color var(--transition-base), color var(--transition-base);
+}
+
+.wallet-btn__icon {
+  line-height: 1;
+}
+
+.wallet-btn--apple {
+  background: transparent;
+  border: 0.5px solid var(--color-border-mid);
+  color: var(--color-text-primary);
+
+  &:hover {
+    background-color: var(--color-hover-overlay);
+  }
+}
+
+.wallet-btn--google {
+  background: transparent;
+  border: 0.5px solid var(--color-border);
+  color: var(--color-text-secondary);
+
+  &:hover {
+    background-color: var(--color-hover-overlay);
+    color: var(--color-text-primary);
+  }
+}
+
+.wallet-btn--pdf {
+  background-color: var(--color-gold);
+  color: var(--color-bg-primary);
+  border: 0;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+
+  &:hover {
+    background-color: var(--color-gold-hover);
+  }
+}

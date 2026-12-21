@@ -1,0 +1,28 @@
+<div class="blacklist">
+  <h2 class="blacklist__title">Blacklist visitor</h2>
+  <p class="blacklist__message">
+    <span class="blacklist__name">{{ data.visitorName }}</span> will be prevented from registering for future events.
+  </p>
+
+  <div class="blacklist__options">
+    <label class="blacklist__opt">
+      <input type="radio" name="blOption" value="all" [(ngModel)]="option" class="blacklist__radio" />
+      <span class="blacklist__opt-text">All events</span>
+    </label>
+    <label class="blacklist__opt">
+      <input type="radio" name="blOption" value="until" [(ngModel)]="option" class="blacklist__radio" />
+      <span class="blacklist__opt-text">Until a specific date</span>
+    </label>
+  </div>
+
+  <div class="blacklist__until" *ngIf="option === 'until'">
+    <app-field label="Until date" [invalid]="untilInvalid" error="Choose a future date">
+      <input class="reg-input" type="date" [(ngModel)]="untilDate" [min]="minDate" />
+    </app-field>
+  </div>
+
+  <div class="blacklist__actions">
+    <button type="button" class="reg-btn reg-btn--ghost" (click)="cancel()">Cancel</button>
+    <button type="button" class="reg-btn blacklist__confirm" (click)="confirm()">Blacklist</button>
+  </div>
+</div>

@@ -1,0 +1,155 @@
+<div class="gate">
+  <app-page-header
+    eyebrow="Gate Control"
+    title="Entry / Exit Scan"
+    subtitle="Scan a visitor pass to log entry or exit at this gate"
+  ></app-page-header>
+
+  <!-- Visually-hidden keyboard-wedge capture. Stays focused for hands-free scanning. -->
+  <input
+    #scannerInput
+    class="gate__wedge"
+    type="text"
+    autocomplete="off"
+    autocorrect="off"
+    autocapitalize="off"
+    spellcheck="false"
+    aria-hidden="true"
+    tabindex="-1"
+    [(ngModel)]="scanBuffer"
+    (keyup.enter)="onScanSubmit()"
+  />
+
+  <div class="gate__grid">
+    <!-- Left column: controls + live result -->
+    <div class="gate__main">
+      <!-- Counts -->
+      <div class="gate__stats">
+        <app-stat-card color="green" label="In today" [value]="(counts?.inCount ?? 0) + ''"></app-stat-card>
+        <app-stat-card color="amber" label="Out today" [value]="(counts?.outCount ?? 0) + ''"></app-stat-card>
+        <app-stat-card
+          color="gold"
+          label="Currently inside"
+          [value]="(counts?.currentlyInside ?? 0) + ''"
+        ></app-stat-card>
+      </div>
+
+      <!-- Direction + gate name -->
+      <app-panel title="This gate">
+        <div class="gate__controls">
+          <div class="gate__control" data-keep-focus>
+            <span class="gate__control-label">Direction</span>
+            <app-tab-bar
+              [tabs]="directions"
+              [activeTab]="direction"
+              (tabChange)="onDirection($event)"
+            ></app-tab-bar>
+          </div>
+          <div class="gate__control gate__control--gate" data-keep-focus>
+            <app-field label="Gate name">
+              <input
+                class="reg-input"
+                type="text"
+                [(ngModel)]="gateName"
+                (change)="onGateChange()"
+                placeholder="Main Gate"
+              />
+            </app-field>
+          </div>
+        </div>
+
+        <div class="gate__scan-row">
+          <p class="gate__hint">
+            <ng-container *ngIf="!cameraMode">
+              Ready — scan a pass with the handheld reader. Logging
+              <strong>{{ direction === 'Out' ? 'exits' : 'entries' }}</strong>
+              at <strong>{{ gateName || 'Main Gate' }}</strong>.
+            </ng-container>
+            <ng-container *ngIf="cameraMode">
+              Camera fallback active — hold the pass QR in view.
+            </ng-container>
+          </p>
+          <button
+            type="button"
+            class="reg-btn reg-btn--ghost gate__camera-toggle"
+            data-keep-focus
+            (click)="toggleCamera()"
+          >
+            {{ cameraMode ? 'Use handheld scanner' : 'Use camera instead' }}
+          </button>
+        </div>
+
+        <!-- Camera fallback -->
+        <div class="gate__camera" *ngIf="cameraMode" data-keep-focus>
+          <facets-qr-scanner (qrCodeResult)="onCameraResult($event)"></facets-qr-scanner>
+        </div>
+      </app-panel>
+
+      <!-- Error (non-blocking) -->
+      <app-alert-banner *ngIf="errorMessage" variant="error" class="gate__error">
+        {{ errorMessage }}
+      </app-alert-banner>
+
+      <!-- Big result card -->
+      <div
+        class="gate__result"
+        *ngIf="result"
+        [class.gate__result--valid]="resultKind === 'valid'"
+        [class.gate__result--warning]="resultKind === 'warning'"
+        [class.gate__result--invalid]="resultKind === 'invalid'"
+      >
+        <div class="gate__result-photo">
+          <img
+            *ngIf="result.profileImageURL"
+            [src]="result.profileImageURL"
+            [alt]="result.visitorName || 'Visitor'"
+          />
+          <div class="gate__result-photo-placeholder" *ngIf="!result.profileImageURL">
+            <mat-icon>person</mat-icon>
+          </div>
+        </div>
+
+        <div class="gate__result-body">
+          <div class="gate__result-head">
+            <app-badge [variant]="resultBadgeVariant" [dot]="false">{{ resultLabel }}</app-badge>
+            <span class="gate__result-direction">{{ result.direction === 'Out' ? 'Exit' : 'Entry' }}</span>
+            <button type="button" class="gate__next" (click)="clearResult()">Next scan &#8594;</button>
+          </div>
+
+          <h2 class="gate__result-name">{{ result.visitorName || 'Unknown visitor' }}</h2>
+          <p class="gate__result-category" *ngIf="result.passCategory">{{ result.passCategory }}</p>
+
+          <p class="gate__result-status">{{ result.status || resultLabel }}</p>
+
+          <!-- Amber warning text (duplicate entry / exit-without-entry) -->
+          <div class="gate__result-warning" *ngIf="resultKind === 'warning' && result.warning">
+            <mat-icon>warning</mat-icon>
+            <span>{{ result.warning }}</span>
+          </div>
+
+          <p class="gate__autoreset">Clears automatically for the next scan</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right column: recent scans -->
+    <div class="gate__side">
+      <app-panel title="Entry / exit log">
+        <p class="gate__log-note" *ngIf="recentRows.length">
+          The latest {{ recentRows.length }} scans at {{ gateName || 'Main Gate' }}, newest first.
+        </p>
+        <app-data-table
+          *ngIf="recentRows.length"
+          [columns]="recentColumns"
+          [rows]="recentRows"
+          [clickableRows]="false"
+        ></app-data-table>
+        <app-empty-state
+          *ngIf="!recentRows.length"
+          message="No scans yet"
+          subMessage="Scanned passes will appear in the entry / exit log."
+        ></app-empty-state>
+      </app-panel>
+    </div>
+  </div>
+</div>

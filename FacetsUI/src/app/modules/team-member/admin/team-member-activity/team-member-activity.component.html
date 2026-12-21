@@ -1,0 +1,11 @@
+<div class="timeline" *ngIf="activities.length; else empty">
+  <div class="timeline__row" *ngFor="let a of activities">
+    <span class="timeline__dot" [ngClass]="dotClass(a.type)"></span>
+    <div class="timeline__body">
+      <span class="timeline__label">{{ a.label }}</span>
+      <span class="timeline__time">{{ a.timestamp | date: 'dd MMM yyyy · HH:mm' }}</span>
+    </div>
+  </div>
+</div>
+
+<ng-template #empty><app-empty-state message="No activity recorded"></app-empty-state></ng-template>

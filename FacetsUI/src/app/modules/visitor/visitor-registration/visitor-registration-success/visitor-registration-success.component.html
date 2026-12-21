@@ -1,0 +1,23 @@
+<div class="sw__done">
+    <div class="sw__card">
+        <div class="sw__okhex" aria-hidden="true">&#10003;</div>
+        <p class="sw__kicker">Registered</p>
+        <h2 class="sw__heading">Registration complete</h2>
+        <p class="sw__sub">Your registration has been successful.</p>
+        <table class="sw__lines" *ngIf="summary.visitor">
+            <tr><td>Visitor</td><td>{{ summary.visitor }}</td></tr>
+            <tr *ngIf="summary.identity"><td>ID</td><td>{{ summary.identity }}</td></tr>
+            <tr *ngIf="summary.pass"><td>Pass</td><td>{{ summary.pass }}</td></tr>
+            <tr *ngIf="summary.days"><td>Days</td><td>{{ summary.days }}</td></tr>
+            <tr *ngIf="summary.method"><td>Payment</td><td>{{ summary.method }}</td></tr>
+            <tr class="sw__lines-total" *ngIf="summary.total !== null"><td>Total</td><td>LKR {{ summary.total | number:'1.2' }}</td></tr>
+        </table>
+        <div class="sw__foot" style="margin-top:18px">
+            <button class="sw__btn sw__btn--ghost" (click)="navigateToVisitorRegistration()">Back to visitor registration</button>
+            <div class="sw__foot-r">
+                <button class="sw__btn" (click)="navigateToPassGeneration()"
+                    *ngIf="sharedService.onSitePayingMode == onSitePayingModel.payAtRegistration">Generate pass</button>
+            </div>
+        </div>
+    </div>
+</div>

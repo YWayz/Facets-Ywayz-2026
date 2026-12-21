@@ -1,0 +1,17 @@
+:host {
+  display: block;
+}
+
+.report {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.muted-dash {
+  color: var(--color-text-disabled);
+}
+
+.gen-toggle {
+  display: inline-flex;
+}

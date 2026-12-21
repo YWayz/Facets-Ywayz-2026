@@ -1,0 +1,24 @@
+<header class="no-printme">
+    <h1 class="page-title">Pass Generation</h1>
+</header>
+
+<facets-block-ui [isBlocked]="isBlocked"></facets-block-ui>
+
+<div class="alert alert-danger no-printme" role="alert" *ngIf="errorMessage">{{ errorMessage }}</div>
+
+<section class="container printme">
+    <div class='canvas-wrapper'>
+        <canvas id="canvasFront"
+            [ngStyle]="{'border': (teamMemberPassTemplateModel.width != 0 && teamMemberPassTemplateModel.width != 0) ? '1px solid #000000' : ''}">
+        </canvas>
+    </div>
+    <div class="qrcodeImage" hidden>
+        <qrcode [qrdata]="passVerificationJson" [allowEmptyString]="true" [alt]="'A custom alt attribute'"
+            [ariaLabel]="'QR Code image with the following content...'" [cssClass]="'center'" [colorDark]="'#000000ff'"
+            [colorLight]="'#ffffffff'" [elementType]="'canvas'" [errorCorrectionLevel]="'M'" [imageHeight]="100"
+            [imageWidth]="100" [margin]="2" [scale]="1" [title]="'A custom title attribute'" [width]="600"
+            (qrCodeURL)="onChangeURL($event)"></qrcode>
+    </div>
+</section>
+
+<button type="button" class="btn btn-primary ml-1 no-printme" [disabled]="!isPassReady" (click)="print()">Print</button>

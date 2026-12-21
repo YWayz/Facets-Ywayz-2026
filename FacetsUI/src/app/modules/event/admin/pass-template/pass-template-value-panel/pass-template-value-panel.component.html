@@ -1,0 +1,18 @@
+<app-panel title="Fields">
+  <p class="ptv-hint">Drag a field onto the canvas to place it.</p>
+  <div class="ptv-list">
+    <div
+      *ngFor="let field of fields"
+      class="ptv-pill"
+      [class.ptv-pill--placed]="isPlaced(field)"
+      [class.ptv-pill--image]="field.kind === 'image'"
+      [attr.draggable]="!isPlaced(field)"
+      (dragstart)="onDragStart(field, $event)"
+    >
+      <span class="ptv-pill__grip" aria-hidden="true">⠿</span>
+      <mat-icon *ngIf="field.kind === 'image'" class="ptv-pill__icon">image</mat-icon>
+      <span class="ptv-pill__label">{{ field.label }}</span>
+      <app-badge *ngIf="isPlaced(field)" variant="muted" class="ptv-pill__badge">Placed</app-badge>
+    </div>
+  </div>
+</app-panel>

@@ -1,0 +1,59 @@
+<div class="dash">
+    <div class="dash__welcome">
+        <div class="dash__avatar">
+            <img *ngIf="user.imageURL != null || user.imageURL != undefined" [src]="user.imageURL" alt="">
+            <span class="material-icons-outlined dash__avatar-icon"
+                *ngIf="user.imageURL == null || user.imageURL == undefined">account_circle</span>
+        </div>
+        <div>
+            <h3 class="dash__eyebrow">Welcome to</h3>
+            <h1 class="dash__title">Event Management System</h1>
+            <p class="dash__user">{{ user.firstName }} {{ user.lastName }}</p>
+        </div>
+    </div>
+
+    <div class="dash__stats" *ngIf="event || registeredVisitors !== null">
+        <div class="dash__stat" *ngIf="registeredVisitors !== null">
+            <span class="dash__stat-label">Registered visitors</span>
+            <span class="dash__stat-value">{{ registeredVisitors | number }}</span>
+        </div>
+        <div class="dash__stat" *ngIf="daysUntilEvent !== null">
+            <span class="dash__stat-label">Days until event</span>
+            <span class="dash__stat-value">{{ daysUntilEvent }}</span>
+            <span class="dash__stat-note" *ngIf="firstEventDate">{{ firstEventDate | date: 'd MMM' }}<ng-container
+                    *ngIf="lastEventDate && lastEventDate !== firstEventDate"> – {{ lastEventDate | date: 'd MMM y' }}</ng-container></span>
+        </div>
+        <div class="dash__stat" *ngIf="event">
+            <span class="dash__stat-label">Visitor registration</span>
+            <span class="dash__stat-value dash__stat-value--status" [class.dash__stat-value--open]="registrationOpen">{{
+                registrationOpen ? 'Open' : 'Closed' }}</span>
+        </div>
+    </div>
+
+    <div class="dash__lower">
+        <section class="dash__panel" *ngIf="quickLinks.length > 0">
+            <h2 class="dash__panel-title">Quick access</h2>
+            <div class="dash__links">
+                <a class="dash__link" *ngFor="let link of quickLinks" [routerLink]="[link.route]">
+                    <span class="material-icons-outlined dash__link-icon">{{ link.icon }}</span>
+                    <span class="dash__link-text">
+                        <span class="dash__link-name">{{ link.name }}</span>
+                        <span class="dash__link-group" *ngIf="link.group !== link.name">{{ link.group }}</span>
+                    </span>
+                    <span class="material-icons-outlined dash__link-arrow">arrow_forward</span>
+                </a>
+            </div>
+        </section>
+
+        <section class="dash__panel dash__panel--accent" *ngIf="event">
+            <h2 class="dash__panel-title">Current event</h2>
+            <div class="dash__event-name">{{ event.name }}</div>
+            <div class="dash__event-dates" *ngIf="firstEventDate">
+                <span class="material-icons-outlined">event</span>
+                {{ firstEventDate | date: 'd MMM' }}<ng-container
+                    *ngIf="lastEventDate && lastEventDate !== firstEventDate"> – {{ lastEventDate | date: 'd MMM y' }}</ng-container>
+            </div>
+            <p class="dash__event-desc" *ngIf="event.description">{{ event.description }}</p>
+        </section>
+    </div>
+</div>

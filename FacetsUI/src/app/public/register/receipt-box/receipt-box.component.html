@@ -1,0 +1,23 @@
+<div class="receipt" [class.receipt--comp]="isComplimentary">
+  <div class="receipt__title">
+    <ng-container *ngIf="!isComplimentary">
+      <span class="receipt__title-icon">&#10003;</span>
+      <span>Payment receipt<ng-container *ngIf="email"> — sent to {{ email }}</ng-container></span>
+    </ng-container>
+    <ng-container *ngIf="isComplimentary">
+      <span class="receipt__title-icon">&#9670;</span>
+      <span>Complimentary Admission Confirmed</span>
+    </ng-container>
+  </div>
+
+  <div class="receipt__rows">
+    <ng-container *ngIf="!isComplimentary">
+      <div class="receipt__row"><span class="receipt__label">Visitor type</span><span class="receipt__value">{{ visitorType }}</span></div>
+      <div class="receipt__row"><span class="receipt__label">Amount paid</span><span class="receipt__value">{{ amount }}</span></div>
+      <div class="receipt__row"><span class="receipt__label">Payment method</span><span class="receipt__value">{{ methodLabel }}</span></div>
+      <div class="receipt__row"><span class="receipt__label">Transaction ref</span><span class="receipt__value receipt__value--mono">{{ transactionRef }}</span></div>
+    </ng-container>
+    <div class="receipt__row"><span class="receipt__label">Registration ref</span><span class="receipt__value receipt__value--mono">{{ registrationRef }}</span></div>
+    <div class="receipt__row"><span class="receipt__label">Date &amp; time</span><span class="receipt__value">{{ timestamp }}</span></div>
+  </div>
+</div>

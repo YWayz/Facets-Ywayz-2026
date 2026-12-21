@@ -1,0 +1,113 @@
+:host {
+  display: block;
+}
+
+.kiosk-pay {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.kiosk-pay__summary {
+  padding: 1.25rem 1.5rem;
+  background-color: var(--color-bg-card);
+  border: 0.5px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.kiosk-pay__summary-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.kiosk-pay__summary-label {
+  font-size: 15px;
+  color: var(--color-text-primary);
+}
+
+.kiosk-pay__summary-amount {
+  font-family: var(--font-mono);
+  font-size: 22px;
+  color: var(--color-gold);
+}
+
+.kiosk-pay__panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  padding: 2.5rem 1.5rem;
+  text-align: center;
+  background-color: var(--color-bg-card);
+  border: 0.5px solid var(--color-border-mid);
+  border-radius: var(--radius-lg);
+}
+
+.kiosk-pay__icon {
+  font-size: 56px;
+  color: var(--color-gold);
+}
+
+.kiosk-pay__lead {
+  font-size: 18px;
+  color: var(--color-text-primary);
+  margin: 0;
+}
+
+.kiosk-pay__hint {
+  font-size: 13px;
+  color: var(--color-text-secondary);
+  margin: 0;
+}
+
+.kiosk-pay__spinner {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 3px solid var(--color-gold-border);
+  border-top-color: var(--color-gold);
+  animation: kiosk-pay-spin 900ms linear infinite;
+}
+
+.kiosk-pay__staff {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  padding: 1.5rem;
+  background-color: var(--color-bg-card);
+  border: 0.5px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.kiosk-pay__staff-note {
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--color-text-secondary);
+  margin: 0;
+}
+
+.kiosk-pay__staff app-field {
+  display: block;
+}
+
+.kiosk-pay__actions {
+  justify-content: space-between;
+  margin-top: 0;
+}
+
+@keyframes kiosk-pay-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.kiosk-pay__summary-row--days {
+  margin-top: 6px;
+  font-size: 15px;
+  color: var(--color-text-secondary);
+}
+
+.kiosk-pay__summary-days {
+  text-align: right;
+}

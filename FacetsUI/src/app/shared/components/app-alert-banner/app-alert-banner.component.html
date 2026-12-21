@@ -1,0 +1,24 @@
+<div
+  class="app-alert-banner relative flex items-start gap-3 p-4 font-body"
+  [ngClass]="'app-alert-banner--' + variant"
+  role="alert"
+>
+  <div class="app-alert-banner__icon flex-shrink-0">
+    <ng-content select="[icon]" *ngIf="customIcon"></ng-content>
+    <mat-icon *ngIf="!customIcon">{{ resolvedIcon }}</mat-icon>
+  </div>
+
+  <div class="app-alert-banner__message flex-1 text-sm">
+    <ng-content></ng-content>
+  </div>
+
+  <button
+    *ngIf="dismissible"
+    type="button"
+    class="app-alert-banner__dismiss flex-shrink-0"
+    (click)="dismiss.emit()"
+    aria-label="Dismiss"
+  >
+    <mat-icon>close</mat-icon>
+  </button>
+</div>

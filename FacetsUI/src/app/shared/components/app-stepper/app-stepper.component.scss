@@ -1,0 +1,106 @@
+.app-stepper {
+  display: flex;
+  align-items: flex-start;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.app-stepper__step {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+}
+
+.app-stepper__marker-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 34px;
+  z-index: 1;
+}
+
+.app-stepper__hex {
+  position: absolute;
+  inset: 0;
+
+  polygon {
+    fill: transparent;
+    stroke: var(--color-border-mid);
+    stroke-width: 1.4;
+    transition: fill var(--transition-base), stroke var(--transition-base);
+  }
+}
+
+.app-stepper__num {
+  position: relative;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+}
+
+.app-stepper__check {
+  position: relative;
+  color: var(--color-bg-primary);
+}
+
+.app-stepper__label {
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+  max-width: 84px;
+  line-height: 1.3;
+}
+
+// Connector line to the next step — sits behind the markers, aligned to the
+// hexagon's vertical centre (17px down within the 34px-tall marker).
+.app-stepper__connector {
+  position: absolute;
+  top: 17px;
+  left: calc(50% + 20px);
+  right: calc(-50% + 20px);
+  height: 1px;
+  background: var(--color-border);
+  z-index: 0;
+}
+
+// ---- States ----
+.app-stepper__step--done {
+  .app-stepper__hex polygon {
+    fill: var(--color-gold);
+    stroke: var(--color-gold);
+  }
+  .app-stepper__connector {
+    background: var(--color-gold);
+  }
+  .app-stepper__label {
+    color: var(--color-text-secondary);
+  }
+}
+
+.app-stepper__step--active {
+  .app-stepper__hex polygon {
+    fill: var(--color-gold-pale);
+    stroke: var(--color-gold);
+  }
+  .app-stepper__num {
+    color: var(--color-gold);
+  }
+  .app-stepper__label {
+    color: var(--color-gold);
+  }
+}
+
+.app-stepper__step--upcoming {
+  .app-stepper__hex polygon {
+    fill: transparent;
+    stroke: var(--color-border-mid);
+  }
+}

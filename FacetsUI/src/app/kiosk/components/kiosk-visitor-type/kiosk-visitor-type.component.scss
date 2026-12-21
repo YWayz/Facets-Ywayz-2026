@@ -1,0 +1,87 @@
+:host {
+  display: block;
+}
+
+.kiosk-step-head {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.kiosk-step-head__title {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: 34px;
+  color: var(--color-text-primary);
+  margin: 0 0 0.5rem;
+}
+
+.kiosk-step-head__subtitle {
+  font-size: 15px;
+  color: var(--color-text-secondary);
+  margin: 0;
+}
+
+.kiosk-type__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.25rem;
+}
+
+.kiosk-type__card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  min-height: 180px;
+  padding: 1.5rem;
+  text-align: left;
+  background-color: var(--color-bg-card);
+  border: 0.5px solid var(--color-border-mid);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: border-color var(--transition-base), background-color var(--transition-base);
+
+  &:hover {
+    border-color: var(--color-gold-border-mid);
+    background-color: var(--color-bg-surface);
+  }
+}
+
+.kiosk-type__card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.kiosk-type__fee {
+  font-family: var(--font-mono);
+  font-size: 15px;
+  color: var(--color-gold);
+}
+
+.kiosk-type__fee--free {
+  color: var(--color-success);
+}
+
+.kiosk-type__name {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 24px;
+  color: var(--color-text-primary);
+  margin: 0;
+}
+
+.kiosk-type__desc {
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--color-text-secondary);
+  margin: 0;
+}
+
+.kiosk-type__go {
+  margin-top: auto;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+}

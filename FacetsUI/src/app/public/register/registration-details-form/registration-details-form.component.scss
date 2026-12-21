@@ -1,0 +1,220 @@
+:host {
+  display: block;
+}
+
+.details-form__heading {
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 400;
+  color: var(--color-text-primary);
+  margin: 0 0 0.3rem;
+}
+
+.details-form__sub {
+  font-size: 12px;
+  color: var(--color-text-secondary);
+  line-height: 1.6;
+  margin: 0 0 1.75rem;
+}
+
+// Layout sibling fields with gap; app-field instances stack with their own
+// margin below via this flow container.
+.details-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.details-form__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+@media (max-width: 560px) {
+  .details-form__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.details-form__otp {
+  margin-top: 0.5rem;
+  padding: 1.1rem;
+  background-color: var(--color-bg-card);
+  border: 0.5px solid var(--color-border);
+  border-radius: var(--radius-md);
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.details-form__otp-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.details-form__otp-title {
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+}
+
+.details-form__send {
+  min-height: 44px;
+  padding: 0 18px;
+}
+
+.details-form__resend {
+  font-size: 12px;
+  min-height: 44px;
+  color: var(--color-text-secondary);
+}
+
+.details-form__resend-timer {
+  font-variant-numeric: tabular-nums;
+}
+
+.details-form__actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 1rem;
+}
+
+.details-form {
+  min-width: 0;
+}
+
+// Mobile number: the dial code sits in front of the box so only the national number is typed.
+.details-form__phone {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+
+  .reg-input {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  // On a phone the country-code list and the number each get a full row.
+  @media (max-width: 560px) {
+    flex-direction: column;
+  }
+}
+
+// "Country (+code)" list: wide enough for names such as "United States of America (+1)".
+.details-form__dial-select {
+  flex: 0 0 250px;
+  min-width: 0;
+
+  @media (max-width: 560px) {
+    flex: 1 1 auto;
+  }
+}
+
+.details-form__dial {
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 auto;
+  padding: 0 12px;
+  background-color: var(--color-bg-card);
+  border: 0.5px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  color: var(--color-text-secondary);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+// Days attending
+.details-form__days {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.details-form__days-title {
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+}
+
+.details-form__day-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.details-form__day {
+  min-height: 40px;
+  padding: 0 16px;
+  background-color: var(--color-bg-surface);
+  border: 0.5px solid var(--color-border-mid);
+  border-radius: var(--radius-sm);
+  color: var(--color-text-secondary);
+  font-family: var(--font-body);
+  font-size: 12px;
+  cursor: pointer;
+  transition: border-color var(--transition-base), color var(--transition-base), background-color var(--transition-base);
+
+  &:hover {
+    color: var(--color-text-primary);
+  }
+
+  // Selected days are solid with a tick; days that are not chosen stay plain outlines, so the two are easy to tell apart.
+  &--on {
+    background-color: var(--color-gold);
+    border-color: var(--color-gold);
+    color: var(--color-bg-primary);
+    font-weight: 600;
+
+    &:hover {
+      color: var(--color-bg-primary);
+    }
+  }
+}
+
+.details-form__day-tick {
+  margin-right: 6px;
+}
+
+.details-form__quote {
+  margin: 0;
+  min-height: 1.4em;
+  font-size: 12px;
+  color: var(--color-text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.details-form__otp-hint {
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.6;
+  color: var(--color-text-secondary);
+}
+
+.details-form__otp-error {
+  margin: 0;
+  font-size: 11px;
+  color: var(--color-error);
+}
+
+@media (max-width: 560px) {
+  .details-form__actions {
+    flex-direction: column-reverse;
+
+    .reg-btn {
+      width: 100%;
+    }
+  }
+}
+
+.details-form__hint {
+  margin: 1rem 0 0;
+  font-size: 12px;
+  color: var(--color-text-secondary);
+  text-align: right;
+}

@@ -1,0 +1,27 @@
+<ol class="app-stepper">
+  <li
+    class="app-stepper__step"
+    *ngFor="let step of steps; let i = index; let last = last"
+    [ngClass]="'app-stepper__step--' + stepState(i)"
+  >
+    <div class="app-stepper__marker-wrap">
+      <svg class="app-stepper__hex" width="30" height="34" viewBox="0 0 30 34" fill="none" aria-hidden="true">
+        <polygon points="15,1.5 28,9 28,25 15,32.5 2,25 2,9" />
+      </svg>
+      <svg
+        class="app-stepper__check"
+        *ngIf="stepState(i) === 'done'"
+        width="12"
+        height="12"
+        viewBox="0 0 12 12"
+        fill="none"
+        aria-hidden="true"
+      >
+        <path d="M2.5 6.5 L5 9 L9.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+      <span class="app-stepper__num" *ngIf="stepState(i) !== 'done'">{{ i + 1 }}</span>
+    </div>
+    <span class="app-stepper__label">{{ step }}</span>
+    <span class="app-stepper__connector" *ngIf="!last"></span>
+  </li>
+</ol>

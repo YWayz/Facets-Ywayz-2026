@@ -1,0 +1,50 @@
+h1,
+h5,
+p {
+  font-weight: 600;
+  word-break: break-all;
+  font-family: 'Courier New', Courier, monospace;
+}
+div {
+  text-align: center;
+  background: #fdfdfd;
+  
+  button {
+    border-radius: 50%;
+    height: 60px;
+    width: 60px;
+    margin: 4px;
+    &disabled {
+      cursor: no-drop;
+    }
+  }
+
+  .data {
+    background: antiquewhite;
+    border-radius: 5px;
+  }
+}
+
+.origin-overlay {
+  .qrcode-tooltip {
+    .qrcode-tooltip-temp{
+      padding: min(5px) !important;
+    }
+  }
+}
+// The library's transparent drawing canvas is taller than the box it sits in before the camera starts, so it used to cover
+// the Start camera button and swallow the click. Keep the canvas out of the way of the pointer and the button above it.
+ngx-scanner-qrcode {
+  display: block;
+  width: 100%;
+}
+
+:host ::ng-deep ngx-scanner-qrcode canvas,
+:host ::ng-deep ngx-scanner-qrcode .origin-overlay {
+  pointer-events: none;
+}
+
+.scan-camera-btn {
+  position: relative;
+  z-index: 2;
+}

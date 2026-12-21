@@ -1,0 +1,63 @@
+<div class="admin-page">
+  <div>
+    <button type="button" class="admin-back" (click)="discard()">
+      <mat-icon>arrow_back</mat-icon>
+      Back to users
+    </button>
+    <app-page-header eyebrow="User Management" title="New User"></app-page-header>
+  </div>
+
+  <app-panel title="User details">
+    <form class="admin-form" (ngSubmit)="save()" #f="ngForm">
+      <div class="form-grid-2">
+        <app-field label="First Name">
+          <input class="reg-input" type="text" name="firstName" [(ngModel)]="model.firstName" required />
+        </app-field>
+        <app-field label="Last Name">
+          <input class="reg-input" type="text" name="lastName" [(ngModel)]="model.lastName" required />
+        </app-field>
+      </div>
+
+      <app-field label="Email Address">
+        <input class="reg-input" type="email" name="email" [(ngModel)]="model.email" required />
+      </app-field>
+
+      <app-field label="Username">
+        <input class="reg-input" type="text" name="username" [(ngModel)]="model.username" required />
+      </app-field>
+
+      <app-field label="User Role">
+        <app-select
+          name="roleId"
+          [options]="roleOptions"
+          placeholder="Select a role"
+          [(ngModel)]="model.roleId"
+        ></app-select>
+      </app-field>
+
+      <div class="form-grid-2">
+        <app-field label="New Password" [hint]="passwordHint">
+          <input class="reg-input" type="password" name="password" [(ngModel)]="model.password" required />
+        </app-field>
+        <app-field
+          label="Confirm Password"
+          [invalid]="passwordMismatch"
+          error="Passwords do not match"
+        >
+          <input
+            class="reg-input"
+            type="password"
+            name="confirmPassword"
+            [(ngModel)]="model.confirmPassword"
+            required
+          />
+        </app-field>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="reg-btn reg-btn--primary">Save</button>
+        <button type="button" class="reg-btn reg-btn--ghost" (click)="discard()">Discard</button>
+      </div>
+    </form>
+  </app-panel>
+</div>

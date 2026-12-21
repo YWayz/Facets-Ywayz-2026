@@ -1,0 +1,60 @@
+:host {
+  display: block;
+}
+
+.kiosk-id {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.kiosk-id__toggle {
+  display: flex;
+  gap: 0;
+  border: 0.5px solid var(--color-border-mid);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.kiosk-id__toggle-btn {
+  flex: 1;
+  min-height: 56px;
+  padding: 0 1rem;
+  background-color: transparent;
+  border: 0;
+  color: var(--color-text-secondary);
+  font-family: var(--font-body);
+  font-size: 14px;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition: background-color var(--transition-base), color var(--transition-base);
+
+  &:first-child {
+    border-right: 0.5px solid var(--color-border);
+  }
+
+  &--active {
+    background-color: var(--color-gold-pale);
+    color: var(--color-gold);
+  }
+}
+
+.kiosk-id__doc {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.kiosk-id__doc-label {
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+}
+
+.kiosk-id__note {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--color-text-secondary);
+}

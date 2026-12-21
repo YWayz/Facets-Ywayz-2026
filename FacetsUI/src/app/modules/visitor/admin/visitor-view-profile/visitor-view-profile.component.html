@@ -1,0 +1,62 @@
+<div class="vp">
+  <app-panel>
+    <div class="vp__head">
+      <div class="vp__avatar">
+        <img
+          *ngIf="profile.profileImageUrl; else initials"
+          [appLightbox]
+          [lightboxCaption]="fullName + ' — profile photo'"
+          [src]="profile.profileImageUrl"
+          alt="Profile photo"
+        />
+        <ng-template #initials><span class="vp__initials">{{ profile.firstName.charAt(0) }}{{ profile.lastName.charAt(0) }}</span></ng-template>
+      </div>
+      <div class="vp__id">
+        <h2 class="vp__name">{{ fullName }}</h2>
+        <app-badge [variant]="profile.status === 'Active' ? 'success' : profile.status === 'BlackListed' ? 'error' : 'muted'">
+          {{ profile.status === 'BlackListed' ? 'Blacklisted' : profile.status }}
+        </app-badge>
+      </div>
+      <button type="button" class="reg-btn reg-btn--ghost vp__edit" (click)="editing ? save() : toggleEdit()">
+        <mat-icon>{{ editing ? 'check' : 'edit' }}</mat-icon>
+        {{ editing ? 'Save' : 'Edit' }}
+      </button>
+    </div>
+
+    <!-- View mode -->
+    <div class="vp__grid" *ngIf="!editing">
+      <div class="vp__row"><span class="vp__label">First Name</span><span class="vp__value">{{ profile.firstName }}</span></div>
+      <div class="vp__row"><span class="vp__label">Last Name</span><span class="vp__value">{{ profile.lastName }}</span></div>
+      <div class="vp__row"><span class="vp__label">ID Number</span><span class="vp__value vp__value--mono">{{ profile.idNumber }}</span></div>
+      <div class="vp__row"><span class="vp__label">Mobile</span><span class="vp__value">{{ profile.mobile }}</span></div>
+      <div class="vp__row"><span class="vp__label">Country</span><span class="vp__value">{{ profile.country }}</span></div>
+      <div class="vp__row"><span class="vp__label">Company</span><span class="vp__value">{{ profile.company || '—' }}</span></div>
+      <div class="vp__row"><span class="vp__label">Email</span><span class="vp__value">{{ profile.email || '—' }}</span></div>
+      <div class="vp__row vp__row--wide"><span class="vp__label">Address</span><span class="vp__value">{{ profile.address || '—' }}</span></div>
+    </div>
+
+    <!-- Edit mode -->
+    <div class="vp__form" *ngIf="editing">
+      <div class="form-grid-2">
+        <app-field label="First Name"><input class="reg-input" [(ngModel)]="profile.firstName" name="fn" /></app-field>
+        <app-field label="Last Name"><input class="reg-input" [(ngModel)]="profile.lastName" name="ln" /></app-field>
+      </div>
+      <div class="form-grid-2">
+        <app-field label="ID Number"><input class="reg-input" [(ngModel)]="profile.idNumber" name="id" /></app-field>
+        <app-field label="Mobile"><input class="reg-input" [(ngModel)]="profile.mobile" name="mob" /></app-field>
+      </div>
+      <div class="form-grid-2">
+        <app-field label="Country"><app-select [options]="countryOptions" [(ngModel)]="profile.country" name="country"></app-select></app-field>
+        <app-field label="Company"><input class="reg-input" [(ngModel)]="profile.company" name="co" /></app-field>
+      </div>
+      <app-field label="Email"><input class="reg-input" type="email" [(ngModel)]="profile.email" name="em" /></app-field>
+      <app-field label="Address"><textarea class="reg-textarea" [(ngModel)]="profile.address" name="addr" rows="2"></textarea></app-field>
+    </div>
+  </app-panel>
+
+  <div class="vp__actions" *ngIf="!editing">
+    <button *ngIf="profile.status === 'Active'" type="button" class="reg-btn vp__btn-danger" (click)="blacklist()">Blacklist</button>
+    <button *ngIf="profile.status === 'BlackListed'" type="button" class="reg-btn reg-btn--ghost" (click)="removeFromBlacklist()">Remove from Blacklist</button>
+    <button type="button" class="reg-btn reg-btn--ghost" (click)="cancelRegistration()">Cancel Registration</button>
+  </div>
+</div>

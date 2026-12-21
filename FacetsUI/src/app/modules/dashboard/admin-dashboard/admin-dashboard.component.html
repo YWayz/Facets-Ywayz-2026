@@ -1,0 +1,67 @@
+<div class="admin-dashboard">
+  <app-page-header eyebrow="FACETS Sri Lanka 2026">
+    <span page-header-title>Welcome back, <em class="admin-dashboard__name">{{ userName }}</em></span>
+  </app-page-header>
+
+  <div class="admin-dashboard__stats">
+    <app-stat-card
+      color="gold"
+      label="Registered visitors"
+      value="1,284"
+      delta="+48 today"
+      deltaType="up"
+    ></app-stat-card>
+    <app-stat-card
+      color="green"
+      label="Passes generated today"
+      value="312"
+      delta="+12%"
+      deltaType="up"
+    ></app-stat-card>
+    <app-stat-card
+      color="blue"
+      label="Days until event"
+      [value]="event.daysRemaining.toString()"
+      delta="25 – 26 Jul"
+      deltaType="neutral"
+    ></app-stat-card>
+  </div>
+
+  <div class="admin-dashboard__lower">
+    <app-panel title="Quick access">
+      <div class="admin-dashboard__links">
+        <a *ngFor="let link of quickLinks" class="ql" [routerLink]="link.route">
+          <span class="ql__icon"><mat-icon>{{ link.icon }}</mat-icon></span>
+          <span class="ql__text">
+            <span class="ql__title">{{ link.title }}</span>
+            <span class="ql__subtitle">{{ link.subtitle }}</span>
+          </span>
+          <mat-icon class="ql__arrow">arrow_forward</mat-icon>
+        </a>
+      </div>
+    </app-panel>
+
+    <app-panel title="Current event" [accent]="true">
+      <div class="ev">
+        <div class="ev__name">{{ event.name }}</div>
+        <div class="ev__dates">
+          <mat-icon>event</mat-icon>
+          <span>{{ event.dates }}</span>
+        </div>
+
+        <div class="ev__divider"></div>
+
+        <div class="ev__row">
+          <span class="ev__label">Registration</span>
+          <app-badge [variant]="event.registrationOpen ? 'success' : 'muted'">
+            {{ event.registrationOpen ? 'Open' : 'Closed' }}
+          </app-badge>
+        </div>
+        <div class="ev__row">
+          <span class="ev__label">Days remaining</span>
+          <span class="ev__value">{{ event.daysRemaining }}</span>
+        </div>
+      </div>
+    </app-panel>
+  </div>
+</div>

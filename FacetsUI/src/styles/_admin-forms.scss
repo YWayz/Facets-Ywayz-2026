@@ -1,0 +1,225 @@
+// =============================================================================
+// Admin module — shared page & form primitives
+// =============================================================================
+// Layout/spacing, row-action icon buttons and two-column form grids shared by
+// the redesigned admin screens (Users & Roles, and later admin batches). Global
+// (not component-scoped) so the same primitives stay identical across screens
+// and — like .reg-input — reach controls projected into <app-field>. Namespaced
+// to `.admin-` / `.icon-btn` so nothing else is affected.
+// =============================================================================
+
+// Page content wrapper — the screen rendered inside facets-admin-shell's main area.
+.admin-page {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+// Search input inside a filter bar's left slot.
+.admin-page__search {
+  flex: 1;
+  min-width: 0;
+
+  .reg-input {
+    max-width: 380px;
+  }
+}
+
+// Right-aligned edit/delete cluster in a data-table Actions cell.
+.admin-page__row-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+}
+
+// Ghost icon button (row actions, page-header actions).
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  transition: color var(--transition-base), background-color var(--transition-base);
+
+  mat-icon,
+  .material-icons,
+  .material-icons-round {
+    font-size: 18px;
+    width: 18px;
+    height: 18px;
+  }
+
+  &:hover {
+    color: var(--color-gold);
+    background-color: var(--color-hover-overlay);
+  }
+
+  &:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+}
+
+.icon-btn--danger:hover {
+  color: var(--color-error);
+}
+
+// Back link above a form page header.
+.admin-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: none;
+  border: 0;
+  padding: 0;
+  margin-bottom: 4px;
+  font-family: var(--font-body);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  transition: color var(--transition-base);
+
+  mat-icon {
+    font-size: 15px;
+    width: 15px;
+    height: 15px;
+  }
+
+  &:hover {
+    color: var(--color-gold);
+  }
+}
+
+// Two-column field grid (collapses to one column on narrow screens).
+.form-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+// Single-column field stack.
+.form-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+// Action button row below a form.
+.form-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+// Vertical spacing between stacked panels on a form page.
+.admin-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+@media (max-width: 640px) {
+  .form-grid-2 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+// -----------------------------------------------------------------------------
+// Reports — shared filter/toolbar primitives
+// -----------------------------------------------------------------------------
+
+// Cluster of controls in a filter bar's right slot (period select, date picker,
+// filters toggle, export button) that stays aligned and wraps gracefully.
+.report-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.report-controls .app-select,
+.report-controls app-select {
+  min-width: 150px;
+}
+
+// Discrete event-date multi-select, rendered as selectable chips (redesign of
+// the legacy "date cards"). Selected → gold; unselected → muted surface.
+.date-chip-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.date-chip-group__label {
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+  margin-right: 4px;
+}
+
+.date-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 34px;
+  padding: 0 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-control-border);
+  background: var(--color-bg-surface);
+  color: var(--color-text-secondary);
+  font-family: var(--font-body);
+  font-size: 12px;
+  cursor: pointer;
+  transition: border-color var(--transition-base), color var(--transition-base), background-color var(--transition-base);
+
+  &:hover {
+    color: var(--color-text-primary);
+    border-color: var(--color-text-secondary);
+  }
+}
+
+.date-chip--selected {
+  border-color: var(--color-gold-border-mid);
+  background: var(--color-gold-pale);
+  color: var(--color-gold);
+
+  &:hover {
+    color: var(--color-gold);
+  }
+}
+
+// "Total visitors: N" footer under a report table.
+.report-footer {
+  display: flex;
+  justify-content: flex-end;
+  padding: 12px 4px 0;
+  font-family: var(--font-body);
+  font-size: 12px;
+  color: var(--color-text-secondary);
+
+  strong {
+    color: var(--color-text-primary);
+    font-family: var(--font-mono);
+    margin-left: 6px;
+  }
+}
+
+// Actions row inside a collapsible filter panel.
+.filter-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 18px;
+}

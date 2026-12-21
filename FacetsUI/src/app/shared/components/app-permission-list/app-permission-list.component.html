@@ -1,0 +1,27 @@
+<div class="perm-list">
+  <section class="perm-topic" *ngFor="let topic of permissions">
+    <header class="perm-topic__head">
+      <span class="perm-topic__title">{{ topic.topic }}</span>
+      <app-toggle
+        [ngModel]="isTopicEnabled(topic)"
+        [disabled]="readonly"
+        (toggleChange)="toggleTopic(topic, $event)"
+      ></app-toggle>
+    </header>
+
+    <div class="perm-topic__items">
+      <div
+        class="perm-item"
+        *ngFor="let item of topic.items; let last = last"
+        [class.perm-item--last]="last"
+      >
+        <app-toggle
+          [ngModel]="item.enabled"
+          [disabled]="readonly"
+          (toggleChange)="toggleItem(item, $event)"
+        ></app-toggle>
+        <span class="perm-item__label">{{ item.label }}</span>
+      </div>
+    </div>
+  </section>
+</div>

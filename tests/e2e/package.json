@@ -1,0 +1,17 @@
+{
+  "name": "facets-e2e",
+  "version": "1.0.0",
+  "private": true,
+  "description": "End-to-end and smoke tests for the Facets registration flow",
+  "scripts": {
+    "test:api": "node api-checks.js",
+    "test:smoke": "node smoke-readonly.js",
+    "test:register": "node browser/register.js",
+    "test:kiosk": "node browser/kiosk.js",
+    "test:pass-link": "node browser/pass-link.js",
+    "test:uat-regression": "node browser/uat-regression.js"
+  },
+  "dependencies": {
+    "playwright-core": "^1.49.1"
+  }
+}

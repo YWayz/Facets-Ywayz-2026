@@ -1,0 +1,37 @@
+// Navy header like the website's. The nav tokens are re-scoped locally so the logo and the badge inside read the
+// light-on-navy values.
+.public-header {
+  --color-gold: var(--color-nav-accent);
+  --color-gold-pale: var(--color-nav-active-bg);
+  --color-gold-border: var(--color-nav-border);
+  --color-text-primary: var(--color-nav-text);
+  --color-text-secondary: var(--color-nav-text-soft);
+
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 60px;
+  padding: 0 clamp(1rem, 4vw, 2.5rem);
+  background: var(--color-nav-bg);
+  color: var(--color-nav-text);
+  border-bottom: 0; // the legacy global header rule adds a light border
+  backdrop-filter: none;
+}
+
+.public-header__brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.public-header__name {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-nav-text);
+}

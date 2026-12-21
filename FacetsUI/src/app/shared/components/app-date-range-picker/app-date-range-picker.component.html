@@ -1,0 +1,45 @@
+<div class="drp" [class.drp--single]="mode === 'single'">
+  <!-- From / single -->
+  <app-field [label]="mode === 'single' ? singleLabel : 'From'">
+    <div class="drp__input">
+      <input
+        class="reg-input drp__field"
+        [matDatepicker]="startPicker"
+        [ngModel]="startDate"
+        (dateChange)="onStart($event.value)"
+        placeholder="Select date"
+        readonly
+        (click)="startPicker.open()"
+      />
+      <mat-datepicker-toggle class="drp__toggle" [for]="startPicker"></mat-datepicker-toggle>
+      <mat-datepicker #startPicker panelClass="facets-datepicker"></mat-datepicker>
+    </div>
+  </app-field>
+
+  <!-- To (range only) -->
+  <app-field *ngIf="mode === 'range'" label="To" [invalid]="rangeInvalid" error="To date can't be before From">
+    <div class="drp__input">
+      <input
+        class="reg-input drp__field"
+        [matDatepicker]="endPicker"
+        [ngModel]="endDate"
+        [min]="startDate"
+        (dateChange)="onEnd($event.value)"
+        placeholder="Select date"
+        readonly
+        (click)="endPicker.open()"
+      />
+      <mat-datepicker-toggle class="drp__toggle" [for]="endPicker"></mat-datepicker-toggle>
+      <mat-datepicker #endPicker panelClass="facets-datepicker"></mat-datepicker>
+      <button type="button" class="drp__clear" *ngIf="startDate || endDate" (click)="clear()" aria-label="Clear dates">&#10005;</button>
+    </div>
+  </app-field>
+
+  <button
+    *ngIf="mode === 'single' && startDate"
+    type="button"
+    class="drp__clear drp__clear--single"
+    (click)="clear()"
+    aria-label="Clear date"
+  >&#10005;</button>
+</div>

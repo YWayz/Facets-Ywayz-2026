@@ -1,0 +1,38 @@
+<div class="pass-gen">
+  <app-page-header eyebrow="Pass Generation" [title]="selectedDateLabel || 'Pass Generation'"></app-page-header>
+
+  <!-- Event date pills -->
+  <div class="pass-gen__dates" role="tablist">
+    <button
+      type="button"
+      class="pass-gen__date"
+      *ngFor="let d of eventDates"
+      [class.pass-gen__date--active]="d.id === selectedDateId"
+      (click)="dateSelect.emit(d.id)"
+    >{{ d.label }}</button>
+  </div>
+
+  <!-- Search -->
+  <div class="pass-gen__search">
+    <facets-visitor-search-bar
+      (searchChange)="search.emit($event)"
+      (visitorScanned)="scan.emit($event)"
+    ></facets-visitor-search-bar>
+  </div>
+
+  <!-- List / empty -->
+  <div class="pass-gen__list" *ngIf="visitors.length; else empty">
+    <app-data-table [columns]="columns" [rows]="$any(visitors)" (rowClick)="visitorSelect.emit($any($event))"></app-data-table>
+  </div>
+
+  <ng-template #empty>
+    <div class="pass-gen__empty">
+      <app-empty-state message="No visitors registered for this date"></app-empty-state>
+    </div>
+  </ng-template>
+
+  <!-- Status cell renderer for the data table -->
+  <ng-template #statusCell let-row>
+    <app-badge [variant]="statusVariant(row.status)" [dot]="false">{{ row.status }}</app-badge>
+  </ng-template>
+</div>

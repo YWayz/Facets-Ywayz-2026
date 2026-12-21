@@ -1,0 +1,29 @@
+<div class="dlg">
+  <div class="dlg__head">
+    <span class="dlg__title">Select registration counter</span>
+  </div>
+
+  <div class="dlg__body">
+    <p class="cs-intro">Choose the counter you're working from to begin this registration session.</p>
+    <div class="cs-grid">
+      <button
+        *ngFor="let c of counters"
+        type="button"
+        class="cs-card"
+        [class.cs-card--selected]="c.id === selectedId"
+        (click)="select(c)"
+      >
+        <span class="cs-card__check" *ngIf="c.id === selectedId"><mat-icon>check_circle</mat-icon></span>
+        <span class="cs-card__name">{{ c.name }}</span>
+        <span class="cs-card__desc" *ngIf="c.description">{{ c.description }}</span>
+        <span class="cs-card__type">{{ typeLabel[c.counterType] }}</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="dlg__footer">
+    <button type="button" class="reg-btn reg-btn--primary" [disabled]="!selectedId" (click)="begin()">
+      Begin registration
+    </button>
+  </div>
+</div>

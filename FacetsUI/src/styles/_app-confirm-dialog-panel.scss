@@ -1,0 +1,22 @@
+// =============================================================================
+// app-confirm-dialog — dialog surface (CDK overlay) dark styling
+// =============================================================================
+// AppConfirmDialogService opens the dialog with panelClass
+// "app-confirm-dialog__panel". MatDialog renders the surface in a CDK overlay
+// at the document root, outside the component DOM — so the surface treatment
+// (dark card, gold left accent bar, border, no shadow) has to be global.
+// Scoped to the panelClass so it only affects this dialog.
+// =============================================================================
+
+.app-confirm-dialog__panel {
+  .mat-mdc-dialog-container {
+    .mdc-dialog__surface {
+      background-color: var(--color-bg-card);
+      border: 0.5px solid var(--color-border-mid);
+      border-left: 3px solid var(--color-gold);
+      border-radius: var(--radius-md);
+      box-shadow: none;
+      padding: 24px;
+    }
+  }
+}

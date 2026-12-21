@@ -1,0 +1,119 @@
+:host {
+  display: block;
+}
+
+.identity-step__heading {
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 400;
+  color: var(--color-text-primary);
+  margin: 0 0 0.3rem;
+}
+
+.identity-step__sub {
+  font-size: 12px;
+  color: var(--color-text-secondary);
+  line-height: 1.6;
+  margin: 0 0 1.75rem;
+}
+
+.identity-step__section {
+  margin-bottom: 1.75rem;
+}
+
+.identity-step__eyebrow {
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+  margin: 0 0 0.75rem;
+}
+
+.identity-step__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+@media (max-width: 520px) {
+  .identity-step__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.identity-step__id-upload {
+  display: block;
+  margin-top: 1rem;
+}
+
+// ---- Consent checkboxes ----
+.identity-step__consents {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  padding: 1.1rem;
+  background-color: var(--color-bg-card);
+  border: 0.5px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.identity-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.identity-check__box {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  margin-top: 0;
+  accent-color: var(--color-gold);
+  cursor: pointer;
+
+  // Phone: a 40px target is easier to hit with a thumb.
+  @media (max-width: 640px) {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+.identity-check__text {
+  font-size: 11px;
+  color: var(--color-text-secondary);
+  line-height: 1.6;
+}
+
+.identity-step__consent-error {
+  font-size: 10px;
+  color: var(--color-error);
+  margin: 0;
+}
+
+.identity-step__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 1.5rem;
+}
+
+.identity-step__hint {
+  margin: 1rem 0 0;
+  font-size: 12px;
+  color: var(--color-text-secondary);
+  text-align: right;
+}
+
+.identity-step__server-error {
+  font-size: 12px;
+  margin-top: 1rem;
+}
+
+.identity-step__note {
+  margin: 0.5rem 0 0;
+  font-size: 12px;
+  color: var(--color-success);
+}

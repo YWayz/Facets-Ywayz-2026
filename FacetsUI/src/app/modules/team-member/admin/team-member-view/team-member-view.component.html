@@ -1,0 +1,40 @@
+<div class="admin-page">
+  <app-page-header eyebrow="Team" title="Team Members"></app-page-header>
+
+  <app-alert-banner *ngIf="noEventSelected" variant="warning">
+    No event selected. Please select an event from the top bar to view team members.
+  </app-alert-banner>
+
+  <app-filter-bar>
+    <div filter-bar-left class="admin-page__search">
+      <input class="reg-input" type="text" placeholder="Search by name, NIC or passport…" (input)="onSearch($any($event.target).value)" />
+    </div>
+    <div filter-bar-right class="tmv-filters">
+      <app-select class="tmv-status" [options]="statusOptions" [(ngModel)]="statusFilter" placeholder="All statuses"></app-select>
+      <app-select class="tmv-cat" [options]="passCategoryOptions" [multiple]="true" [(ngModel)]="passCategoryFilter" placeholder="All categories"></app-select>
+      <button type="button" class="reg-btn reg-btn--primary" (click)="addMember()">
+        <mat-icon>add</mat-icon>
+        Add Team Member
+      </button>
+    </div>
+  </app-filter-bar>
+
+  <app-data-table
+    *ngIf="filtered.length; else empty"
+    [columns]="columns"
+    [rows]="filtered"
+    (rowClick)="openMember($any($event))"
+  ></app-data-table>
+
+  <ng-template #empty>
+    <app-empty-state message="No team members registered for this event"></app-empty-state>
+  </ng-template>
+</div>
+
+<ng-template #categoryCell let-row>
+  <app-badge variant="muted">{{ row.passCategory }}</app-badge>
+</ng-template>
+
+<ng-template #statusCell let-row>
+  <app-badge [variant]="row.status === 'Active' ? 'success' : 'muted'">{{ row.status }}</app-badge>
+</ng-template>

@@ -1,0 +1,23 @@
+// =============================================================================
+// Phase 4 pass-ops dialogs — dark MatDialog surfaces (CDK overlay)
+// =============================================================================
+// MatDialog renders its surface in a document-root overlay, so the dark
+// treatment must be global. Scoped to the `facets-dark-dialog` panelClass used
+// by the QR-scan, print-preview, and blacklist dialogs. The --accent modifier
+// adds the gold left bar (blacklist / confirm-style dialogs).
+// =============================================================================
+
+.facets-dark-dialog {
+  .mat-mdc-dialog-container .mdc-dialog__surface {
+    background-color: var(--color-bg-card);
+    border: 0.5px solid var(--color-border-mid);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-elevated);
+  }
+}
+
+.facets-dark-dialog--accent {
+  .mat-mdc-dialog-container .mdc-dialog__surface {
+    border-left: 3px solid var(--color-gold);
+  }
+}

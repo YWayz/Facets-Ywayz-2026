@@ -1,0 +1,32 @@
+:host {
+  display: block;
+}
+
+.tmp-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+
+  .reg-btn {
+    min-height: 38px;
+    padding: 0 16px;
+  }
+
+  mat-icon {
+    font-size: 16px;
+    width: 16px;
+    height: 16px;
+  }
+}
+
+.tmp-btn-danger {
+  background: transparent;
+  color: var(--color-error);
+  border: 0.5px solid var(--color-error-border);
+
+  &:hover {
+    background: var(--color-error-bg);
+  }
+}

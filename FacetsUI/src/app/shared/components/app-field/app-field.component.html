@@ -1,0 +1,6 @@
+<label class="app-field__label" *ngIf="label" [attr.id]="labelId">{{ label }}</label>
+<div class="app-field__control">
+  <ng-content></ng-content>
+</div>
+<div class="app-field__error" *ngIf="invalid && error" role="alert">{{ error }}</div>
+<div class="app-field__hint" *ngIf="hint && !(invalid && error)">{{ hint }}</div>

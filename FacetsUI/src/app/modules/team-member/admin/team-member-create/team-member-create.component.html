@@ -1,0 +1,60 @@
+<div class="admin-page">
+  <div>
+    <button type="button" class="admin-back" (click)="discard()">
+      <mat-icon>arrow_back</mat-icon>
+      Back to team members
+    </button>
+    <app-page-header eyebrow="Team" title="Add Team Member"></app-page-header>
+  </div>
+
+  <div class="admin-form">
+    <app-panel title="Find existing team member">
+      <div class="tmc-search">
+        <app-field label="ID Type"><app-select [options]="idTypeOptions" [(ngModel)]="searchIdType" name="idtype"></app-select></app-field>
+        <app-field label="ID Number"><input class="reg-input" [(ngModel)]="searchIdNumber" name="idnum" placeholder="Enter NIC or passport" /></app-field>
+        <button type="button" class="reg-btn reg-btn--primary tmc-search__btn" (click)="search()">Search</button>
+      </div>
+      <app-alert-banner *ngIf="foundExisting" variant="info">
+        Existing team member found — details pre-filled. You can update before saving.
+      </app-alert-banner>
+    </app-panel>
+
+    <app-panel title="Team member details">
+      <div class="admin-form">
+        <div class="tmc-title-row">
+          <app-field label="Title"><app-select [options]="titleOptions" [(ngModel)]="model.title" name="title"></app-select></app-field>
+          <app-field label="First Name"><input class="reg-input" [(ngModel)]="model.firstName" name="fn" required /></app-field>
+          <app-field label="Last Name"><input class="reg-input" [(ngModel)]="model.lastName" name="ln" required /></app-field>
+        </div>
+        <div class="form-grid-2">
+          <app-field label="Pass Category"><app-select [options]="passCategoryOptions" [(ngModel)]="model.passCategory" placeholder="Select category" name="cat"></app-select></app-field>
+          <app-field label="Country"><app-select [options]="countryOptions" [(ngModel)]="model.country" placeholder="Select country" name="country"></app-select></app-field>
+        </div>
+        <div class="form-grid-2">
+          <app-field label="Mobile"><input class="reg-input" [(ngModel)]="model.mobile" name="mob" required /></app-field>
+          <app-field label="Email"><input class="reg-input" type="email" [(ngModel)]="model.email" name="em" /></app-field>
+        </div>
+        <app-field label="Address" hint="Optional"><textarea class="reg-textarea" [(ngModel)]="model.address" name="addr" rows="2"></textarea></app-field>
+      </div>
+    </app-panel>
+
+    <app-panel title="Photo &amp; documents">
+      <div class="admin-form">
+        <app-field label="Profile Image">
+          <app-file-upload accept="image/*" title="Drop a photo here, or click to browse" hint="PNG or JPG" (fileSelected)="onProfileImage($event)"></app-file-upload>
+        </app-field>
+        <app-field label="ID Document">
+          <app-file-upload accept="image/*,.pdf" title="NIC / passport scan" hint="Image or PDF" (fileSelected)="onIdDocument($event)"></app-file-upload>
+        </app-field>
+        <app-field label="Other Attachments">
+          <app-file-upload accept="image/*,.pdf" [multiple]="true" title="Appointment letter, etc." (fileSelected)="onOtherAttachments($event)"></app-file-upload>
+        </app-field>
+      </div>
+    </app-panel>
+
+    <div class="form-actions">
+      <button type="button" class="reg-btn reg-btn--primary" (click)="save()">Save</button>
+      <button type="button" class="reg-btn reg-btn--ghost" (click)="discard()">Discard</button>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,42 @@
+<div class="report">
+  <app-alert-banner *ngIf="deleteError" variant="error">{{ deleteError }}</app-alert-banner>
+
+  <app-filter-bar>
+    <div filter-bar-right>
+      <button type="button" class="reg-btn reg-btn--primary" (click)="newCategory()">
+        <mat-icon>add</mat-icon>
+        New Pass Category
+      </button>
+    </div>
+  </app-filter-bar>
+
+  <app-data-table [columns]="columns" [rows]="categories" [clickableRows]="false"></app-data-table>
+</div>
+
+<ng-template #typeCell let-row>
+  <app-badge [variant]="row.passTypeName === 'Team Member' ? 'gold' : 'muted'">{{ row.passTypeName }}</app-badge>
+</ng-template>
+
+<ng-template #genCell let-row>
+  <span *ngIf="row.passTypeName === 'Visitor'; else dash" class="gen-toggle">
+    <app-toggle
+      [ngModel]="row.visitorPassCategoryType === 'CommonPass'"
+      [label]="row.visitorPassCategoryType === 'CommonPass' ? 'Common Pass' : 'Per Day Pass'"
+      (toggleChange)="onGenTypeToggle(row, $event)"
+    ></app-toggle>
+  </span>
+  <ng-template #dash><span class="muted-dash">—</span></ng-template>
+</ng-template>
+
+<ng-template #actionsCell let-row>
+  <div class="admin-page__row-actions">
+    <ng-container *ngIf="!row.isDefault; else autoActions">
+      <button type="button" class="icon-btn" aria-label="Edit" (click)="editCategory(row)"><mat-icon>edit</mat-icon></button>
+      <button type="button" class="icon-btn icon-btn--danger" aria-label="Delete" (click)="deleteCategory(row)"><mat-icon>delete</mat-icon></button>
+    </ng-container>
+    <ng-template #autoActions>
+      <app-badge variant="muted">Auto-created</app-badge>
+      <button type="button" class="icon-btn" aria-label="Edit colour" (click)="editCategory(row)"><mat-icon>palette</mat-icon></button>
+    </ng-template>
+  </div>
+</ng-template>

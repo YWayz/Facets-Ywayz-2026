@@ -1,0 +1,86 @@
+<div class="kiosk-step kiosk-pay">
+  <header class="kiosk-step-head">
+    <h2 class="kiosk-step-head__title">Payment</h2>
+    <p class="kiosk-step-head__subtitle">Complete payment at the card terminal to issue your badge.</p>
+  </header>
+
+  <!-- Order summary -->
+  <div class="kiosk-pay__summary">
+    <div class="kiosk-pay__summary-row">
+      <span class="kiosk-pay__summary-label">{{ visitorTypeLabel }}</span>
+      <span class="kiosk-pay__summary-amount">{{ amountLabel }}</span>
+    </div>
+    <div class="kiosk-pay__summary-row kiosk-pay__summary-row--days" *ngIf="daysLabel">
+      <span class="kiosk-pay__summary-label">Days</span>
+      <span class="kiosk-pay__summary-days">{{ daysLabel }}</span>
+    </div>
+  </div>
+
+  <!-- form: ready to tap -->
+  <ng-container *ngIf="state === 'form'">
+    <app-alert-banner *ngIf="errorMessage" variant="error">
+      <strong>We could not complete your registration.</strong> {{ errorMessage }}
+    </app-alert-banner>
+    <div class="kiosk-pay__panel" *ngIf="!errorMessage">
+      <span class="material-icons-outlined kiosk-pay__icon kiosk-pay__icon--idle">contactless</span>
+      <p class="kiosk-pay__lead">Tap, insert or swipe your card at the terminal to pay {{ amountLabel }}.</p>
+    </div>
+    <div class="kiosk-step__actions kiosk-pay__actions" *ngIf="!errorMessage">
+      <button type="button" class="kiosk-btn kiosk-btn--ghost" (click)="openStaffAssist()">Staff assistance</button>
+      <button type="button" class="kiosk-btn kiosk-btn--primary" (click)="pay.emit()">Start payment &#8594;</button>
+    </div>
+    <div class="kiosk-step__actions kiosk-pay__actions" *ngIf="errorMessage">
+      <button type="button" class="kiosk-btn kiosk-btn--ghost" (click)="startOver.emit()">Start again</button>
+      <button type="button" class="kiosk-btn kiosk-btn--primary" *ngIf="fixLabel" (click)="fix.emit()">{{ fixLabel }} &#8594;</button>
+      <button type="button" class="kiosk-btn kiosk-btn--primary" *ngIf="!fixLabel" (click)="pay.emit()">Try again &#8594;</button>
+    </div>
+  </ng-container>
+
+  <!-- waiting: terminal live, polling -->
+  <ng-container *ngIf="state === 'waiting'">
+    <div class="kiosk-pay__panel">
+      <div class="kiosk-pay__spinner" aria-hidden="true"></div>
+      <p class="kiosk-pay__lead">Waiting for card…</p>
+      <p class="kiosk-pay__hint">Please present your card at the terminal.</p>
+    </div>
+    <div class="kiosk-step__actions kiosk-pay__actions">
+      <button type="button" class="kiosk-btn kiosk-btn--danger" (click)="cancel.emit()">Cancel payment</button>
+    </div>
+  </ng-container>
+
+  <!-- failure states: declined / timeout / cancelled -->
+  <ng-container *ngIf="isFailure">
+    <app-alert-banner variant="error">{{ failureMessage }}</app-alert-banner>
+    <div class="kiosk-step__actions kiosk-pay__actions">
+      <button type="button" class="kiosk-btn kiosk-btn--ghost" (click)="openStaffAssist()">Staff assistance</button>
+      <button type="button" class="kiosk-btn kiosk-btn--primary" (click)="retry.emit()">Try again &#8594;</button>
+    </div>
+  </ng-container>
+
+  <!-- staff assist: manual reference entry -->
+  <ng-container *ngIf="state === 'staff-assist'">
+    <div class="kiosk-pay__staff">
+      <p class="kiosk-pay__staff-note">
+        Staff only: sign in, then enter the reference number from the card terminal receipt to record this payment.
+      </p>
+      <app-field label="Staff username" [invalid]="staffCredentialsInvalid" error="Staff sign-in is required">
+        <input class="kiosk-input" type="text" autocomplete="off" [(ngModel)]="staffUserName" />
+      </app-field>
+      <app-field label="Staff password" [invalid]="staffCredentialsInvalid" error="Staff sign-in is required">
+        <input class="kiosk-input" type="password" autocomplete="new-password" [(ngModel)]="staffPassword" />
+      </app-field>
+      <app-field label="Terminal reference number" [invalid]="referenceInvalid" error="Reference number is required">
+        <input class="kiosk-input kiosk-input--mono" type="text" [(ngModel)]="referenceNumber" />
+      </app-field>
+      <app-field label="Last 4 digits of card (optional)">
+        <input class="kiosk-input kiosk-input--mono" type="text" inputmode="numeric" maxlength="4" [(ngModel)]="lastFourDigits" />
+      </app-field>
+    </div>
+    <div class="kiosk-step__actions kiosk-pay__actions">
+      <button type="button" class="kiosk-btn kiosk-btn--ghost" (click)="exitStaffAssist.emit()">Back</button>
+      <button type="button" class="kiosk-btn kiosk-btn--primary" [disabled]="staffBusy" (click)="submitStaffAssist()">
+        {{ staffBusy ? 'Recording…' : 'Record payment' }}
+      </button>
+    </div>
+  </ng-container>
+</div>

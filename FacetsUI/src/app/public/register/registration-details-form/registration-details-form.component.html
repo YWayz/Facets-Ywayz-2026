@@ -1,0 +1,122 @@
+<form class="details-form" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+  <h2 class="details-form__heading">Your details</h2>
+  <p class="details-form__sub">We'll send a verification code to confirm your contact details.</p>
+
+  <div class="details-form__grid">
+    <app-field label="First name" [invalid]="invalid('firstName')" [error]="nameError('firstName', 'First name')">
+      <input class="reg-input" type="text" formControlName="firstName" autocomplete="given-name" />
+    </app-field>
+    <app-field label="Last name" [invalid]="invalid('lastName')" [error]="nameError('lastName', 'Last name')">
+      <input class="reg-input" type="text" formControlName="lastName" autocomplete="family-name" />
+    </app-field>
+  </div>
+
+  <!-- Country first: it decides how the mobile number is read (dial code, length rules). -->
+  <app-field label="Country" [invalid]="invalid('country')" error="Country is required">
+    <app-select
+      formControlName="country"
+      [options]="countryOptions"
+      [searchable]="true"
+      ariaLabel="Country"
+      placeholder="Select country"
+    ></app-select>
+  </app-field>
+
+  <app-field
+    label="Mobile number"
+    [invalid]="invalid('mobile')"
+    [error]="mobileError"
+    [hint]="'We will send your code here. Choose the country code, then enter the number without it.'"
+  >
+    <div class="details-form__phone">
+      <div class="details-form__dial-select">
+        <app-select
+          formControlName="dialCountry"
+          [options]="dialOptions"
+          [searchable]="true"
+          ariaLabel="Country code of your mobile number"
+          placeholder="Country code"
+        ></app-select>
+      </div>
+      <input
+        class="reg-input"
+        type="tel"
+        inputmode="tel"
+        autocomplete="tel-national"
+        formControlName="mobile"
+        aria-label="Mobile number, without the country code"
+        [placeholder]="mobilePlaceholder"
+      />
+    </div>
+  </app-field>
+
+  <app-field label="Email address" [invalid]="invalid('email')" [error]="emailError">
+    <input class="reg-input" type="email" formControlName="email" placeholder="you@example.com" autocomplete="email" />
+  </app-field>
+
+  <app-field label="Company / organisation (optional)">
+    <input class="reg-input" type="text" formControlName="company" autocomplete="organization" />
+  </app-field>
+
+  <app-field label="Address (optional)">
+    <input class="reg-input" type="text" formControlName="address" autocomplete="street-address" />
+  </app-field>
+
+  <!-- Days attending: the total below follows the days chosen (a multi-day cap can apply). -->
+  <div class="details-form__days" *ngIf="availableDays.length > 1" role="group" aria-labelledby="days-heading">
+    <span id="days-heading" class="details-form__days-title">Days attending</span>
+    <div class="details-form__day-list">
+      <button
+        type="button"
+        class="details-form__day"
+        *ngFor="let day of availableDays"
+        [class.details-form__day--on]="isDaySelected(day.id)"
+        [attr.aria-pressed]="isDaySelected(day.id)"
+        (click)="toggleDay(day.id)"
+      ><span class="details-form__day-tick" *ngIf="isDaySelected(day.id)" aria-hidden="true">&#10003;</span>{{ dayLabel(day) }}</button>
+    </div>
+    <p class="details-form__quote" aria-live="polite">
+      <ng-container *ngIf="quoteLoading">Updating the total...</ng-container>
+      <ng-container *ngIf="!quoteLoading">{{ quoteText }}</ng-container>
+    </p>
+  </div>
+
+  <!-- OTP verification -->
+  <div class="details-form__otp" *ngIf="alreadyVerified">
+    <div class="details-form__otp-head">
+      <span class="details-form__otp-title">&#10003; Contact details verified</span>
+    </div>
+  </div>
+
+  <div class="details-form__otp" *ngIf="!alreadyVerified">
+    <div class="details-form__otp-head">
+      <span class="details-form__otp-title">Verify contact details</span>
+      <button
+        type="button"
+        class="reg-btn reg-btn--ghost details-form__send"
+        *ngIf="!otpSent"
+        [disabled]="!canSendOtp"
+        (click)="sendOtp()"
+      >Send code</button>
+    </div>
+    <p class="details-form__otp-hint">{{ otpHint }}</p>
+
+    <ng-container *ngIf="otpSent">
+      <app-field label="6-digit code" [invalid]="invalid('otp') || !!otpError" [error]="otpError || 'Enter the 6-digit code we sent'">
+        <input class="reg-input reg-input--mono" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" formControlName="otp" placeholder="000000" />
+      </app-field>
+      <div class="details-form__resend">
+        <span *ngIf="resendCountdown > 0" class="details-form__resend-timer">Resend available in {{ countdownLabel }}</span>
+        <button type="button" class="reg-btn reg-btn--link" *ngIf="resendCountdown === 0" (click)="sendOtp(true)">Resend code</button>
+      </div>
+    </ng-container>
+    <p class="details-form__otp-error" role="alert" *ngIf="!otpSent && otpError">{{ otpError }}</p>
+  </div>
+
+  <p class="details-form__hint" role="status" *ngIf="continueProblems.length > 0">To continue, please {{ continueProblems.join(', ') }}.</p>
+
+  <div class="details-form__actions">
+    <button type="button" class="reg-btn reg-btn--ghost" (click)="onBack()">Back</button>
+    <button type="submit" class="reg-btn reg-btn--primary" [disabled]="continueProblems.length > 0">Continue</button>
+  </div>
+</form>

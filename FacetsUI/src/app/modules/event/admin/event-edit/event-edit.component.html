@@ -1,0 +1,55 @@
+<div class="admin-page">
+  <div>
+    <button type="button" class="admin-back" (click)="discard()">
+      <mat-icon>arrow_back</mat-icon>
+      Back to events
+    </button>
+    <app-page-header eyebrow="Events" title="Edit Event"></app-page-header>
+  </div>
+
+  <app-panel title="Event details">
+    <div class="admin-form">
+      <app-field label="Event Name">
+        <input class="reg-input" type="text" name="name" [(ngModel)]="name" required />
+      </app-field>
+
+      <app-field label="Description" hint="Optional">
+        <textarea class="reg-textarea" name="description" [(ngModel)]="description" rows="3"></textarea>
+      </app-field>
+
+      <app-field label="Event Logo">
+        <app-file-upload
+          accept="image/*"
+          title="Drop a logo here, or click to browse"
+          hint="PNG or JPG"
+          (fileSelected)="onLogo($event)"
+        ></app-file-upload>
+      </app-field>
+
+      <app-field label="Event Dates" hint="Click dates in the calendar to select one or more">
+        <div class="event-calendar">
+          <mat-calendar #calendar [dateClass]="dateClass" (selectedChange)="onDateSelect($event)"></mat-calendar>
+        </div>
+        <div class="event-dates-chosen" *ngIf="selectedDates.length">
+          <span class="date-chip date-chip--selected" *ngFor="let d of selectedDates">{{ d | date: 'dd MMM yyyy' }}</span>
+        </div>
+      </app-field>
+
+      <div class="form-grid-2">
+        <app-date-range-picker mode="single" singleLabel="Visitor Registration Start Date" [(startDate)]="regStart"></app-date-range-picker>
+        <app-date-range-picker mode="single" singleLabel="Visitor Registration End Date" [(startDate)]="regEnd"></app-date-range-picker>
+      </div>
+
+      <app-alert-banner *ngIf="validationErrors.length" variant="error">
+        <ul class="validation-list">
+          <li *ngFor="let e of validationErrors">{{ e }}</li>
+        </ul>
+      </app-alert-banner>
+
+      <div class="form-actions">
+        <button type="button" class="reg-btn reg-btn--primary" (click)="update()">Update</button>
+        <button type="button" class="reg-btn reg-btn--ghost" (click)="discard()">Discard</button>
+      </div>
+    </div>
+  </app-panel>
+</div>

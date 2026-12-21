@@ -1,0 +1,40 @@
+.app-panel {
+  background-color: var(--color-bg-card);
+  border: 0.5px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.app-panel--accent {
+  border-left: 3px solid var(--color-gold);
+}
+
+.app-panel__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.9rem 1.25rem;
+  border-bottom: 0.5px solid var(--color-border);
+}
+
+.app-panel__title {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+}
+
+.app-panel__action {
+  font-size: 10px;
+  color: var(--color-gold);
+  cursor: pointer;
+
+  &:empty {
+    display: none;
+  }
+}
+
+.app-panel__body {
+  padding: 1.25rem;
+}

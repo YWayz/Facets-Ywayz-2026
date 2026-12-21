@@ -1,0 +1,48 @@
+<div class="kiosk-success">
+  <div class="kiosk-success__inner">
+    <div class="kiosk-success__check" aria-hidden="true">
+      <svg width="40" height="40" viewBox="0 0 24 24" fill="none">
+        <path d="M5 12.5 L10 17.5 L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    </div>
+
+    <p class="kiosk-success__eyebrow">Registration complete</p>
+    <h1 class="kiosk-success__title">You're all set<span *ngIf="visitorName">, {{ visitorName }}</span></h1>
+    <p class="kiosk-success__subtitle" *ngIf="visitorTypeLabel">{{ visitorTypeLabel }}</p>
+    <p class="kiosk-success__msg" *ngIf="pass">Your badge is printing at this counter. Please collect it and enjoy the event.</p>
+    <p class="kiosk-success__msg" *ngIf="!pass">Your registration is complete, but the badge could not be printed here. Please see a member of staff at the counter to collect it.</p>
+
+    <button type="button" class="kiosk-btn kiosk-btn--ghost kiosk-success__reprint" *ngIf="pass" (click)="triggerBadgePrint()">
+      Reprint badge
+    </button>
+
+    <button type="button" class="kiosk-btn kiosk-btn--primary kiosk-success__done" (click)="done.emit()">
+      Done
+    </button>
+  </div>
+</div>
+
+<!-- Print-only badge. Hidden on screen; made visible by the global kiosk @media print
+     rules and sized via @page, so Chrome --kiosk-printing sends just this to the badge
+     printer. The QR encodes the signed pass token. -->
+<div class="kiosk-badge-print" *ngIf="pass">
+  <!-- Landscape CR80 card (85.6 x 54 mm): details on the left, QR on the right. -->
+  <div class="kiosk-badge-print__info">
+    <div class="kiosk-badge-print__event">{{ pass.eventName }}</div>
+    <div class="kiosk-badge-print__name">{{ pass.visitorFirstName }} {{ pass.visitorLastName }}</div>
+    <div class="kiosk-badge-print__cat">{{ pass.passCategoryName }}</div>
+    <div class="kiosk-badge-print__meta">
+      <span *ngFor="let d of pass.eventDates">{{ d }}</span>
+    </div>
+    <div class="kiosk-badge-print__ref">Ref: {{ pass.referenceNumber }}</div>
+  </div>
+  <!-- Rendered large and scaled down by CSS (40 mm) so the modules stay sharp on a 300 dpi printer. -->
+  <qrcode
+    class="kiosk-badge-print__qr"
+    [qrdata]="pass.passToken"
+    [width]="800"
+    [margin]="0"
+    [errorCorrectionLevel]="'M'"
+    elementType="canvas"
+  ></qrcode>
+</div>

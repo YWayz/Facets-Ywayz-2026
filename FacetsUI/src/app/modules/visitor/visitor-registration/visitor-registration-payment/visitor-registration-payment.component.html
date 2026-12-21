@@ -1,0 +1,62 @@
+<facets-block-ui [isBlocked]="isBlocked"></facets-block-ui>
+<div class="sw__card" *ngIf="totalFinalAmount == 0">
+    <p class="sw__kicker">Payment</p>
+    <div class="sw__free">
+        <img src="../../../../../assets/images/free-of-charge.png" alt="">
+        <h2>Your entry for this event is free. No payment is required</h2>
+    </div>
+</div>
+
+<ng-container *ngIf="totalFinalAmount != 0">
+    <div class="sw__card" *ngIf="showPaymentForm">
+        <p class="sw__kicker">Payment</p>
+        <h2 class="sw__heading">Choose your payment method</h2>
+        <p class="sw__sub">How is the visitor paying at the counter?</p>
+        <form [formGroup]="paymentForm">
+            <div class="sw__methods" role="radiogroup" aria-label="Payment method">
+                <label>
+                    <input type="radio" [value]="'cash'" (change)="onPaymentMethod()" formControlName="paymentMethod">
+                    <span class="sw__method"><span class="sw__dot"></span><b>Cash</b>
+                        <img src="../../../../assets/images/money.png" alt=""></span>
+                </label>
+                <label>
+                    <input type="radio" [value]="'card'" (change)="onPaymentMethod()" formControlName="paymentMethod">
+                    <span class="sw__method"><span class="sw__dot"></span><b>Card</b>
+                        <img src="../../../../assets/images/visa-logo.png" alt="Visa">
+                    </span>
+                </label>
+            </div>
+            <div class="sw__grid" *ngIf="isShowForCardPayment">
+                <div>
+                    <label class="sw__label" for="sw-last4">Last 4 digits of the card</label>
+                    <input id="sw-last4" class="sw__input" placeholder="xxxx" maxlength="4" formControlName="lastFourDigitsofCard">
+                    <div class="sw__error" *ngIf="validationModel.displayMessage.lastFourDigitsofCard">
+                        {{validationModel.displayMessage.lastFourDigitsofCard}}
+                    </div>
+                </div>
+                <div>
+                    <label class="sw__label" for="sw-ref">Reference number</label>
+                    <input id="sw-ref" class="sw__input" formControlName="referenceNumber">
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <div class="sw__card">
+        <p class="sw__kicker">Amount</p>
+        <table class="sw__lines">
+            <tr><td>Amount for the pass of the event</td><td>LKR {{ finalAmount | number:'1.2' }}</td></tr>
+            <tr><td>Amount for the pass of pavilions</td><td>LKR {{ totalPavilionAmount | number:'1.2' }}</td></tr>
+            <tr class="sw__lines-total"><td>Total amount to pay</td><td>LKR {{ totalFinalAmount | number:'1.2' }}</td></tr>
+        </table>
+    </div>
+</ng-container>
+
+<div class="sw__foot">
+    <button type="button" class="sw__btn sw__btn--ghost" (click)="back()">Back</button>
+    <div class="sw__foot-r">
+        <button type="button" class="sw__btn" (click)="save()" [disabled]="isDisableButton">
+            <i *ngIf="isDisableButton" class="spinner-border spinner-border-sm me-2"></i>
+            {{ totalFinalAmount != 0 && showPaymentForm ? 'Confirm payment' : 'Complete registration' }}</button>
+    </div>
+</div>

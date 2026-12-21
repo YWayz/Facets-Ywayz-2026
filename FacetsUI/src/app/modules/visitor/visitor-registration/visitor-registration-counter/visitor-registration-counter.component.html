@@ -1,0 +1,24 @@
+<div class="sw__card">
+    <p class="sw__kicker">Step 1</p>
+    <h2 class="sw__heading">Registration counter</h2>
+    <p class="sw__sub">Choose the counter you are working at. This step is skipped when you already have one.</p>
+    <form [formGroup]="registrationCounterForm">
+        <label class="sw__label" for="sw-counter">Counter <span class="sw__req">*</span></label>
+        <input id="sw-counter" type="text" placeholder="Select a counter" aria-label="Select a counter"
+            class="sw__input" formControlName="counter" [matAutocomplete]="autoCounter">
+        <mat-autocomplete autoActiveFirstOption #autoCounter="matAutocomplete">
+            <mat-option *ngFor="let option of filteredOptions | async" [value]="option.name">
+                {{option.name}}
+            </mat-option>
+        </mat-autocomplete>
+        <div class="sw__error" *ngIf="validationModel.displayMessage.counter">
+            {{validationModel.displayMessage.counter}}
+        </div>
+    </form>
+</div>
+<div class="sw__foot">
+    <span></span>
+    <div class="sw__foot-r">
+        <button type="button" class="sw__btn" (click)="save()">Next</button>
+    </div>
+</div>

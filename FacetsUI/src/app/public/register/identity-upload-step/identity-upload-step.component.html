@@ -1,0 +1,84 @@
+<div class="identity-step">
+  <h2 class="identity-step__heading">Identity verification</h2>
+  <p class="identity-step__sub">Your selfie is matched to your ID at the gate. Both are handled per the consent below.</p>
+
+  <!-- Selfie -->
+  <div class="identity-step__section">
+    <p class="identity-step__eyebrow">Selfie photo</p>
+    <app-file-upload
+      title="Take or upload a clear selfie"
+      hint="Face forward, good lighting · JPG or PNG"
+      accept="image/*"
+      (fileSelected)="onSelfieSelected($event)"
+    ></app-file-upload>
+    <p class="identity-step__note" *ngIf="selfieFile">&#10003; {{ selfieFile.name }} selected. Choose another file to replace it.</p>
+    <p class="identity-step__consent-error" *ngIf="selfieError">{{ selfieError }}</p>
+    <p class="identity-step__consent-error" *ngIf="selfieMissing">A selfie photo is required.</p>
+  </div>
+
+  <!-- Government ID -->
+  <div class="identity-step__section">
+    <p class="identity-step__eyebrow">Government ID</p>
+    <div class="identity-step__grid">
+      <app-field label="ID type" [invalid]="idTypeInvalid" error="Select your ID type">
+        <app-select [options]="idTypeOptions" [(ngModel)]="idType" (ngModelChange)="onIdChanged()" ariaLabel="ID type" placeholder="Select ID type"></app-select>
+      </app-field>
+      <app-field label="ID number" [invalid]="idNumberInvalid" [error]="idNumberError" [hint]="idNumberHint">
+        <input
+          class="reg-input"
+          type="text"
+          autocomplete="off"
+          [(ngModel)]="idNumber"
+          (ngModelChange)="onIdChanged()"
+          [disabled]="!idType"
+          [placeholder]="idType === 'nic' ? '199012345678' : idType === 'passport' ? 'N1234567' : 'Select the ID type first'"
+          (blur)="idNumberTouched = true"
+        />
+      </app-field>
+    </div>
+    <app-file-upload
+      class="identity-step__id-upload"
+      title="Upload your ID document"
+      hint="Photo of your passport or National ID · JPG or PNG, up to 5 MB"
+      accept="image/jpeg,image/png"
+      (fileSelected)="onIdSelected($event)"
+    ></app-file-upload>
+    <p class="identity-step__note" *ngIf="idFile">&#10003; {{ idFile.name }} selected. Choose another file to replace it.</p>
+    <p class="identity-step__consent-error" *ngIf="idFileError">{{ idFileError }}</p>
+    <p class="identity-step__consent-error" *ngIf="idFileMissing">A photo of your ID document is required.</p>
+  </div>
+
+  <!-- Consents -->
+  <div class="identity-step__consents">
+    <!-- PLACEHOLDER consent wording — pending legal sign-off -->
+    <label class="identity-check">
+      <input type="checkbox" class="identity-check__box" [(ngModel)]="biometricConsent" />
+      <span class="identity-check__text">
+        Your photo appears on your event pass and is checked against you at the entrance.
+      </span>
+    </label>
+    <label class="identity-check">
+      <input type="checkbox" class="identity-check__box" [(ngModel)]="termsConsent" />
+      <span class="identity-check__text">
+        I agree to the Terms &amp; Conditions and Privacy Policy of the Sri Lanka Gem &amp; Jewellery
+        Association.
+      </span>
+    </label>
+    <p class="identity-step__consent-error" *ngIf="isSubmitted && !canGenerate">
+      Both consents are required to generate your pass.
+    </p>
+  </div>
+
+  <!-- The records check (before payment) refused this ID: said here, not at the payment step. -->
+  <p class="identity-step__consent-error identity-step__server-error" role="alert" *ngIf="serverError">{{ serverError }}</p>
+
+  <!-- The button is off until everything is in place, so say what is still missing. -->
+  <p class="identity-step__hint" role="status" *ngIf="problems.length > 0">To continue, please {{ problems.join(', ') }}.</p>
+
+  <div class="identity-step__actions">
+    <button type="button" class="reg-btn reg-btn--ghost" (click)="back.emit()">Back</button>
+    <button type="button" class="reg-btn reg-btn--primary" [disabled]="problems.length > 0 || checking" (click)="generate()">
+      {{ checking ? 'Checking...' : 'Generate My Pass' }} <span *ngIf="!checking" aria-hidden="true">&#8594;</span>
+    </button>
+  </div>
+</div>

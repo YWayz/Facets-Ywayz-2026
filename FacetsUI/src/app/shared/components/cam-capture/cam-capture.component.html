@@ -1,0 +1,24 @@
+<div class="cam">
+    <h2 class="cam__title">Capture photo</h2>
+    <p class="cam__hint">Face the camera, keep the face inside the frame, then press Capture.</p>
+
+    <div class="cam__frame" [class.cam__frame--off]="!!cameraError">
+        <webcam *ngIf="showWebcam" [width]="350" [height]="500" [switchCamera]="nextWebcamObservable"
+            [trigger]="triggerObservable" (imageCapture)="handleImage($event)" (initError)="handleInitError($event)"
+            (cameraSwitched)="handleCameraStarted()" [imageQuality]="1">
+        </webcam>
+        <div class="cam__error" *ngIf="cameraError" role="alert">
+            <span class="material-icons-outlined" aria-hidden="true">videocam_off</span>
+            <p>{{ cameraError }}</p>
+        </div>
+    </div>
+
+    <div class="cam__actions">
+        <button type="button" class="cam__btn cam__btn--ghost" mat-dialog-close>Close</button>
+        <button type="button" class="cam__btn cam__btn--ghost" *ngIf="cameraError" (click)="retry()">Try again</button>
+        <button type="button" class="cam__btn cam__btn--ghost" *ngIf="multipleWebcamsAvailable && !cameraError"
+            (click)="showNextWebcam(true);">Switch camera</button>
+        <button type="button" class="cam__btn cam__btn--primary" cdkFocusInitial (click)="triggerSnapshot()"
+            [disabled]="!cameraReady">Capture</button>
+    </div>
+</div>

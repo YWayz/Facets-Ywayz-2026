@@ -1,0 +1,42 @@
+:host {
+  display: block;
+  min-width: 0;
+}
+
+.app-field__label {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+  margin-bottom: 5px;
+}
+
+.app-field__error {
+  font-size: 12px;
+  color: var(--color-error);
+  margin-top: 3px;
+}
+
+.app-field__hint {
+  font-size: 12px;
+  color: var(--color-text-secondary);
+  margin-top: 3px;
+}
+
+// When the field is marked invalid, a projected native input/select/textarea
+// picks up the error border without needing to know about app-field's state.
+//
+// Deviation from the spec's literal wording (":host-context(.field--invalid)"):
+// the .field--invalid class is stamped on the host element itself (via
+// HostBinding), so the correct match is :host(...), not :host-context(...),
+// which only matches when an ANCESTOR carries the class. ::ng-deep is required
+// to reach the projected control, which lives in light-DOM and isn't part of
+// this component's own template.
+:host(.field--invalid) {
+  ::ng-deep input,
+  ::ng-deep select,
+  ::ng-deep textarea {
+    border-color: var(--color-error);
+  }
+}

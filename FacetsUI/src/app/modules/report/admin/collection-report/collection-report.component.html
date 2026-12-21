@@ -1,0 +1,68 @@
+<div class="report">
+  <app-filter-bar>
+    <div filter-bar-right class="report-controls">
+      <app-select [options]="periodOptions" [(ngModel)]="period" placeholder="Period"></app-select>
+      <app-date-range-picker *ngIf="period === 'specific'" mode="single" [(startDate)]="specificDate"></app-date-range-picker>
+      <app-date-range-picker *ngIf="period === 'range'" mode="range" [(startDate)]="startDate" [(endDate)]="endDate"></app-date-range-picker>
+      <button type="button" class="reg-btn reg-btn--ghost report-controls__filters" (click)="showFilters = !showFilters">
+        <mat-icon>tune</mat-icon>
+        Filters
+      </button>
+      <app-export-button format="excel" (exportClick)="export()"></app-export-button>
+    </div>
+  </app-filter-bar>
+
+  <app-panel *ngIf="showFilters" title="Filters">
+    <div class="form-grid-2">
+      <app-field label="Counter">
+        <app-select [options]="counterOptions" [multiple]="true" [(ngModel)]="counterIds" placeholder="All counters"></app-select>
+      </app-field>
+      <app-field label="Pass Category">
+        <app-select [options]="passCategoryOptions" [multiple]="true" [(ngModel)]="passCategoryIds" placeholder="All categories"></app-select>
+      </app-field>
+      <app-field label="Registration User">
+        <app-select [options]="userOptions" [multiple]="true" [(ngModel)]="registrationUserIds" placeholder="All users"></app-select>
+      </app-field>
+    </div>
+    <div class="filter-actions">
+      <button type="button" class="reg-btn reg-btn--primary" (click)="applyFilters()">Apply filters</button>
+      <button type="button" class="reg-btn reg-btn--link" (click)="clearFilters()">Clear</button>
+    </div>
+  </app-panel>
+
+  <div class="collection-table__scroll" *ngIf="hasData; else noData">
+    <table class="collection-table">
+      <thead>
+        <tr>
+          <th class="collection-table__desc" rowspan="2">Description</th>
+          <th class="collection-table__group" colspan="2">Card</th>
+          <th class="collection-table__group" colspan="2">Cash</th>
+          <th class="collection-table__group" colspan="2">Total</th>
+        </tr>
+        <tr>
+          <th class="collection-table__num">Count</th>
+          <th class="collection-table__num">Amount (LKR)</th>
+          <th class="collection-table__num">Count</th>
+          <th class="collection-table__num">Amount (LKR)</th>
+          <th class="collection-table__num">Count</th>
+          <th class="collection-table__num">Amount (LKR)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let r of rows" class="collection-table__row" [class.collection-table__row--total]="r.isTotal">
+          <td class="collection-table__desc">{{ r.description }}</td>
+          <td class="collection-table__num">{{ r.cardCount }}</td>
+          <td class="collection-table__num">{{ r.cardAmount | number: '1.2-2' }}</td>
+          <td class="collection-table__num">{{ r.cashCount }}</td>
+          <td class="collection-table__num">{{ r.cashAmount | number: '1.2-2' }}</td>
+          <td class="collection-table__num collection-table__num--strong">{{ r.totalCount }}</td>
+          <td class="collection-table__num collection-table__num--amount">{{ r.amount | number: '1.2-2' }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <ng-template #noData>
+    <app-empty-state message="Select a period to generate the collection report"></app-empty-state>
+  </ng-template>
+</div>

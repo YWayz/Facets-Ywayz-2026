@@ -1,0 +1,103 @@
+:host {
+  display: block;
+  min-height: 100vh;
+  background: var(--color-bg-primary);
+}
+
+.tmpass {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.tmpass__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 22px;
+  background: var(--color-bg-secondary);
+  border-bottom: 0.5px solid var(--color-border);
+}
+
+.tmpass__brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.tmpass__title {
+  font-family: var(--font-display);
+  font-size: 18px;
+  color: var(--color-gold);
+}
+
+.tmpass__toolbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  mat-icon {
+    font-size: 16px;
+    width: 16px;
+    height: 16px;
+  }
+}
+
+.tmpass__stage {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+  position: relative;
+  background-color: var(--color-bg-secondary);
+  background-image: repeating-linear-gradient(
+    45deg,
+    var(--color-gold) 0,
+    var(--color-gold) 1px,
+    transparent 1px,
+    transparent 46px
+  );
+}
+
+.tmpass__stage::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-color: var(--color-bg-secondary);
+  opacity: 0.94;
+  pointer-events: none;
+}
+
+.tmpass__canvas-wrap {
+  position: relative;
+  z-index: 1;
+  padding: 16px;
+  background: var(--color-bg-primary);
+  border: 1px solid var(--color-border-mid);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-elevated);
+}
+
+.tmpass__canvas {
+  display: block;
+}
+
+// Print: only the pass canvas, no chrome.
+@media print {
+  .tmpass__header,
+  .tmpass__stage::before {
+    display: none;
+  }
+
+  .tmpass__stage {
+    background: none;
+    padding: 0;
+  }
+
+  .tmpass__canvas-wrap {
+    border: 0;
+    box-shadow: none;
+  }
+}

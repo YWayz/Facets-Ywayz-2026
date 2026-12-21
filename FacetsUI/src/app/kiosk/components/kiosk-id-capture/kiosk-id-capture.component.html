@@ -1,0 +1,35 @@
+<div class="kiosk-step kiosk-id">
+  <header class="kiosk-step-head">
+    <h2 class="kiosk-step-head__title">Identity verification</h2>
+    <p class="kiosk-step-head__subtitle">Choose your document and enter its number.</p>
+  </header>
+
+  <div class="kiosk-id__toggle" role="tablist">
+    <button
+      type="button"
+      class="kiosk-id__toggle-btn"
+      [class.kiosk-id__toggle-btn--active]="identityType === 'NIC'"
+      (click)="setType('NIC')"
+    >National ID (NIC)</button>
+    <button
+      type="button"
+      class="kiosk-id__toggle-btn"
+      [class.kiosk-id__toggle-btn--active]="identityType === 'Passport'"
+      (click)="setType('Passport')"
+    >Passport</button>
+  </div>
+
+  <app-field
+    [label]="identityType === 'NIC' ? 'NIC number' : 'Passport number'"
+    [invalid]="idNumberInvalid"
+    [error]="idNumberError"
+  >
+    <input class="kiosk-input kiosk-input--mono" type="text" autocapitalize="characters" [(ngModel)]="idNumber" />
+  </app-field>
+
+  <p class="kiosk-id__note">Please bring the same document with you. Our team may check it at the entrance.</p>
+
+  <div class="kiosk-step__actions">
+    <button type="button" class="kiosk-btn kiosk-btn--primary" (click)="submit()">Continue &#8594;</button>
+  </div>
+</div>

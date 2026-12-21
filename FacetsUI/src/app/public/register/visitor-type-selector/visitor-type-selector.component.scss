@@ -1,0 +1,111 @@
+:host {
+  display: block;
+}
+
+.type-selector__heading {
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 400;
+  color: var(--color-text-primary);
+  margin: 0 0 0.3rem;
+}
+
+.type-selector__sub {
+  font-size: 12px;
+  color: var(--color-text-secondary);
+  line-height: 1.6;
+  margin: 0 0 2rem;
+}
+
+.type-selector__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+@media (max-width: 560px) {
+  .type-selector__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.type-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 1.1rem 1rem;
+  text-align: left;
+  cursor: pointer;
+  background-color: var(--color-bg-card);
+  border: 0.5px solid var(--color-border);
+  border-left: 3px solid transparent;
+  border-radius: var(--radius-md);
+  transition: border-color var(--transition-base), background-color var(--transition-base);
+
+  &:hover {
+    border-color: var(--color-border-mid);
+    background-color: var(--color-bg-surface);
+  }
+}
+
+.type-card--selected {
+  border-color: var(--color-gold);
+  border-left-color: var(--color-gold);
+  background-color: var(--color-gold-pale);
+
+  &:hover {
+    border-color: var(--color-gold);
+  }
+}
+
+.type-card__badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+}
+
+.type-card__icon {
+  margin-bottom: 2px;
+}
+
+.type-card__name {
+  font-family: var(--font-display);
+  font-size: 16px;
+  color: var(--color-text-primary);
+}
+
+.type-card__desc {
+  font-size: 11px;
+  color: var(--color-text-secondary);
+  line-height: 1.5;
+  max-width: 88%;
+}
+
+.type-card__fee {
+  margin-top: 4px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-gold);
+}
+
+.type-card__fee-unit {
+  font-size: 10px;
+  font-weight: 400;
+  color: var(--color-text-secondary);
+}
+
+.type-card__invite {
+  width: 100%;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 0.5px solid var(--color-gold-border);
+  cursor: default;
+}
+
+.type-selector__actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 1.75rem;
+}

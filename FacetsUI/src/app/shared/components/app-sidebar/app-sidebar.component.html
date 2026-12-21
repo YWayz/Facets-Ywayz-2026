@@ -1,0 +1,25 @@
+<nav class="app-sidebar">
+  <div class="app-sidebar__nav">
+    <ng-container *ngFor="let item of navItems">
+      <div class="app-sidebar__section" *ngIf="item.sectionLabel">{{ item.sectionLabel }}</div>
+      <a
+        class="app-sidebar__item"
+        [routerLink]="item.route"
+        routerLinkActive="app-sidebar__item--active"
+      >
+        <mat-icon class="app-sidebar__icon">{{ item.icon }}</mat-icon>
+        <span class="app-sidebar__label">{{ item.label }}</span>
+        <app-badge
+          *ngIf="item.badge && item.badge.count > 0"
+          class="app-sidebar__badge"
+          [variant]="item.badge.variant"
+          [dot]="false"
+        >{{ item.badge.count }}</app-badge>
+      </a>
+    </ng-container>
+  </div>
+
+  <div class="app-sidebar__footer">
+    <ng-content select="[sidebar-footer]"></ng-content>
+  </div>
+</nav>

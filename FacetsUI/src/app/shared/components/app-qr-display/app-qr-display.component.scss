@@ -1,0 +1,216 @@
+:host {
+  display: block;
+}
+
+.app-qr-display {
+  background-color: var(--color-bg-card);
+  border: 0.5px solid var(--color-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+// ---- HEADER ----
+.app-qr-display__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.25rem;
+  background: linear-gradient(135deg, var(--color-bg-card) 0%, var(--color-bg-surface) 100%);
+  border-bottom: 0.5px solid var(--color-border);
+}
+
+.app-qr-display__brand {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.app-qr-display__brand-name {
+  font-family: var(--font-display);
+  font-size: 19px;
+  letter-spacing: 0.08em;
+  color: var(--color-gold);
+  line-height: 1;
+}
+
+.app-qr-display__brand-event {
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+}
+
+// ---- BODY ----
+.app-qr-display__body {
+  padding: 1.25rem;
+}
+
+.app-qr-display__payment {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+  margin-bottom: 1rem;
+  padding: 5px 11px;
+  border-radius: var(--radius-sm);
+  font-size: 11px;
+}
+
+.app-qr-display__payment--comp {
+  color: var(--color-gold);
+  background-color: var(--color-gold-pale);
+  border: 0.5px solid var(--color-gold-border);
+}
+
+.app-qr-display__payment--paid {
+  color: var(--color-success);
+  background-color: var(--color-success-bg);
+  border: 0.5px solid var(--color-success-border);
+}
+
+.app-qr-display__name {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 400;
+  color: var(--color-text-primary);
+  line-height: 1;
+  margin: 0 0 0.25rem;
+}
+
+.app-qr-display__org {
+  font-size: 12px;
+  font-weight: 300;
+  color: var(--color-text-secondary);
+  margin-bottom: 1.25rem;
+}
+
+.app-qr-display__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.app-qr-display__cell {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.app-qr-display__label {
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+}
+
+.app-qr-display__value {
+  font-size: 12px;
+  color: var(--color-text-primary);
+}
+
+.app-qr-display__value--mono {
+  font-family: var(--font-mono);
+}
+
+// ---- QR ----
+.app-qr-display__qr {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1.25rem;
+  border-top: 0.5px solid var(--color-border);
+}
+
+.app-qr-display__qr-box {
+  position: relative;
+  padding: 14px;
+  // White is a functional requirement for QR scannability, not a theme colour
+  // (CSS keyword, so no hardcoded hex).
+  background: white;
+  border-radius: var(--radius-sm);
+  line-height: 0;
+}
+
+$bracket: 14px;
+$bracket-weight: 2px;
+
+.app-qr-display__corner {
+  position: absolute;
+  width: $bracket;
+  height: $bracket;
+}
+
+.app-qr-display__corner--tl {
+  top: 4px;
+  left: 4px;
+  border-top: $bracket-weight solid var(--color-gold);
+  border-left: $bracket-weight solid var(--color-gold);
+}
+
+.app-qr-display__corner--tr {
+  top: 4px;
+  right: 4px;
+  border-top: $bracket-weight solid var(--color-gold);
+  border-right: $bracket-weight solid var(--color-gold);
+}
+
+.app-qr-display__corner--bl {
+  bottom: 4px;
+  left: 4px;
+  border-bottom: $bracket-weight solid var(--color-gold);
+  border-left: $bracket-weight solid var(--color-gold);
+}
+
+.app-qr-display__corner--br {
+  bottom: 4px;
+  right: 4px;
+  border-bottom: $bracket-weight solid var(--color-gold);
+  border-right: $bracket-weight solid var(--color-gold);
+}
+
+.app-qr-display__qr-ref {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--color-text-secondary);
+  margin-top: 10px;
+}
+
+.app-qr-display__qr-note {
+  font-size: 9px;
+  color: var(--color-text-secondary);
+  margin-top: 4px;
+}
+
+// ---- FOOTER ----
+.app-qr-display__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.9rem 1.25rem;
+  background-color: var(--color-bg-surface);
+  border-top: 0.5px solid var(--color-border);
+}
+
+.app-qr-display__footer-dates {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.app-qr-display__footer-value {
+  font-size: 12px;
+  color: var(--color-text-primary);
+}
+
+.app-qr-display__zones {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.app-qr-display__zone-dot {
+  width: 7px;
+  height: 7px;
+  transform: rotate(45deg);
+}

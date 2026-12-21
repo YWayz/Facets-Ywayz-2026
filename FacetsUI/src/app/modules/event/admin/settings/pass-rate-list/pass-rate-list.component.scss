@@ -1,0 +1,24 @@
+:host {
+  display: block;
+}
+
+.report {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.money {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--color-text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.muted-dash {
+  color: var(--color-text-disabled);
+}
+
+.charge-toggle {
+  display: inline-flex;
+}

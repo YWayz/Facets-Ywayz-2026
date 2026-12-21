@@ -1,0 +1,26 @@
+<div class="pt-canvas">
+  <div class="pt-canvas__head">
+    <span class="pt-canvas__title">Editor</span>
+    <button type="button" class="reg-btn reg-btn--link" (click)="removeSelected.emit()">
+      <mat-icon>delete_outline</mat-icon>
+      Remove selected
+    </button>
+  </div>
+
+  <div class="pt-canvas__stage">
+    <div class="pt-canvas__pane">
+      <div class="pt-canvas__label">Drag &amp; drop here</div>
+      <div class="pt-canvas__surface" (drop)="onDrop($event)" (dragover)="onDragOver($event)">
+        <!-- fabric.js attaches to this canvas by id — untouched -->
+        <canvas [id]="editCanvasId" class="pt-canvas__el"></canvas>
+      </div>
+    </div>
+
+    <div class="pt-canvas__pane">
+      <div class="pt-canvas__label">Display view</div>
+      <div class="pt-canvas__surface pt-canvas__surface--preview">
+        <canvas [id]="previewCanvasId" class="pt-canvas__el"></canvas>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,85 @@
+<header>
+    <h1 class="page-title">Event Pass Verification</h1>
+</header>
+
+<facets-block-ui [isBlocked]="isBlocked"></facets-block-ui>
+<section class="container">
+    <div class="row">
+        <div class="col-12">
+            <div class="row">
+                <div class="col-lg-2 col-md-0 col-sm-0"></div>
+                <div class="col-lg-8 col-md-12 col-sm-12">
+                    <div class="row">
+                        <div class="col-lg-6 col-md-6 col-sm-6 center-align white new">
+
+                            <h2 class="tap-title">Tap to Scan</h2>
+                            <p>Scan the QR Code to verify the pass</p>
+
+                            <span class="material-icons-outlined scan-qr-des" *ngIf="!isShowScanner"
+                                role="button" tabindex="0" aria-label="Open the QR scanner" (keydown.enter)="showScanner()" (click)="showScanner()">
+                                qr_code_2
+                            </span>
+                            <facets-qr-scanner (qrCodeResult)="verifyQr($event)"
+                                *ngIf="isShowScanner"></facets-qr-scanner>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-0 col-sm-0"></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+
+<div class="modal" tabindex="-1" role="dialog" aria-modal="true" [ngStyle]="{'display': displayStyle,'backdrop-filter': 'blur(15px)'}">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-body p-0">
+                <div class="verdict" [ngClass]="'verdict--' + unverifiedKind" role="alert">
+                    <span class="verdict__icon" aria-hidden="true">
+                        <ng-container *ngIf="unverifiedKind === 'warn'; else crossIcon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 7.5V12l3 2"/></svg></ng-container>
+                        <ng-template #crossIcon><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></ng-template>
+                    </span>
+                    <p class="verdict__label">{{ unverifiedKind === 'warn' ? 'Not valid today' : 'Do not admit' }}</p>
+                    <h2 class="verdict__headline">{{ unverifiedKind === 'warn' ? 'Wrong day' : 'Invalid pass' }}</h2>
+                    <p class="verdict__reason">{{ unverifiedReason }}</p>
+                </div>
+            </div>
+            <div class="verdict-actions">
+                <button type="button" class="btn btn-primary" (click)="close()">Scan next pass</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal" tabindex="-1" role="dialog" aria-modal="true"
+    [ngStyle]="{'display': displayVerifiedStyle ,'backdrop-filter': 'blur(15px)'}">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-body p-0">
+                <div class="verdict verdict--ok" role="status">
+                    <span class="verdict__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+                    <p class="verdict__label">Valid · Admit</p>
+                    <h2 class="verdict__headline">Pass valid</h2>
+                    <p class="verdict__reason">Pass verification successful</p>
+                </div>
+                <div class="verdict-person">
+                    <div class="verdict-person__photo" *ngIf="qrVerifiedVisitorModel.profileImageURL">
+                        <img [src]="qrVerifiedVisitorModel.profileImageURL" alt="Visitor photo">
+                    </div>
+                    <div>
+                        <p class="verdict-person__name">{{ (qrVerifiedVisitorModel.firstName != undefined || qrVerifiedVisitorModel.lastName != undefined) ? qrVerifiedVisitorModel.firstName + ' ' + qrVerifiedVisitorModel.lastName : '' }}</p>
+                        <dl>
+                            <dt>ID no.</dt><dd>{{ qrVerifiedVisitorModel.identificationNumer }}</dd>
+                            <dt>Category</dt><dd>{{ qrVerifiedVisitorModel.passCategory }}</dd>
+                        </dl>
+                    </div>
+                </div>
+            </div>
+            <div class="verdict-actions">
+                <button type="button" class="btn btn-primary" (click)="closeVerifiedModal()">Scan next pass</button>
+            </div>
+        </div>
+    </div>
+</div>

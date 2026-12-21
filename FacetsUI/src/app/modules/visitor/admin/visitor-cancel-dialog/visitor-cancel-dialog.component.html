@@ -1,0 +1,29 @@
+<div class="dlg dlg--accent">
+  <div class="dlg__head">
+    <div>
+      <span class="dlg__title">Cancel registration</span>
+      <div class="dlg__subtitle">{{ data.visitorName }}</div>
+    </div>
+    <button type="button" class="dlg__close" (click)="cancel()" aria-label="Close"><mat-icon>close</mat-icon></button>
+  </div>
+
+  <div class="dlg__body">
+    <p class="vcd-hint">Select the event dates to cancel. Dates with a generated pass can't be cancelled.</p>
+    <label
+      *ngFor="let s of schedules"
+      class="vcd-row"
+      [class.vcd-row--disabled]="s.passGenerated"
+    >
+      <input type="checkbox" class="vcd-check" [(ngModel)]="s.selected" [disabled]="s.passGenerated" [name]="s.id" />
+      <span class="vcd-row__date">{{ s.dateLabel }}</span>
+      <span class="vcd-row__status">{{ s.status }}</span>
+    </label>
+  </div>
+
+  <div class="dlg__footer">
+    <button type="button" class="reg-btn reg-btn--ghost" (click)="cancel()">Cancel</button>
+    <button type="button" class="reg-btn dlg__btn-danger" [disabled]="selectedIds.length === 0" (click)="confirm()">
+      Confirm cancellation
+    </button>
+  </div>
+</div>

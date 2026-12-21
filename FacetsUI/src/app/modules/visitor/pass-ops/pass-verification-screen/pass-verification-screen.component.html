@@ -1,0 +1,54 @@
+<div class="verify">
+  <app-page-header eyebrow="Pass Verification" title="Verify Entry Pass"></app-page-header>
+
+  <div class="verify__tabs">
+    <app-tab-bar [tabs]="tabs" [activeTab]="activeTab" (tabChange)="onTab($event)"></app-tab-bar>
+  </div>
+
+  <!-- Scan tab -->
+  <div class="verify__panel" *ngIf="activeTab === 'scan'">
+    <div class="verify__scanner">
+      <facets-qr-scanner (qrCodeResult)="onQrResult($event)"></facets-qr-scanner>
+      <div class="verify__scan-frame" aria-hidden="true"></div>
+    </div>
+    <p class="verify__hint">Hold the visitor's pass QR inside the frame</p>
+  </div>
+
+  <!-- Enter ID tab -->
+  <div class="verify__panel" *ngIf="activeTab === 'id'">
+    <app-field label="NIC / Passport number">
+      <input class="reg-input" type="text" [(ngModel)]="idValue" (keyup.enter)="submitId()" placeholder="Enter ID number" />
+    </app-field>
+    <button type="button" class="reg-btn reg-btn--primary verify__search" (click)="submitId()">Search</button>
+  </div>
+
+  <!-- Result -->
+  <div
+    class="verify__result"
+    *ngIf="displayResult"
+    [class.verify__result--valid]="displayResult.valid"
+    [class.verify__result--invalid]="!displayResult.valid"
+  >
+    <div class="verify__result-head">
+      <app-badge [variant]="displayResult.valid ? 'success' : 'error'" [dot]="false">
+        {{ displayResult.valid ? 'Valid' : 'Invalid' }}
+      </app-badge>
+      <button type="button" class="verify__next" (click)="clearNow()">Next scan &#8594;</button>
+    </div>
+
+    <ng-container *ngIf="displayResult.valid">
+      <h2 class="verify__name">{{ displayResult.fullName }}</h2>
+      <div class="verify__meta">
+        <span class="verify__meta-item"><span class="verify__meta-label">ID</span> {{ displayResult.idNumber }}</span>
+        <span class="verify__meta-item"><span class="verify__meta-label">Category</span> {{ displayResult.passCategory }}</span>
+      </div>
+      <p class="verify__valid-for">Valid for {{ displayResult.validForDate }}</p>
+    </ng-container>
+
+    <ng-container *ngIf="!displayResult.valid">
+      <p class="verify__reason">{{ displayResult.reason || 'This pass could not be verified.' }}</p>
+    </ng-container>
+
+    <p class="verify__autoreset">Resets automatically for the next visitor</p>
+  </div>
+</div>

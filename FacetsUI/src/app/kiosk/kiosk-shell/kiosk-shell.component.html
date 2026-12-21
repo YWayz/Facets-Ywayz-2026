@@ -1,0 +1,112 @@
+<div class="kiosk-root" role="main">
+  <!-- Phase: starting up -->
+  <div class="kiosk-unavailable" *ngIf="phase === 'loading'">
+    <p>Starting&hellip;</p>
+  </div>
+
+  <!-- Phase: server could not resolve this kiosk (open mode misconfigured) or is unreachable -->
+  <div class="kiosk-unavailable" *ngIf="phase === 'unavailable'">
+    <h2>Registration is unavailable</h2>
+    <p>{{ unavailableReason }}</p>
+    <button type="button" class="kiosk-btn kiosk-btn--primary" (click)="retryBootstrap()">Try again</button>
+  </div>
+
+  <!-- Phase: device provisioning (no device token yet) -->
+  <facets-kiosk-provisioning
+    *ngIf="phase === 'provisioning'"
+    [busy]="provisioningBusy"
+    (provision)="onProvision($event)"
+  ></facets-kiosk-provisioning>
+
+  <!-- Phase: idle / attract -->
+  <facets-kiosk-idle
+    *ngIf="phase === 'idle'"
+    [eventName]="eventName"
+    [deviceName]="deviceName"
+    (start)="startFlow()"
+  ></facets-kiosk-idle>
+
+  <!-- Phase: registration flow -->
+  <div class="kiosk-flow" *ngIf="phase === 'flow'">
+    <header class="kiosk-flow__bar">
+      <svg class="kiosk-flow__logo" width="26" height="26" viewBox="0 0 30 30" fill="none" aria-hidden="true">
+        <polygon points="15,2 26,8.5 26,21.5 15,28 4,21.5 4,8.5" stroke="var(--color-gold)" stroke-width="1.4" />
+      </svg>
+      <span class="kiosk-flow__brand">Facets · Self Registration</span>
+    </header>
+
+    <div class="kiosk-flow__stepper">
+      <app-stepper [steps]="stepLabels" [currentStep]="currentStep"></app-stepper>
+    </div>
+
+    <div class="kiosk-flow__body">
+      <facets-kiosk-visitor-type
+        *ngIf="currentStep === Step.Type"
+        [types]="visitorTypes"
+        [loading]="typesLoading"
+        (select)="onTypeSelected($event)"
+      ></facets-kiosk-visitor-type>
+
+      <facets-kiosk-details
+        *ngIf="currentStep === Step.Details"
+        [countries]="countriesForType"
+        [countryIsoById]="countryIsoById"
+        [initial]="details"
+        [showCompany]="showCompany"
+        [availableDays]="availableDays"
+        [selectedDayIds]="selectedDayIds"
+        [quoteText]="quoteText"
+        [quoteLoading]="quoteLoading"
+        (daysChange)="onDaysChange($event)"
+        (next)="onDetailsNext($event)"
+      ></facets-kiosk-details>
+
+      <facets-kiosk-id-capture
+        *ngIf="currentStep === Step.Id"
+        [initial]="identity"
+        (next)="onIdNext($event)"
+      ></facets-kiosk-id-capture>
+
+      <facets-kiosk-selfie
+        *ngIf="currentStep === Step.Selfie"
+        (next)="onSelfieNext($event)"
+      ></facets-kiosk-selfie>
+
+      <facets-kiosk-payment
+        *ngIf="currentStep === Step.Pay"
+        [amountLabel]="amountLabel"
+        [visitorTypeLabel]="visitorTypeLabel"
+        [daysLabel]="daysLabel"
+        [state]="paymentState"
+        [staffBusy]="staffBusy"
+        [errorMessage]="submitError"
+        [fixLabel]="fixLabel"
+        (fix)="onFixSubmitError()"
+        (startOver)="onStartOver()"
+        (pay)="onPayStart()"
+        (cancel)="onPayCancel()"
+        (retry)="onPayRetry()"
+        (enterStaffAssist)="onEnterStaffAssist()"
+        (exitStaffAssist)="onExitStaffAssist()"
+        (staffAssistSubmit)="onStaffAssistSubmit($event)"
+      ></facets-kiosk-payment>
+    </div>
+  </div>
+
+  <!-- Phase: success -->
+  <div class="kiosk-topbar" *ngIf="phase === 'success'">
+    <span class="kiosk-topbar__brand">Facets</span>
+    <span class="kiosk-topbar__note">Self-registration</span>
+  </div>
+  <facets-kiosk-success
+    *ngIf="phase === 'success'"
+    [visitorName]="visitorName"
+    [visitorTypeLabel]="visitorTypeLabel"
+    [pass]="pass"
+    [autoResetSeconds]="20"
+    (done)="onSuccessDone()"
+  ></facets-kiosk-success>
+
+  <!-- Processing overlay while the registration multipart is in flight -->
+  <app-loading-overlay [visible]="submitting" label="Creating your registration…"></app-loading-overlay>
+</div>

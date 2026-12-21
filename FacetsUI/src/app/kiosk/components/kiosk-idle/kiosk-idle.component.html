@@ -1,0 +1,24 @@
+<div class="kiosk-idle" (click)="start.emit()">
+  <div class="kiosk-idle__bar">
+    <span class="kiosk-idle__brand">Facets</span>
+    <span class="kiosk-idle__bar-note">Self-registration</span>
+  </div>
+  <div class="kiosk-idle__inner">
+    <svg class="kiosk-idle__logo" width="72" height="72" viewBox="0 0 30 30" fill="none" aria-hidden="true">
+      <polygon points="15,2 26,8.5 26,21.5 15,28 4,21.5 4,8.5" stroke="var(--color-gold)" stroke-width="1" />
+      <polygon points="15,8 20.5,11.25 20.5,18.75 15,22 9.5,18.75 9.5,11.25" fill="var(--color-gold)" fill-opacity="0.15" stroke="var(--color-gold)" stroke-width="0.8" />
+    </svg>
+
+    <p class="kiosk-idle__eyebrow">Self-Registration</p>
+    <h1 class="kiosk-idle__title">Welcome to <span class="kiosk-idle__title-accent">{{ eventName }}</span></h1>
+    <p class="kiosk-idle__subtitle">Register in minutes and collect your badge at this counter.</p>
+
+    <button type="button" class="kiosk-idle__cta" (click)="$event.stopPropagation(); start.emit()">
+      Touch to start registration
+    </button>
+
+    <p class="kiosk-idle__hint">Tap anywhere to begin</p>
+  </div>
+
+  <p class="kiosk-idle__device" *ngIf="deviceName">{{ deviceName }}</p>
+</div>

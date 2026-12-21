@@ -1,0 +1,32 @@
+<div class="report">
+  <app-alert-banner *ngIf="deleteError" variant="error">{{ deleteError }}</app-alert-banner>
+
+  <app-filter-bar>
+    <div filter-bar-right>
+      <button type="button" class="reg-btn reg-btn--primary" (click)="newCounter()">
+        <mat-icon>add</mat-icon>
+        New Counter
+      </button>
+    </div>
+  </app-filter-bar>
+
+  <app-data-table [columns]="columns" [rows]="counters" [clickableRows]="false"></app-data-table>
+</div>
+
+<ng-template #typeCell let-row>
+  <span class="counter-type">{{ counterTypeLabel(row) }}</span>
+</ng-template>
+
+<ng-template #statusCell let-row>
+  <app-badge [variant]="row.isLocked ? 'warning' : 'muted'">
+    {{ row.isLocked ? 'In use' : 'Available' }}
+  </app-badge>
+</ng-template>
+
+<ng-template #actionsCell let-row>
+  <div class="admin-page__row-actions">
+    <button *ngIf="row.isLocked" type="button" class="icon-btn" aria-label="Unlock" (click)="unlockCounter(row)"><mat-icon>lock_open</mat-icon></button>
+    <button type="button" class="icon-btn" aria-label="Edit" (click)="editCounter(row)"><mat-icon>edit</mat-icon></button>
+    <button type="button" class="icon-btn icon-btn--danger" aria-label="Delete" (click)="deleteCounter(row)"><mat-icon>delete</mat-icon></button>
+  </div>
+</ng-template>
