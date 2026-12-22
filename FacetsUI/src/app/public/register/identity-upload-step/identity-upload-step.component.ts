@@ -3,6 +3,7 @@ import { FormsModule } from '@angular/forms';
 import { SharedModule } from 'src/app/shared/shared.module';
 import { AppSelectOption } from 'src/app/shared/components/app-select/app-select.component';
 import { sriLankanNicError } from '../validators/contact-validation';
+import { prepareImage } from './prepare-image';
 
 export interface IdentityUploadResult {
   selfieFile: File | null;
@@ -78,29 +79,42 @@ export class IdentityUploadStepComponent implements OnDestroy {
   isSubmitted = false;
   idNumberTouched = false;
 
-  onSelfieSelected(files: File[]): void {
-    const file = files[0] ?? null;
-    this.selfieError = file ? this.fileProblem(file, false) : '';
-    this.selfieFile = this.selfieError ? null : file;
+  async onSelfieSelected(files: File[]): Promise<void> {
+    const result = await this.prepare(files[0] ?? null);
+    this.selfieError = result.error;
+    this.selfieFile = result.file;
   }
 
-  onIdSelected(files: File[]): void {
-    const file = files[0] ?? null;
-    this.idFileError = file ? this.fileProblem(file, true) : '';
-    this.idFile = this.idFileError ? null : file;
+  async onIdSelected(files: File[]): Promise<void> {
+    const result = await this.prepare(files[0] ?? null);
+    this.idFileError = result.error;
+    this.idFile = result.file;
   }
 
-  private fileProblem(file: File, _allowPdf: boolean): string {
+  /**
+   * Keeps a scaled-down JPG copy of the picture in memory (see prepareImage): the file the phone hands over can be gone by the
+   * time the registration is sent, and camera pictures are larger than the server accepts.
+   */
+  private async prepare(file: File | null): Promise<{ file: File | null; error: string }> {
+    if (!file) {
+      return { file: null, error: '' };
+    }
     if (file.size === 0) {
-      return 'This file is empty. Please choose a JPG or PNG picture.';
+      return { file: null, error: 'This file is empty. Please choose a JPG or PNG picture.' };
     }
-    if (!IMAGE_TYPES.includes(file.type)) {
-      return 'Please choose a JPG or PNG picture.';
+    let prepared: File;
+    try {
+      prepared = await prepareImage(file);
+    } catch {
+      return { file: null, error: 'We could not read this file as a picture. Please choose a JPG or PNG picture.' };
     }
-    if (file.size > MAX_FILE_BYTES) {
-      return 'This file is too large (maximum 5 MB).';
+    if (!IMAGE_TYPES.includes(prepared.type)) {
+      return { file: null, error: 'Please choose a JPG or PNG picture.' };
     }
-    return '';
+    if (prepared.size > MAX_FILE_BYTES) {
+      return { file: null, error: 'This file is too large (maximum 5 MB).' };
+    }
+    return { file: prepared, error: '' };
   }
 
   get idTypeInvalid(): boolean {

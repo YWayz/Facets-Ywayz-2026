@@ -67,8 +67,10 @@ export class PublicSiteService extends BaseService {
 
   /** Auth. Pending-registration checkout — multipart (details + identity files). */
   checkout(formData: FormData): Observable<ResponseResult<CheckoutResult>> {
+    // ngsw-bypass: the upload goes straight to the server, not through the offline service worker (which has no use for it
+    // and is one more place where a phone browser can lose the pictures).
     return this.http
-      .post<ResponseResult<CheckoutResult>>(`${environment.baseEndPoint}/public/registrations/checkout`, formData);
+      .post<ResponseResult<CheckoutResult>>(`${environment.baseEndPoint}/public/registrations/checkout?ngsw-bypass=true`, formData);
   }
 
   /**
